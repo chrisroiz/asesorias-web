@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>M5. Inclinación, pendiente y colinealidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.datos{display:grid;gap:4px 16px;grid-template-columns:auto 1fr;font-size:18px}
+</style>
+</head>
+<body class="mat">
+<main>
+<!-- ================= INTRODUCCIÓN ================= -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>Inclinación, pendiente y colinealidad</h1>
+      <p class="lead">En la carretera ves una señal: "Pendiente 10 %". ¿Quiere decir que el camino está inclinado 10 grados?</p>
+      <p>Mueve el control y compara el porcentaje con el ángulo.</p>
+      <label for="ca" class="mut">Pendiente del camino: <b><output id="ca-o"></output></b></label>
+      <input type="range" id="ca" min="0" max="100" step="5" value="10">
+      <p class="msg" id="ca-m"></p>
+    </div>
+    <div class="fig"><svg id="ca-s" viewBox="0 0 560 400" role="img" aria-label="Camino que sube con una pendiente ajustable"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Lo que ya sabes y vas a usar</h2>
+    <div class="cols3">
+      <div class="box"><h3>Puntos en el plano</h3><p>Cómo leer (x, y) y cómo restar coordenadas con cuidado de los signos.</p></div>
+      <div class="box"><h3>Tangente</h3><p>tan θ = opuesto / adyacente. Hoy la tangente es la estrella.</p></div>
+      <div class="box"><h3>Fracciones</h3><p>Simplificar 4/6 = 2/3. Conviene dejar la pendiente como fracción.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Lo que vas a aprender hoy</h2>
+    <ul class="lista lead">
+      <li>Qué es la <b class="ct">inclinación</b> y qué es la <b class="cm">pendiente</b>, y cómo pasar de una a otra.</li>
+      <li>Cómo calcular la pendiente con dos puntos.</li>
+      <li>Cómo saber si tres puntos están en la misma recta.</li>
+    </ul>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Dos formas de medir lo mismo</h2>
+    <div class="cols2">
+      <div class="box"><h3 class="ct">Inclinación (θ)</h3><p>Es el <b>ángulo</b> que forma la recta con el eje x positivo, medido en contra de las manecillas del reloj. Va de 0° hasta antes de 180°.</p></div>
+      <div class="box"><h3 class="cm">Pendiente (m)</h3><p>Es un <b>número</b> que dice cuánto sube la recta por cada unidad que avanzas a la derecha.</p></div>
+    </div>
+    <div class="formula"><span class="cm">m</span> = tan <span class="ct">θ</span></div>
+    <div class="grid2 even sec">
+      <div>
+        <h3>Gira la recta</h3>
+        <label for="gi">Inclinación: <output id="gi-o"></output></label>
+        <input type="range" id="gi" min="0" max="179" step="1" value="45">
+        <div class="ro" id="gi-ro"></div>
+        <p class="msg" id="gi-m"></p>
+        <div class="row" id="gi-b"><button class="btn" data-v="0" type="button">0°</button><button class="btn" data-v="30" type="button">30°</button><button class="btn" data-v="45" type="button">45°</button><button class="btn" data-v="90" type="button">90°</button><button class="btn" data-v="135" type="button">135°</button></div>
+      </div>
+      <div class="fig plano"><svg id="gi-s" viewBox="0 0 520 520" role="img" aria-label="Recta que gira alrededor del origen"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Los cuatro casos</h2>
+    <div class="cols2" id="casos"></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Pendiente con dos puntos</h2>
+    <div class="formula"><span class="cm">m</span> = <span class="fr"><span class="cdy">y₂ − y₁</span><span class="cdx">x₂ − x₁</span></span></div>
+    <p class="lead">Es lo que <b class="cdy">subes</b> entre lo que <b class="cdx">avanzas</b>. Si el resultado es negativo, la recta baja.</p>
+    <div class="grid2 even sec">
+      <div>
+        <h3>Arrastra los dos puntos</h3>
+        <div class="calc" id="pe-c"></div>
+        <div class="tip"><p><b>¿Importa cuál punto va primero?</b> No, mientras uses el mismo orden arriba y abajo. Si empiezas con B arriba, empieza con B abajo.</p></div>
+      </div>
+      <div class="fig plano"><svg id="pe-s" viewBox="0 0 560 560" role="img" aria-label="Recta por dos puntos arrastrables"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>¿Por qué m = tan θ?</h2>
+    <div class="anim" id="an" data-vb="0 0 600 420" data-l="Por qué la pendiente es la tangente de la inclinación"><ol class="steps">
+      <li><p>Una recta pasa por A y por B. Su inclinación es θ, el ángulo con el eje x.</p></li>
+      <li><p>Dibujamos el triángulo rectángulo entre A y B: lo que <b class="cdx">avanza</b> y lo que <b class="cdy">sube</b>.</p></li>
+      <li><p>El lado horizontal es paralelo al eje x. Por eso el ángulo en A también es <b class="ct">θ</b>: son ángulos correspondientes.</p></li>
+      <li><p>En ese triángulo, la tangente es opuesto entre adyacente.</p><div class="eq">tan θ = <span class="fr"><span class="cdy">y₂ − y₁</span><span class="cdx">x₂ − x₁</span></span></div></li>
+      <li><p>Esa es justo la fórmula de la pendiente.</p><div class="eq"><span class="cm">m</span> = tan <span class="ct">θ</span></div></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>De la pendiente al ángulo</h2>
+    <p class="lead">Para encontrar la inclinación se usa la función inversa: θ = tan⁻¹(m).</p>
+    <div class="cols2">
+      <div class="box"><h3>Si m es positiva o cero</h3><p>La calculadora ya te da la inclinación. Si m = 1, θ = tan⁻¹(1) = 45°.</p></div>
+      <div class="box"><h3>Si m es negativa</h3><p>La calculadora te da un ángulo negativo. <b>Súmale 180°</b>. Si m = −1, tan⁻¹(−1) = −45° y θ = −45° + 180° = 135°.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 1: recta que sube</h2>
+    <p>Encuentra la pendiente y la inclinación de la recta que pasa por A(1, 2) y B(5, 8).</p>
+    <div class="wex" id="w1" data-vb="0 0 520 440" data-l="Recta por A y B"><ol class="wsteps">
+      <li>Sube: 8 − 2 = <b>6</b>. Avanza: 5 − 1 = <b>4</b>.</li>
+      <li>m = 6 / 4 = <b>3/2</b>. Por cada 2 que avanzas, subes 3.</li>
+      <li>θ = tan⁻¹(1.5) = <b>56.31°</b>.</li>
+      <li>Revisa: m es positiva y el ángulo es menor de 90°. Coincide.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 2: recta que baja</h2>
+    <p>Ahora con C(−2, 5) y D(4, 1).</p>
+    <div class="wex" id="w2" data-vb="0 0 520 440" data-l="Recta por C y D"><ol class="wsteps">
+      <li>Sube: 1 − 5 = <b>−4</b> (baja 4). Avanza: 4 − (−2) = <b>6</b>.</li>
+      <li>m = −4 / 6 = <b>−2/3</b>. Por cada 3 que avanzas, bajas 2.</li>
+      <li>tan⁻¹(−0.6667) = −33.69°. Es negativo, así que sumamos 180°.</li>
+      <li>θ = −33.69° + 180° = <b>146.31°</b>. Es mayor de 90°, como debe ser en una recta que baja.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Puntos colineales</h2>
+    <div class="grid2 even">
+      <div>
+        <p class="lead">Tres puntos son <b>colineales</b> si están en la misma recta. Para saberlo sin dibujar, compara pendientes: la de A a B debe ser igual a la de B a C.</p>
+        <p>Arrastra los puntos hasta que queden alineados.</p>
+        <div class="calc" id="co-c"></div>
+        <p class="msg" id="co-m"></p>
+        <div class="tip"><p><b>¿Por qué funciona?</b> Las dos pendientes iguales significan misma dirección, y las dos rectas comparten el punto B. Entonces son la misma recta.</p></div>
+      </div>
+      <div class="fig plano"><svg id="co-s" viewBox="0 0 560 560" role="img" aria-label="Tres puntos arrastrables"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 3: ¿son colineales?</h2>
+    <p>Revisa A(−1, −1), B(1, 3) y C(4, 9).</p>
+    <div class="wex" id="w3" data-vb="0 0 520 480" data-l="Tres puntos del ejemplo 3"><ol class="wsteps">
+      <li>De A a B: m = (3 − (−1)) / (1 − (−1)) = 4 / 2 = <b>2</b>.</li>
+      <li>De B a C: m = (9 − 3) / (4 − 1) = 6 / 3 = <b>2</b>.</li>
+      <li>Las pendientes son iguales: <b>sí son colineales</b>.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 4: encontrar el dato que falta</h2>
+    <p>¿Cuánto debe valer k para que (0, 1), (2, 4) y (6, k) sean colineales?</p>
+    <div class="wex" id="w4" data-vb="0 0 520 480" data-l="Tres puntos, uno con coordenada k"><ol class="wsteps">
+      <li>Pendiente de los dos puntos completos: m = (4 − 1) / (2 − 0) = <b>3/2</b>.</li>
+      <li>De (2, 4) a (6, k) debe ser igual: (k − 4) / (6 − 2) = 3/2.</li>
+      <li>Despeja: k − 4 = 4 · 3/2 = 6.</li>
+      <li>k = 6 + 4 = <b>10</b>.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejercicios</h2>
+    <p>Puedes escribir la pendiente como fracción (por ejemplo, -2/3) o como decimal. Calculadora en DEG.</p>
+    <div id="ex"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Primero lee pendientes a ojo, como en un examen. Después contesta el quiz y termina con el resumen.</p>
+    <div id="juego"><h3>¿Cuál es la pendiente?</h3></div>
+  </div></div>
+
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas. Ten a la mano tu calculadora en modo DEG.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box"><h3>Fórmulas</h3><div class="formula chica"><span class="cm">m</span> = <span class="fr"><span class="cdy">y₂ − y₁</span><span class="cdx">x₂ − x₁</span></span></div><div class="formula chica"><span class="cm">m</span> = tan <span class="ct">θ</span></div><p>θ = tan⁻¹(m). Si m es negativa, suma 180°.</p></div>
+      <div class="box"><h3>Cómo se ve la recta</h3><ul><li>m &gt; 0: sube, θ entre 0° y 90°.</li><li>m &lt; 0: baja, θ entre 90° y 180°.</li><li>m = 0: horizontal, θ = 0°.</li><li>m no existe: vertical, θ = 90°.</li></ul></div>
+      <div class="box"><h3>Colinealidad</h3><ol><li>Saca la pendiente de A a B.</li><li>Saca la pendiente de B a C.</li><li>Si son iguales, los tres puntos están en la misma recta.</li></ol></div>
+      <div class="box"><h3>Errores comunes</h3><ul><li>Poner las x arriba y las y abajo. Las y siempre van arriba.</li><li>Cambiar el orden: y₂ − y₁ arriba, pero x₁ − x₂ abajo.</li><li>Decir que la recta vertical tiene pendiente 0. La de pendiente 0 es la horizontal.</li><li>Dejar el ángulo negativo sin sumar 180°.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/geometria.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+const{V,add,sub,mul,len,unit,mid,pts,sn,cs,tn,COL,K3,SD,ENDS}=G;
+A.capitulo('m5');
+
+const{plano,planoDrag,PT,par,fr,frT,frH,inclin,atanD}=G;
+const CA='var(--ca)',CB='var(--cb)',CC='var(--cc)',DX='var(--dx)',DY='var(--dy)',TH='var(--t)';
+/* pendiente como fracción; null si la recta es vertical */
+const pend=(a,b)=>a.x===b.x?null:fr(b.y-a.y,b.x-a.x);
+const dec=q=>{const v=q.n/q.d;return Number.isInteger(v*100)?`= ${nf(v)}`:`≈ ${f(v)}`};
+function catetos(L,a,b){const E=V(b.x,a.y),dx=b.x-a.x,dy=b.y-a.y;if(!dx||!dy)return;L.seg(a,E,`stroke:${DX};stroke-dasharray:9 7`);L.seg(E,b,`stroke:${DY};stroke-dasharray:9 7`);
+  L.txt((a.x+b.x)/2,a.y,nf(dx),{col:DX,dy:dy>0?24:-12,cls:'sl'});L.txt(b.x,(a.y+b.y)/2,nf(dy),{col:DY,dx:dx>0?22:-22,dy:6,cls:'sl'})}
+
+/* ---------- intro: camino ---------- */
+{const draw=()=>{const p=+$('#ca').value,g=limpia($('#ca-s')),t=atanD(p/100),A1=V(70,340),w=300,B1=V(A1.x+w,A1.y-w*p/100),E=V(B1.x,A1.y);
+   S('polygon',{points:pts(A1,B1,E),style:'fill:var(--soft)'},g);const li=(a,b,c,wd,d)=>S('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,'stroke-linecap':'round',style:`stroke:${c};stroke-width:${wd};${d||''}`},g);
+   li(A1,E,DX,5);if(p)li(E,B1,DY,5);li(A1,B1,'var(--ink)',9);li(A1,B1,'var(--card)',1.5,'stroke-dasharray:12 12');
+   if(p>=15)G.arc(g,A1,E,B1,56,TH);T(g,(A1.x+E.x)/2,372,'avanzas 100 m',{class:'sl',style:`fill:${DX}`});T(g,E.x+14,(E.y+B1.y)/2+6,`subes ${p} m`,{class:'sl',style:`fill:${DY};text-anchor:start`});
+   $('#ca-o').textContent=p+' %';$('#ca-m').textContent=p===100?'Una pendiente de 100 % es un ángulo de 45°, no de 90°.':p===0?'Camino plano: 0 % y 0°.':`${p} % significa que subes ${p} m por cada 100 m que avanzas. El ángulo es de ${f(t)}°.`};
+ $('#ca').oninput=draw;draw()}
+
+/* ---------- recta que gira ---------- */
+{const draw=()=>{const t=+$('#gi').value,g=limpia($('#gi-s')),L=plano(g,{x0:-6,x1:6,y0:-6,y1:6}),d=V(cs(t),sn(t)),m=tn(t),O=L.p(0,0);
+   if(t>0&&t<90&&m<=6){L.seg(V(0,0),V(1,0),`stroke:${DX};stroke-width:5`);L.seg(V(1,0),V(1,m),`stroke:${DY};stroke-width:5`)}
+   if(t>90&&-m<=6){L.seg(V(0,0),V(1,0),`stroke:${DX};stroke-width:5`);L.seg(V(1,0),V(1,m),`stroke:${DY};stroke-width:5`)}
+   L.recta(V(0,0),d,'stroke:var(--m);stroke-width:5');
+   if(t){const r=62,q=V(O.x+r*cs(t),O.y-r*sn(t));S('path',{d:`M${O.x} ${O.y}L${O.x+r} ${O.y}A${r} ${r} 0 0 0 ${q.x} ${q.y}Z`,style:`fill:${TH};fill-opacity:.2;stroke:${TH};stroke-width:2`},g);T(g,O.x+(r+26)*cs(t/2),O.y-(r+20)*sn(t/2)+6,'θ',{class:'vl',style:`fill:${TH}`})}
+   $('#gi-o').textContent=t+'°';$('#gi-ro').innerHTML=`<div><small>Inclinación θ</small><b class="ct">${t}°</b></div><div><small>Pendiente m</small><b class="cm">${t===90?'no existe':f(m)}</b></div>`;
+   $('#gi-m').textContent=t===0?'Horizontal: no sube ni baja. m = 0.':t===90?'Vertical: no avanza nada. Habría que dividir entre cero, así que m no existe.':t<90?`Sube ${f(m)} por cada 1 que avanza.`:`Baja ${f(-m)} por cada 1 que avanza. Por eso m es negativa.`};
+ $('#gi').oninput=draw;$('#gi-b').onclick=e=>{const b=e.target.closest('[data-v]');if(b){$('#gi').value=b.dataset.v;draw()}};draw()}
+
+/* ---------- cuatro casos ---------- */
+$('#casos').innerHTML=[['Positiva','m > 0. La recta sube de izquierda a derecha. La inclinación está entre 0° y 90°.'],['Negativa','m < 0. La recta baja de izquierda a derecha. La inclinación está entre 90° y 180°.'],['Cero','m = 0. La recta es horizontal y su inclinación es 0°.'],['No existe','La recta es vertical y su inclinación es 90°. No hay avance en x y no se puede dividir entre cero.']].map(([h,t],i)=>`<div class="box" style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center"><svg viewBox="0 0 120 120" aria-hidden="true" data-c="${i}"></svg><div><h3>${h}</h3><p>${t.replace('>','&gt;').replace('<','&lt;')}</p></div></div>`).join('');
+$$('#casos svg').forEach((s,i)=>{S('path',{d:'M10 60H110M60 10V110',style:'stroke:var(--mut);stroke-width:2'},s);const[a,b,c,d]=[[18,92,102,28],[18,28,102,92],[14,42,106,42],[82,14,82,106]][i];S('line',{x1:a,y1:b,x2:c,y2:d,'stroke-linecap':'round',style:'stroke:var(--m);stroke-width:6'},s)});
+
+/* ---------- pendiente con dos puntos ---------- */
+{const P={A:V(-4,-3),B:V(4,3)},cf={x0:-8,x1:8,y0:-8,y1:8},svg=$('#pe-s'),draw=()=>{const g=limpia(svg),L=plano(g,cf),{A:a,B:b}=P,m=pend(a,b);L.recta(a,b,'stroke:var(--m)');catetos(L,a,b);
+   L.punto(a.x,a.y,{key:'A',col:CA,txt:PT('A',a.x,a.y),dx:b.x<a.x?-36:36,dy:b.y<a.y?-18:32});L.punto(b.x,b.y,{key:'B',col:CB,txt:PT('B',b.x,b.y),dx:b.x<a.x?36:-36,dy:b.y<a.y?32:-18});
+   const Y=b.y-a.y,X=b.x-a.x;$('#pe-c').innerHTML=`<span class="cdy">Sube: ${nf(b.y)} − ${par(a.y)} = ${nf(Y)}</span><br><span class="cdx">Avanza: ${nf(b.x)} − ${par(a.x)} = ${nf(X)}</span><br>`+(m?`<span class="cm">m = ${nf(Y)} / ${par(X)} = <b>${frT(m)}</b></span>${m.d>1?' '+dec(m):''}<br><span class="ct">θ = ${f(inclin(m.n/m.d))}°</span>`:`<span class="cm">m no existe: es vertical</span><br><span class="ct">θ = 90°</span>`)};
+ planoDrag(svg,P,cf,draw,{vale:n=>n.A.x!==n.B.x||n.A.y!==n.B.y});draw()}
+
+/* ---------- por qué m = tan θ ---------- */
+A.animador('#an',(g,i,nw)=>{const ej=350,a=V(250,250),b=V(470,85),e=V(470,250),k=(b.y-a.y)/(b.x-a.x),O=V(a.x+(ej-a.y)/k,ej),F=V(a.x+(30-a.y)/k,30),li=(p,q,c,w,st,cls)=>S('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,'stroke-linecap':'round',class:cls,pathLength:cls?1:null,style:`stroke:${c};stroke-width:${w};${st||''}`},g);
+  li(V(30,ej),V(570,ej),'var(--mut)',2.5);T(g,562,ej-10,'x',{class:'al',style:'fill:var(--mut)'});li(V(O.x-34,ej-34*k),F,'var(--m)',5);
+  G.arc(g,O,V(560,ej),a,52,TH);T(g,O.x+74,ej-18,'θ',{class:'vl',style:`fill:${TH}`});
+  if(i>=1){const c='draw '+(nw(1)||'');li(a,e,DX,5,'',c);li(e,b,DY,5,'',c);G.rmark(g,e,a,b,15);T(g,360,280,'x₂ − x₁',{class:'sl',style:`fill:${DX}`});T(g,520,174,'y₂ − y₁',{class:'sl',style:`fill:${DY}`})}
+  if(i>=2){G.arc(g,a,e,b,52,TH,false,nw(2));T(g,a.x+74,a.y-18,'θ',{class:'vl '+(nw(2)||''),style:`fill:${TH}`})}
+  if(i>=4)T(g,150,110,'m = tan θ',{class:'vl '+(nw(4)||''),style:'fill:var(--m)'});
+  for(const[p,t,x,y,c]of[[a,'A',-16,-12,CA],[b,'B',-16,-12,CB]]){S('circle',{cx:p.x,cy:p.y,r:9,class:'dt',style:`fill:${c}`},g);T(g,p.x+x,p.y+y,t,{class:'vl',style:`fill:${c}`})}});
+
+/* ---------- ejemplos ---------- */
+const exFig=(a,b,na,nb,cf,fin)=>(g,k)=>{const L=plano(g,cf);L.recta(a,b,'stroke:var(--m)');catetos(L,a,b);L.punto(a.x,a.y,{col:CA,txt:PT(na,a.x,a.y),dx:36,dy:b.y<a.y?-16:28});L.punto(b.x,b.y,{col:CB,txt:PT(nb,b.x,b.y),dx:-36,dy:b.y<a.y?28:-16});if(k>=fin[0])L.txt(...fin.slice(1))};
+A.ejemplo('#w1',exFig(V(1,2),V(5,8),'A','B',{x0:-3,x1:9,y0:-1,y1:9.15},[2,1.2,6.4,'m = 3/2',{col:'var(--m)',cls:'sl'}]));
+A.ejemplo('#w2',exFig(V(-2,5),V(4,1),'C','D',{x0:-5,x1:7,y0:-2,y1:8.15},[2,5.8,4.3,'m = −2/3',{col:'var(--m)',cls:'sl'}]));
+A.ejemplo('#w3',(g,k)=>{const L=plano(g,{x0:-5,x1:8,y0:-2,y1:10}),a=V(-1,-1),b=V(1,3),c=V(4,9);if(k>=3)L.recta(a,c,'stroke:var(--m);stroke-width:3;opacity:.5');L.seg(a,b,`stroke:${CA}`);if(k>=2)L.seg(b,c,`stroke:${CC}`);L.punto(-1,-1,{col:CA,txt:'A(−1, −1)',dx:-50,dy:6});L.punto(1,3,{col:CB,txt:'B(1, 3)',dx:42,dy:8});L.punto(4,9,{col:CC,txt:'C(4, 9)',dx:42,dy:8});L.txt(0,1,'m = 2',{dx:-46,col:CA,cls:'sl'});if(k>=2)L.txt(2.5,6,'m = 2',{dx:-46,col:CC,cls:'sl'})});
+A.ejemplo('#w4',(g,k)=>{const L=plano(g,{x0:-3,x1:10,y0:-1,y1:11}),a=V(0,1),b=V(2,4);L.recta(a,b,'stroke:var(--m);stroke-width:3;stroke-dasharray:8 8');L.seg(a,b,'stroke:var(--m)');L.punto(0,1,{col:CA,txt:'(0, 1)',dx:36,dy:14});L.punto(2,4,{col:CB,txt:'(2, 4)',dx:36,dy:14});if(k>=4)L.punto(6,10,{col:CC,txt:'(6, 10)',dx:44,dy:10});else L.seg(V(6,0),V(6,11),`stroke:${CC};stroke-width:2;stroke-dasharray:4 6`),L.txt(6,2,'(6, k)',{col:CC,dx:34,cls:'sl'})});
+
+/* ---------- colinealidad ---------- */
+{const P={A:V(-6,-4),B:V(-1,0),C:V(5,3)},cf={x0:-8,x1:8,y0:-8,y1:8},svg=$('#co-s'),dif=(a,b)=>a.x!==b.x||a.y!==b.y,draw=()=>{const g=limpia(svg),L=plano(g,cf),{A:a,B:b,C:c}=P,m1=pend(a,b),m2=pend(b,c),si=(b.x-a.x)*(c.y-b.y)===(c.x-b.x)*(b.y-a.y),t=m=>m?`${frT(m)}${m.d>1?' '+dec(m):''}`:'no existe (vertical)';
+   if(si)L.recta(a,dif(a,c)?c:b,'stroke:var(--ok);stroke-width:8;opacity:.3');L.seg(a,b,`stroke:${CA}`);L.seg(b,c,`stroke:${CC}`);[['A',a,CA],['B',b,CB],['C',c,CC]].forEach(([k,p,q])=>L.punto(p.x,p.y,{key:k,col:q,txt:PT(k,p.x,p.y)}));
+   $('#co-c').innerHTML=`<span class="ca">De A a B: m = <b>${t(m1)}</b></span><br><span class="cc">De B a C: m = <b>${t(m2)}</b></span>`;const M=$('#co-m');M.className='msg'+(si?' ok':'');M.textContent=si?'Pendientes iguales: son colineales.':'Pendientes distintas: no son colineales.'};
+ planoDrag(svg,P,cf,draw,{vale:n=>dif(n.A,n.B)&&dif(n.B,n.C)&&dif(n.A,n.C)});draw()}
+
+/* ---------- ejercicios ---------- */
+const VB='0 0 440 320',CF={x0:-11,x1:11,y0:-8,y1:8,et:4};
+const fig2=(a,b)=>g=>{const L=plano(g,CF);L.recta(V(...a),V(...b),'stroke:var(--m);stroke-width:3');L.punto(...a,{col:CA,txt:PT('A',...a),dy:a[1]<b[1]?26:-14});L.punto(...b,{col:CB,txt:PT('B',...b),dy:a[1]<b[1]?-14:26})};
+const exP=(a,b)=>{const m=fr(b[1]-a[1],b[0]-a[0]),v=m.n/m.d,t=atanD(v);return{txt:`Calcula la pendiente y la inclinación de la recta que pasa por ${PT('A',...a)} y ${PT('B',...b)}.`,vb:VB,draw:fig2(a,b),campos:[{l:'m =',a:v,r:frT(m)},{l:'θ =',a:inclin(v),u:'°'}],pista:'Resta las y arriba y las x abajo, en el mismo orden. Si tan⁻¹ te da negativo, suma 180°.',
+  sol:[`m = (${nf(b[1])} − ${par(a[1])}) / (${nf(b[0])} − ${par(a[0])}) = ${nf(b[1]-a[1])} / ${par(b[0]-a[0])} = <b>${frT(m)}</b>.`,t<0?`tan⁻¹(${f(v,4)}) = ${f(t)}°. Es negativo: θ = ${f(t)}° + 180° = <b>${f(t+180)}°</b>.`:`θ = tan⁻¹(${f(v,4)}) = <b>${f(t)}°</b>.`]}};
+const exA=t=>({txt:`Una recta tiene una inclinación de ${t}°. ¿Cuál es su pendiente?`,campos:[{l:'m =',a:tn(t)}],pista:'m = tan θ. Revisa que la calculadora esté en DEG.',sol:[`m = tan ${t}° = <b>${f(tn(t))}</b>.`,t>90?'El ángulo es mayor de 90°, por eso la pendiente es negativa.':'El ángulo es menor de 90°, por eso la pendiente es positiva.']});
+const exC=(a,b,c)=>{const m1=fr(b[1]-a[1],b[0]-a[0]),m2=fr(c[1]-b[1],c[0]-b[0]),si=m1.n===m2.n&&m1.d===m2.d;return{txt:`¿Son colineales ${PT('A',...a)}, ${PT('B',...b)} y ${PT('C',...c)}? Calcula las dos pendientes.`,campos:[{l:'m de AB:',a:m1.n/m1.d,r:frT(m1)},{l:'m de BC:',a:m2.n/m2.d,r:frT(m2)},{l:'¿Colineales?',tipo:'sel',ops:['sí','no'],a:si?0:1}],pista:'Saca la pendiente de A a B y luego la de B a C. ¿Son iguales?',
+  sol:[`AB: (${nf(b[1])} − ${par(a[1])}) / (${nf(b[0])} − ${par(a[0])}) = <b>${frT(m1)}</b>.`,`BC: (${nf(c[1])} − ${par(b[1])}) / (${nf(c[0])} − ${par(b[0])}) = <b>${frT(m2)}</b>.`,si?'Son iguales: <b>sí son colineales</b>.':'Son distintas: <b>no son colineales</b>.']}};
+const exK=(a,m,h1,h2)=>{const b=[a[0]+m.d*h1,a[1]+m.n*h1],c=[b[0]+m.d*h2,b[1]+m.n*h2];return{txt:`Encuentra k para que ${PT('',...a)}, ${PT('',...b)} y (${nf(c[0])}, k) sean colineales.`,campos:[{l:'k =',a:c[1]}],pista:'Calcula la pendiente con los dos puntos completos. Luego iguala la del segundo con el tercero.',sol:[`m = (${nf(b[1])} − ${par(a[1])}) / (${nf(b[0])} − ${par(a[0])}) = ${frT(m)}.`,`(k − ${par(b[1])}) / (${nf(c[0])} − ${par(b[0])}) = ${frT(m)}, y ${nf(c[0])} − ${par(b[0])} = ${nf(c[0]-b[0])}.`,`k − ${par(b[1])} = ${nf(c[0]-b[0])} · ${m.n<0?'('+frT(m)+')':frT(m)} = ${nf(c[1]-b[1])}.`,`<b>k = ${nf(c[1])}</b>.`]}};
+const rm=()=>fr(pick([-1,1])*ri(1,4),ri(1,3)),rp=()=>[ri(-8,8),ri(-6,6)];
+const azar=()=>{const t=ri(0,3);if(t===0)for(;;){const a=rp(),b=rp();if(a[0]!==b[0]&&a[1]!==b[1])return exP(a,b)}if(t===1)return exA(pick([ri(10,80),ri(100,170)]));if(t===2)return exK([ri(-4,2),ri(-4,4)],rm(),1,ri(1,2));
+  const m=rm(),a=[ri(-6,0),ri(-4,4)],b=[a[0]+m.d,a[1]+m.n],h=ri(1,2);return exC(a,b,[b[0]+m.d*h,b[1]+m.n*h+pick([0,0,1])])};
+A.ejercicios('#ex',[exP([-1,2],[3,4]),exP([-4,6],[2,-3]),exA(120),exC([-2,-5],[1,1],[3,5]),exC([0,2],[3,4],[7,7]),exK([-1,1],fr(3,2),1,2)],azar);
+
+/* ---------- juego: leer pendientes ---------- */
+A.juego('#juego',()=>{const cfg={x0:-6,x1:6,y0:-6,y1:6},es=ri(0,9);
+  if(es===0){const h=ri(-4,4)||2,v=pick([0,1]);return{txt:`La recta es ${v?'vertical':'horizontal'}. ¿Cuál es su pendiente?`,draw:g=>{const L=plano(g,cfg);v?L.recta(V(h,0),V(h,1),'stroke:var(--m)'):L.recta(V(0,h),V(1,h),'stroke:var(--m)')},ops:['m = 0','m = 1','No existe'],c:v?2:0,why:v?'No avanza en x: dividirías entre cero.':'No sube ni baja: 0 entre lo que avances es 0.'}}
+  const m=rm(),a=V(ri(-3,0),ri(-2,2)),b=V(a.x+m.d,a.y+m.n),set=[frT(m)],ad=q=>{const t=frT(q);if(!set.includes(t))set.push(t)};ad(fr(-m.n,m.d));ad(fr(m.d*Math.sign(m.n),Math.abs(m.n)));ad(fr(-m.d*Math.sign(m.n),Math.abs(m.n)));ad(fr(m.n+Math.sign(m.n),m.d));const op=shuffle(set.slice(0,4));
+  return{txt:'Cuenta cuadros entre los dos puntos marcados.',draw:g=>{const L=plano(g,cfg);L.recta(a,b,'stroke:var(--m)');L.punto(a.x,a.y,{});L.punto(b.x,b.y,{})},ops:op.map(x=>'m = '+x),c:op.indexOf(frT(m)),why:`De izquierda a derecha avanza ${m.d} y ${m.n>0?'sube':'baja'} ${Math.abs(m.n)}: m = ${frT(m)}.`}},{vb:'0 0 440 440',otro:'Otra recta',l:'Recta en el plano'});
+
+A.quiz('m5',[
+ {q:'¿Qué es la pendiente de una recta?',o:['Lo que mide la recta','Lo que sube por cada unidad que avanza','El punto donde corta al eje y','El ángulo con el eje y'],c:1,e:'Es el cambio en y entre el cambio en x. El ángulo con el eje x es la inclinación.'},
+ {q:'¿Cuál es la pendiente de la recta que pasa por (1, 3) y (4, 9)?',o:['2','1/2','3','6'],c:0,e:'(9 − 3) / (4 − 1) = 6 / 3 = 2. El 1/2 sale si pones las x arriba.'},
+ {q:'¿Y la de (−2, 4) y (2, −4)?',o:['2','−2','−1/2','0'],c:1,e:'(−4 − 4) / (2 − (−2)) = −8 / 4 = −2.'},
+ {q:'Una recta tiene inclinación de 135°. Su pendiente es…',o:['1','−1','135','no existe'],c:1,e:'tan 135° = −1. El ángulo es mayor de 90°, así que la recta baja.'},
+ {q:'La pendiente es −2. ¿Cuál es la inclinación?',o:['63.43°','−63.43°','116.57°','153.43°'],c:2,e:'tan⁻¹(−2) = −63.43°. Como es negativo, sumas 180°: 116.57°.'},
+ {q:'¿Qué recta tiene pendiente 0?',o:['Una vertical','Una horizontal','La que pasa por el origen','Una inclinada 45°'],c:1,e:'La horizontal no sube ni baja. La vertical no tiene pendiente.'},
+ {q:'¿Por qué una recta vertical no tiene pendiente?',o:['Porque es muy larga','Porque x₂ − x₁ = 0 y no se puede dividir entre cero','Porque su pendiente es negativa','Porque no pasa por el origen'],c:1,e:'Todos sus puntos tienen la misma x. El avance es 0 y la división no existe.'},
+ {q:'¿Son colineales (0, 0), (2, 3) y (4, 6)?',o:['Sí, las dos pendientes son 3/2','Sí, porque una pendiente es 3/2 y la otra 2/3','No, las pendientes son distintas','Faltan datos'],c:0,e:'De (0, 0) a (2, 3): 3/2. De (2, 3) a (4, 6): 3/2. Son iguales.'},
+ {q:'(1, 2), (3, 6) y (5, k) son colineales. ¿Cuánto vale k?',o:['8','10','12','9'],c:1,e:'m = (6 − 2) / (3 − 1) = 2. Entonces k − 6 = 2 · 2 = 4 y k = 10.'},
+ {q:'Un camino tiene pendiente de 100 %. ¿Qué ángulo forma con la horizontal?',o:['100°','90°','45°','10°'],c:2,e:'100 % es subir 100 por cada 100: m = 1 y tan⁻¹(1) = 45°.'}]);
+}
+</script>
+</body>
+</html>

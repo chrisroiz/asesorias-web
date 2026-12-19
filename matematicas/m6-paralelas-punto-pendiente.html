@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>M6. Paralelas, perpendiculares y punto-pendiente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.dospr{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:19px}
+</style>
+</head>
+<body class="mat">
+<main>
+<!-- ================= INTRODUCCIÓN ================= -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2 even">
+    <div>
+      <h1>Paralelas, perpendiculares y punto-pendiente</h1>
+      <p class="lead">En un plano de la ciudad, dos calles nunca se cruzan y otra las corta en esquinas perfectas de 90°. Si conoces la pendiente de una calle, ¿puedes saber la de las otras?</p>
+      <p>Gira la calle principal y observa los tres números.</p>
+      <label for="cl">Pendiente de la calle principal: <output id="cl-o"></output></label>
+      <input type="range" id="cl" min="-6" max="6" step="1" value="2">
+      <div class="ro" id="cl-ro"></div>
+    </div>
+    <div class="fig plano"><svg id="cl-s" viewBox="0 0 520 520" role="img" aria-label="Tres calles: dos paralelas y una perpendicular"></svg></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <h2>Lo que ya sabes y vas a usar</h2>
+    <div class="cols3">
+      <div class="box"><h3>Pendiente</h3><p>m = (y₂ − y₁) / (x₂ − x₁). Dice cuánto sube la recta por cada unidad que avanza.</p></div>
+      <div class="box"><h3>Inverso de una fracción</h3><p>El inverso de 2/3 es 3/2. El inverso de 4 es 1/4.</p></div>
+      <div class="box"><h3>Propiedad distributiva</h3><p>4(x − 2) = 4x − 8.</p></div>
+    </div>
+  </div></div>
+  <div class="band tint"><div class="in">
+    <h2>Lo que vas a aprender hoy</h2>
+    <ul class="lista lead">
+      <li>Reconocer rectas paralelas y perpendiculares con sus pendientes.</li>
+      <li>Escribir la ecuación de una recta con un punto y la pendiente.</li>
+      <li>Combinar las dos cosas: la recta paralela o perpendicular que pasa por un punto.</li>
+    </ul>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Paralelas y perpendiculares</h2>
+    <div class="cols2">
+      <div class="box"><h3>Paralelas</h3><div class="formula chica">m₁ = m₂</div><p>Suben lo mismo por cada paso. Por eso nunca se cruzan.</p></div>
+      <div class="box"><h3>Perpendiculares</h3><div class="formula chica">m₁ · m₂ = −1</div><p>Se cortan en 90°. Una pendiente es la <b>recíproca negativa</b> de la otra: volteas la fracción y cambias el signo.</p></div>
+    </div>
+    <div class="grid2 even sec">
+      <div>
+        <h3>Compara dos rectas</h3>
+        <p>Cambia las pendientes y busca que sean paralelas y luego perpendiculares.</p>
+        <div class="sliders">
+          <div><label for="m1">Pendiente <span class="ca">m₁</span>: <output id="m1-o"></output></label><input type="range" id="m1" min="0" max="18" step="1" value="13"></div>
+          <div><label for="m2">Pendiente <span class="cb">m₂</span>: <output id="m2-o"></output></label><input type="range" id="m2" min="0" max="18" step="1" value="8"></div>
+        </div>
+        <div class="calc" id="mm-c"></div>
+        <p class="msg" id="mm-m"></p>
+        <div class="row"><button class="btn" id="mm-pa" type="button">Hacer paralela</button><button class="btn" id="mm-pe" type="button">Hacer perpendicular</button></div>
+      </div>
+      <div class="fig plano"><svg id="mm-s" viewBox="0 0 540 540" role="img" aria-label="Dos rectas con pendientes ajustables"></svg></div>
+    </div>
+    <div class="tip cuidado"><p><b>Caso especial:</b> una horizontal (m = 0) y una vertical (m no existe) sí son perpendiculares, pero no puedes multiplicar sus pendientes. Y dos verticales son paralelas.</p></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>¿Por qué m₁ · m₂ = −1?</h2>
+    <div class="anim" id="an" data-vb="0 0 560 480" data-l="Giro de 90 grados del triángulo de la pendiente"><ol class="steps">
+      <li><p>Una recta con su triángulo: avanza 4 y sube 3.</p><div class="eq ca">m₁ = 3/4</div></li>
+      <li><p>Giramos todo el dibujo 90°, recta y triángulo juntos.</p></li>
+      <li><p>Lo que antes era avance ahora es subida, y lo que era subida ahora va hacia la <b>izquierda</b>: es negativo.</p></li>
+      <li><p>La nueva pendiente tiene los números volteados y el signo cambiado.</p><div class="eq cb">m₂ = 4/(−3) = −4/3</div></li>
+      <li><p>Al multiplicarlas todo se cancela y queda −1.</p><div class="eq">3/4 · (−4/3) = −1</div></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ecuación punto-pendiente</h2>
+    <div class="formula">y − y₁ = <span class="cm">m</span>(x − x₁)</div>
+    <p class="lead">Con un punto y la pendiente ya tienes toda la recta: sabes por dónde pasa y hacia dónde va. La fórmula sale de la pendiente entre el punto conocido (x₁, y₁) y cualquier otro punto (x, y) de la recta.</p>
+    <div class="grid2 even sec">
+      <div>
+        <h3>Construye la ecuación</h3>
+        <p>Arrastra el punto y cambia la pendiente.</p>
+        <label for="pp">Pendiente <span class="cm">m</span>: <output id="pp-o"></output></label>
+        <input type="range" id="pp" min="0" max="18" step="1" value="13">
+        <div class="calc" id="pp-c"></div>
+        <div class="tip"><p><b>Ojo con los signos:</b> la fórmula ya trae un menos. Si el punto es (−3, 2), queda x − (−3) = x + 3.</p></div>
+      </div>
+      <div class="fig plano"><svg id="pp-s" viewBox="0 0 540 540" role="img" aria-label="Recta por un punto arrastrable"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 1: con un punto y la pendiente</h2>
+    <p>Escribe la ecuación de la recta que pasa por A(2, −3) y tiene pendiente 4.</p>
+    <div class="wex" id="w1" data-vb="0 0 520 440" data-l="Recta del ejemplo 1"><ol class="wsteps">
+      <li>Identifica: x₁ = 2, y₁ = −3, m = 4.</li>
+      <li>Sustituye: y − (−3) = 4(x − 2), o sea <b>y + 3 = 4(x − 2)</b>.</li>
+      <li>Multiplica: y + 3 = 4x − 8.</li>
+      <li>Pasa el 3 restando: <b>y = 4x − 11</b>.</li>
+      <li>Revisa con el punto: 4(2) − 11 = 8 − 11 = −3. Correcto.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 2: paralela por un punto</h2>
+    <p>Encuentra la recta paralela a y = −2/3 x + 5 que pasa por P(3, 1).</p>
+    <div class="wex" id="w2" data-vb="0 0 520 440" data-l="Rectas paralelas del ejemplo 2"><ol class="wsteps">
+      <li>En y = mx + b, la pendiente es el número que multiplica a x: m = −2/3.</li>
+      <li>Paralela: misma pendiente, <b>m = −2/3</b>.</li>
+      <li>Punto-pendiente: y − 1 = −2/3 (x − 3).</li>
+      <li>Multiplica: −2/3 · (−3) = 2, entonces y − 1 = −2/3 x + 2.</li>
+      <li>Despeja: <b>y = −2/3 x + 3</b>.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 3: perpendicular por un punto</h2>
+    <p>Una recta tiene pendiente 3/4. Encuentra la perpendicular que pasa por Q(−3, 2).</p>
+    <div class="wex" id="w3" data-vb="0 0 520 440" data-l="Rectas perpendiculares del ejemplo 3"><ol class="wsteps">
+      <li>Voltea la fracción y cambia el signo: de 3/4 a <b>−4/3</b>.</li>
+      <li>Comprueba: 3/4 · (−4/3) = −12/12 = −1.</li>
+      <li>Punto-pendiente: y − 2 = −4/3 (x + 3).</li>
+      <li>Multiplica: −4/3 · 3 = −4, entonces y − 2 = −4/3 x − 4.</li>
+      <li>Despeja: <b>y = −4/3 x − 2</b>.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejercicios</h2>
+    <p>Puedes escribir fracciones, por ejemplo -4/3. En las ecuaciones, escribe cuánto valen m y b de y = mx + b.</p>
+    <div id="ex"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Decide la relación entre dos rectas solo con sus ecuaciones. Después contesta el quiz y termina con el resumen.</p>
+    <div id="juego"><h3>¿Paralelas, perpendiculares o ninguna?</h3></div>
+  </div></div>
+
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas sobre paralelas, perpendiculares y punto-pendiente.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box"><h3>Paralelas</h3><div class="formula chica">m₁ = m₂</div><p>Misma pendiente y distinta ordenada. Si también la ordenada es igual, son la misma recta.</p></div>
+      <div class="box"><h3>Perpendiculares</h3><div class="formula chica">m₁ · m₂ = −1</div><p>Voltea y cambia el signo: 2/5 se vuelve −5/2; −3 se vuelve 1/3.</p></div>
+      <div class="box"><h3>Punto-pendiente</h3><div class="formula chica">y − y₁ = <span class="cm">m</span>(x − x₁)</div><ol><li>Consigue la pendiente.</li><li>Sustituye el punto, cuidando los signos.</li><li>Multiplica y despeja y.</li><li>Comprueba con el punto.</li></ol></div>
+      <div class="box"><h3>Errores comunes</h3><ul><li>Voltear la fracción y olvidar cambiar el signo, o al revés.</li><li>Escribir x − 3 cuando el punto tiene x₁ = −3. Es x + 3.</li><li>Multiplicar m solo por x y no por el otro término del paréntesis.</li><li>Comparar las ordenadas en lugar de las pendientes.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/geometria.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+const{V,add,sub,mul,len,unit,mid,pts,sn,cs,tn,COL,K3,SD,ENDS}=G;
+A.capitulo('m6');
+
+const{plano,planoDrag,PT,par,fr,frT,frH,ordT,ordH,ppT,ppH,rectaDe}=G;
+const CA='var(--ca)',CB='var(--cb)',CC='var(--cc)',DX='var(--dx)',DY='var(--dy)',M_='var(--m)',N_='var(--n)';
+/* lista de pendientes para los controles */
+const PEND=[[-4,1],[-3,1],[-2,1],[-3,2],[-4,3],[-1,1],[-3,4],[-2,3],[-1,2],[0,1],[1,2],[2,3],[3,4],[1,1],[4,3],[3,2],[2,1],[3,1],[4,1]].map(([n,d])=>fr(n,d));
+const ig=(a,b)=>a.n===b.n&&a.d===b.d,por=(a,b)=>fr(a.n*b.n,a.d*b.d),perp=m=>fr(-m.d,m.n),P_=m=>m.n<0?`(${frT(m)})`:frT(m);
+const recta=(L,m,b,c,st='')=>L.recta(V(0,b.n/b.d),V(m.d,b.n/b.d+m.n),`stroke:${c};${st}`);
+
+/* ---------- intro: calles ---------- */
+{const draw=()=>{const k=+$('#cl').value,m=fr(k,2),g=limpia($('#cl-s')),L=plano(g,{x0:-6,x1:6,y0:-6,y1:6,num:false}),v=m.n/m.d,u=unit(V(1,v)),n=V(-u.y,u.x),calle=(p,d,c)=>{L.recta(p,add(p,d),`stroke:${c};stroke-width:24;opacity:.22`);L.recta(p,add(p,d),`stroke:${c};stroke-width:3`)};
+   calle(mul(n,1.8),u,CA);calle(mul(n,-1.8),u,CA);calle(V(0,0),n,CB);const q=s=>add(mul(n,s),mul(n,0));for(const s of[1.8,-1.8])G.rmark(g,L.p(q(s).x,q(s).y),L.p(add(q(s),u).x,add(q(s),u).y),L.p(0,0),15);
+   $('#cl-o').textContent=frT(m);$('#cl-ro').innerHTML=`<div><small>Principal</small><b class="ca">${frT(m)}</b></div><div><small>Paralela</small><b class="ca">${frT(m)}</b></div><div><small>Perpendicular</small><b class="cb">${k?frT(perp(m)):'no existe'}</b></div>`};
+ $('#cl').oninput=draw;draw()}
+
+/* ---------- comparar dos rectas ---------- */
+{const i1=$('#m1'),i2=$('#m2'),draw=()=>{const a=PEND[i1.value],b=PEND[i2.value],g=limpia($('#mm-s')),L=plano(g,{x0:-7,x1:7,y0:-7,y1:7}),pa=ig(a,b),pr=por(a,b),pe=pr.n===-1&&pr.d===1,va=a.n/a.d,vb=b.n/b.d;
+   L.recta(V(0,1),V(1,1+va),`stroke:${CA}`);L.recta(V(0,pa?-3:1),V(1,(pa?-3:1)+vb),`stroke:${CB}`);if(pe)G.rmark(g,L.p(0,1),L.p(1,1+va),L.p(1,1+vb),18);
+   $('#m1-o').textContent=frT(a);$('#m2-o').textContent=frT(b);$('#mm-c').innerHTML=`<span class="ca">m₁ = ${frT(a)}</span>, <span class="cb">m₂ = ${frT(b)}</span><br>m₁ · m₂ = ${P_(a)} · ${P_(b)} = <b>${frT(pr)}</b>`;
+   const M=$('#mm-m');M.className='msg'+(pa||pe?' ok':'');M.textContent=pa?'Pendientes iguales: son paralelas.':pe?'El producto es −1: son perpendiculares.':'Ni paralelas ni perpendiculares: se cortan en otro ángulo.';$('#mm-pe').disabled=!a.n};
+ i1.oninput=i2.oninput=draw;$('#mm-pa').onclick=()=>{i2.value=i1.value;draw()};$('#mm-pe').onclick=()=>{const p=perp(PEND[i1.value]),k=PEND.findIndex(q=>ig(q,p));if(k>=0){i2.value=k;draw()}else{/* −1/4, 1/3… no están en la lista: usa la pareja más cercana disponible */i1.value=PEND.findIndex(q=>ig(q,fr(Math.sign(PEND[i1.value].n)*2)));i2.value=PEND.findIndex(q=>ig(q,perp(PEND[i1.value])));draw()}};draw()}
+
+/* ---------- por qué el producto es −1 ---------- */
+A.animador('#an',(g,i,nw)=>{const L=plano(g,{x0:-6,x1:6,y0:-3.3,y1:7,num:false}),O=V(0,0),a=V(4,3),b=V(-3,4);
+  L.recta(O,a,`stroke:${CA}`);L.poli([O,V(4,0),a],`fill:${CA};fill-opacity:.12`);L.seg(O,V(4,0),`stroke:${DX};stroke-width:5`);L.seg(V(4,0),a,`stroke:${DY};stroke-width:5`);L.txt(2,0,'avanza 4',{dy:24,cls:'sl',col:DX});L.txt(4,1.5,'sube 3',{dx:40,dy:6,cls:'sl',col:DY});
+  if(i>=1){L.recta(O,b,`stroke:${CB}`,nw(1));L.poli([O,V(0,4),b],`fill:${CB};fill-opacity:.12`,nw(1));L.seg(O,V(0,4),`stroke:${DX};stroke-width:5`,nw(1));L.seg(V(0,4),b,`stroke:${DY};stroke-width:5`,nw(1));const q=[0,90].map(t=>{const p=L.p(1.4*cs(t+36.87),1.4*sn(t+36.87));return p}),r=1.4*L.s;S('path',{d:`M${q[0].x} ${q[0].y}A${r} ${r} 0 0 0 ${q[1].x} ${q[1].y}`,class:nw(1),style:'fill:none;stroke:var(--t);stroke-width:3'},g);L.txt(.95,1.75,'90°',{cls:'al',col:'var(--t)'})}
+  if(i>=2){L.txt(0,2.6,'sube 4',{dx:42,dy:-14,cls:'sl '+(nw(2)||''),col:DX});L.txt(-1.5,4,'avanza −3',{dy:-12,cls:'sl '+(nw(2)||''),col:DY})}
+  L.txt(5,4.6,'m₁ = 3/4',{cls:'sl',col:CA});if(i>=3)L.txt(-4.6,3.2,'m₂ = −4/3',{cls:'sl '+(nw(3)||''),col:CB});if(i>=4)L.txt(0,-2.5,'m₁ · m₂ = −1',{cls:'vl '+(nw(4)||'')});L.punto(0,0,{col:'var(--ink)'})});
+
+/* ---------- constructor punto-pendiente ---------- */
+{const P={P:V(-3,2)},cf={x0:-7,x1:7,y0:-7,y1:7},svg=$('#pp-s'),draw=()=>{const m=PEND[$('#pp').value],{x,y}=P.P,g=limpia(svg),L=plano(g,cf),r=rectaDe(x,y,m);L.recta(V(x,y),V(x+m.d,y+m.n),`stroke:${M_}`);
+   if(m.n){const s=x+m.d>6||Math.abs(y+m.n)>6.5?-1:1,e=V(x+s*m.d,y),q=V(e.x,y+s*m.n);L.seg(V(x,y),e,`stroke:${DX};stroke-dasharray:8 6`);L.seg(e,q,`stroke:${DY};stroke-dasharray:8 6`);L.punto(q.x,q.y,{col:M_,r:6})}
+   L.punto(x,y,{key:'P',col:CA,txt:PT('P',x,y),dx:m.n>0?-34:34});$('#pp-o').textContent=frT(m);
+   $('#pp-c').innerHTML=`y − ${par(y)} = <span class="cm">${frH(m)}</span>(x − ${par(x)})<br><b>${ppH(x,y,m)}</b><br>Despejando y: <b>${ordH(r.m,r.b)}</b>`};
+ $('#pp').oninput=draw;planoDrag(svg,P,cf,draw);draw()}
+
+/* ---------- ejemplos ---------- */
+A.ejemplo('#w1',(g,k)=>{const L=plano(g,{x0:-5,x1:8,y0:-7.5,y1:3.5});if(k>=2){L.recta(V(2,-3),V(3,1),`stroke:${M_}`);L.seg(V(2,-3),V(3,-3),`stroke:${DX};stroke-dasharray:8 6`);L.seg(V(3,-3),V(3,1),`stroke:${DY};stroke-dasharray:8 6`);L.txt(3,-1,'4',{dx:16,col:DY,cls:'sl'});L.txt(2.5,-3,'1',{dy:22,col:DX,cls:'sl'})}L.punto(2,-3,{col:CA,txt:'A(2, −3)',dx:-46,dy:6});if(k>=4)L.txt(5.4,2,'y = 4x − 11',{col:M_,cls:'sl'})});
+A.ejemplo('#w2',(g,k)=>{const L=plano(g,{x0:-4,x1:9,y0:-3,y1:8});recta(L,fr(-2,3),fr(5),CB);L.txt(4.2,4.5,'y = −2/3 x + 5',{col:CB,cls:'al'});if(k>=3)recta(L,fr(-2,3),fr(3),M_);L.punto(3,1,{col:CA,txt:'P(3, 1)',dy:k>=3?28:-16,dx:k>=3?-20:0});if(k>=5){L.punto(0,3,{col:N_,r:6});L.txt(-2,2.6,'b = 3',{col:N_,cls:'sl'})}});
+A.ejemplo('#w3',(g,k)=>{const L=plano(g,{x0:-8,x1:5,y0:-4,y1:7});recta(L,fr(3,4),fr(17,4),CB);L.txt(3.5,5,'m = 3/4',{col:CB,cls:'sl'});if(k>=3){recta(L,fr(-4,3),fr(-2),M_);G.rmark(g,L.p(-3,2),L.p(1,5),L.p(0,-2),17)}L.punto(-3,2,{col:CA,txt:'Q(−3, 2)',dx:-52,dy:12});if(k>=5){L.punto(0,-2,{col:N_,r:6});L.txt(0,-2,'b = −2',{col:N_,cls:'sl',dx:42,dy:4})}});
+
+/* ---------- ejercicios ---------- */
+const cM=m=>({l:'m =',a:m.n/m.d,r:frT(m)}),cB=b=>({l:'b =',a:b.n/b.d,r:frT(b)});
+const desp=(x,y,m)=>{const r=rectaDe(x,y,m),k=fr(-m.n*x,m.d);return[`Punto-pendiente: ${ppT(x,y,m)}.`,`Multiplica: ${P_(m)} · ${par(-x)} = ${frT(k)}.`,`b = ${frT(k)} + ${par(y)} = ${frT(r.b)}. La recta es <b>${ordT(r.m,r.b)}</b>.`]};
+const VB='0 0 440 320',figR=(x,y,m,otra)=>g=>{const L=plano(g,{x0:-11,x1:11,y0:-8,y1:8,et:4});if(otra)recta(L,otra[0],otra[1],CB,'stroke-width:3');else L.recta(V(x,y),V(x+m.d,y+m.n),`stroke:${M_};stroke-width:3`);L.punto(x,y,{col:CA,txt:PT('P',x,y)})};
+const ePP=(x,y,m)=>{const r=rectaDe(x,y,m);return{txt:`Una recta pasa por ${PT('P',x,y)} y su pendiente es ${frT(m)}. Escríbela como y = mx + b.`,vb:VB,draw:figR(x,y,m),campos:[cM(m),cB(r.b)],pista:'Usa y − y₁ = m(x − x₁), multiplica y despeja y.',sol:desp(x,y,m)}};
+const ePa=(x,y,m,b)=>{const r=rectaDe(x,y,m);return{txt:`Encuentra la recta <b>paralela</b> a ${ordT(m,b)} que pasa por ${PT('P',x,y)}.`,vb:VB,draw:figR(x,y,m,[m,b]),campos:[cM(m),cB(r.b)],pista:'Las paralelas tienen la misma pendiente. Solo cambia b.',sol:[`Misma pendiente: m = ${frT(m)}.`,...desp(x,y,m)]}};
+const ePe=(x,y,m,b)=>{const p=perp(m),r=rectaDe(x,y,p);return{txt:`Encuentra la recta <b>perpendicular</b> a ${ordT(m,b)} que pasa por ${PT('P',x,y)}.`,vb:VB,draw:figR(x,y,p,[m,b]),campos:[cM(p),cB(r.b)],pista:'Voltea la pendiente y cámbiale el signo. Después usa punto-pendiente.',sol:[`Recíproca negativa de ${frT(m)}: m = ${frT(p)}. Comprueba: ${P_(m)} · ${P_(p)} = −1.`,...desp(x,y,p)]}};
+const REL=['paralelas','perpendiculares','ninguna'];
+const eRel=(m1,m2)=>{const c=ig(m1,m2)?0:m1.n&&m2.n&&m1.n*m2.n===-m1.d*m2.d?1:2;return{txt:`Dos rectas tienen pendientes ${frT(m1)} y ${frT(m2)}. ¿Cómo son?`,campos:[{l:'Son:',tipo:'sel',ops:REL,a:c}],pista:'¿Son iguales? Si no, multiplícalas. ¿Da −1?',sol:[c===0?'Las pendientes son iguales: <b>paralelas</b>.':`Producto: ${P_(m1)} · ${P_(m2)} = ${frT(por(m1,m2))}.`,...(c===0?[]:[c===1?'Da −1: son <b>perpendiculares</b>.':'No son iguales ni el producto es −1: <b>ninguna</b>.'])]}};
+const rm=()=>fr(pick([-1,1])*ri(1,4),ri(1,4)),pr=()=>[ri(-6,6),ri(-5,5)];
+A.ejercicios('#ex',[eRel(fr(2,5),fr(-5,2)),ePP(1,5,fr(3)),ePP(-4,2,fr(-1,2)),ePa(2,-1,fr(3),fr(4)),ePe(4,1,fr(2),fr(-3)),
+ {txt:'La recta L₁ pasa por (0, 1) y (3, 3). La recta L₂ pasa por (1, 5) y (3, 2). Calcula sus pendientes y di cómo son.',campos:[{l:'m₁ =',a:2/3,r:'2/3'},{l:'m₂ =',a:-3/2,r:'−3/2'},{l:'Son:',tipo:'sel',ops:REL,a:1}],pista:'Calcula cada pendiente con sus dos puntos y luego multiplícalas.',sol:['m₁ = (3 − 1) / (3 − 0) = <b>2/3</b>.','m₂ = (2 − 5) / (3 − 1) = <b>−3/2</b>.','2/3 · (−3/2) = −1: son <b>perpendiculares</b>.']}],
+ ()=>{const[x,y]=pr(),m=rm();return pick([()=>ePP(x,y,m),()=>ePa(x,y,m,fr(ri(-5,5))),()=>ePe(x,y,m,fr(ri(-5,5))),()=>eRel(m,pick([m,perp(m),fr(m.d,m.n),fr(-m.n,m.d)]))])()});
+
+/* ---------- juego ---------- */
+const CFJ={x0:-8,x1:8,y0:-8,y1:8,et:4};
+A.juego('#juego',()=>{const m=rm(),t=ri(0,2);let q=t===0?m:t===1?perp(m):pick([fr(m.d,m.n),fr(-m.n,m.d)]);const c=ig(m,q)?0:m.n*q.n===-m.d*q.d?1:2,b1=fr(ri(-4,4)),b2=fr(b1.n+pick([-3,3,4,-4]));
+  return{txt:`${ordT(m,b1)}<br>${ordT(q,b2)}`,draw:g=>{const L=plano(g,CFJ);L.txt(0,0,'Responde y te muestro las dos rectas',{cls:'sl',dy:-40})},tras:g=>{const L=plano(g,CFJ);recta(L,m,b1,CA);recta(L,q,b2,CB)},ops:['Paralelas','Perpendiculares','Ninguna'],c,why:c===0?`Las dos tienen pendiente ${frT(m)} y distinta ordenada.`:`El producto de las pendientes es ${P_(m)} · ${P_(q)} = ${frT(por(m,q))}${c===1?'.':', no −1, y tampoco son iguales.'}`}},{vb:'0 0 440 440',otro:'Otras dos rectas',l:'Plano con las dos rectas'});
+
+A.quiz('m6',[
+ {q:'Dos rectas paralelas tienen…',o:['la misma pendiente','pendientes con producto −1','la misma ordenada al origen','pendientes opuestas'],c:0,e:'Misma pendiente y distinta ordenada. Suben igual, por eso nunca se cruzan.'},
+ {q:'¿Cuál pendiente es perpendicular a 2/7?',o:['7/2','−2/7','−7/2','2/7'],c:2,e:'Volteas y cambias el signo: −7/2. El producto es −14/14 = −1.'},
+ {q:'¿Cuál pendiente es perpendicular a −5?',o:['5','1/5','−1/5','0'],c:1,e:'−5 es −5/1. Volteas y cambias el signo: 1/5.'},
+ {q:'¿Cuál es la ecuación punto-pendiente de la recta por (4, −1) con m = 2?',o:['y − 1 = 2(x − 4)','y + 1 = 2(x − 4)','y + 1 = 2(x + 4)','y − 4 = 2(x + 1)'],c:1,e:'y − (−1) = 2(x − 4), es decir, y + 1 = 2(x − 4).'},
+ {q:'Esa misma recta, despejando y, es…',o:['y = 2x − 9','y = 2x − 5','y = 2x + 7','y = 2x − 7'],c:0,e:'y + 1 = 2x − 8, entonces y = 2x − 9. Comprueba: 2(4) − 9 = −1.'},
+ {q:'¿Cómo son y = 3x + 1 y y = −3x + 1?',o:['Paralelas','Perpendiculares','Ninguna de las dos','La misma recta'],c:2,e:'3 y −3 no son iguales, y su producto es −9, no −1.'},
+ {q:'¿Qué punto está seguro en la recta y − 3 = 5(x + 2)?',o:['(2, 3)','(−2, 3)','(−2, −3)','(3, −2)'],c:1,e:'x + 2 = x − (−2). El punto es (−2, 3).'},
+ {q:'¿Cuál recta es paralela a y = −x + 4?',o:['y = x + 4','y = −x − 2','y = 4x − 1','y = 1/4 x'],c:1,e:'La pendiente de y = −x + 4 es −1. Solo y = −x − 2 tiene la misma.'},
+ {q:'Una recta horizontal y una vertical son…',o:['paralelas','perpendiculares, aunque no puedas multiplicar sus pendientes','ninguna de las dos','la misma recta'],c:1,e:'Se cortan en 90°. La pendiente de la vertical no existe, por eso la regla del −1 no aplica.'},
+ {q:'¿Cuál es la perpendicular a y = 1/2 x que pasa por (0, 3)?',o:['y = 2x + 3','y = −2x + 3','y = −1/2 x + 3','y = −2x'],c:1,e:'La pendiente perpendicular es −2, y (0, 3) está en el eje y, así que b = 3.'}]);
+}
+</script>
+</body>
+</html>

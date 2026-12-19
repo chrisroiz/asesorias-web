@@ -1,0 +1,276 @@
+/* ==========================================================
+   Asesorías · estilos compartidos
+   La materia se elige con la clase del body: "mat" o "bio".
+   ========================================================== */
+
+/* ---------- 1. Colores ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1621);
+  --band:light-dark(#f0f4f8,#142233);
+  --card:light-dark(#ffffff,#172a40);
+  --soft:light-dark(#f2f5f8,#1b2e45);
+  --ink:light-dark(#13202e,#e6edf5);
+  --mut:light-dark(#5a6878,#9cadc0);
+  --line:light-dark(#cbd8e5,#2c4059);
+  --azul:light-dark(#1456b0,#7ab2ff);
+  --verde:light-dark(#17824f,#5fd39a);
+  --pri:var(--azul);
+  --ok:light-dark(#11804c,#4ed38f);
+  --bad:light-dark(#c02b2b,#ff8a8a);
+  /* Matemáticas: un color por cada par lado-ángulo */
+  --ca:light-dark(#1b65c2,#66a8ff);
+  --cb:light-dark(#b24a0c,#ff9d57);
+  --cc:light-dark(#0a7364,#3fd4b9);
+  /* La recta: un color fijo por concepto en todos los capítulos */
+  --m:var(--cb);                              /* pendiente */
+  --n:var(--cc);                              /* ordenada al origen */
+  --t:light-dark(#ad2a68,#ff8fbe);            /* ángulo de inclinación */
+  --dx:var(--ca);                             /* avance horizontal */
+  --dy:light-dark(#477211,#a5d860);           /* subida vertical */
+  /* Biología */
+  --p1:light-dark(#17824f,#5fd39a);
+  --p2:light-dark(#1b65c2,#66a8ff);
+  --p3:light-dark(#9c5410,#ffb066);
+  --p4:light-dark(#ad2a68,#ff8fbe);
+  --o:light-dark(#d9442b,#ff7a63);
+  --h:light-dark(#8a97a6,#c9d3de);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.mat{--band:light-dark(#e4f0fb,#132337);--pri:var(--azul)}
+.bio{--band:light-dark(#e6f4ec,#122a20);--pri:var(--verde)}
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.1;margin:0 0 .45em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:clamp(21px,2.4vw,26px)}
+h4{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}
+button{font:inherit;cursor:pointer}
+a{color:var(--pri)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.tint{background:var(--band)}
+.sec{margin-top:clamp(28px,4vw,52px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+
+/* ---------- 3. Encabezado y pie ---------- */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);max-width:none}
+.top nav{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
+.top nav a,.sub a{flex:none;padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center}
+.top nav a:hover,.sub a:hover{background:var(--soft)}
+.top nav a.on{background:var(--pri);color:var(--bg)}
+.top .btn{flex:none;font-size:15px;padding:8px 14px}
+@media(max-width:700px){#fs{display:none}}
+.sub{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(5vw,16px)}
+.sub a{border:1px solid var(--line);background:var(--card)}
+.sub a.on{border-color:var(--pri);color:var(--pri);font-weight:600}
+.foot{border-top:1px solid var(--line);padding:22px max(5vw,16px) 34px}
+.foot .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.next{margin-top:36px;display:flex;justify-content:flex-end}
+
+/* ---------- 4. Piezas comunes ---------- */
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:hover{border-color:var(--pri)}
+.btn.pri{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2,.cols2,.cols3{display:grid;gap:clamp(16px,2.4vw,32px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){
+  .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .grid2.even,.cols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+.fig svg{display:block;width:100%;height:auto}
+.fig.plano{max-width:600px;width:100%;justify-self:center}
+figcaption,.cap{font-size:15px;color:var(--mut);padding:8px 14px 12px;margin:0}
+.figfirst>.fig{order:-1}
+@media(min-width:900px){.figfirst>.fig{order:0}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px)}
+.box>:last-child{margin-bottom:0}
+.tip{border-left:5px solid var(--pri);background:var(--card);border-radius:12px;padding:14px 18px;margin:16px 0}
+.tint .tip,.tip{box-shadow:inset 0 0 0 1px var(--line)}
+.tip p{margin:0}
+.tip.cuidado{border-color:var(--cb)}
+.lead{font-size:clamp(18px,1.8vw,20px)}
+.mut{color:var(--mut)}
+.small{font-size:15px}
+.ca{color:var(--ca)}.cb{color:var(--cb)}.cc{color:var(--cc)}
+.cm{color:var(--m)}.cn{color:var(--n)}.ct{color:var(--t)}.cdx{color:var(--dx)}.cdy{color:var(--dy)}
+.lista{margin:0 0 1em;padding-left:1.2em}.lista li{margin:.35em 0}
+.msg{font-size:19px;font-weight:500;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:12px 0;max-width:none}
+.msg.ok{border-color:var(--ok);color:var(--ok)}
+.fuente{font-size:14px;color:var(--mut);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--soft);font-size:15px}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 10px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:14px;color:var(--mut);font-weight:500}
+td b{font-weight:600}
+/* Tablas que en celular se vuelven fichas (cada td lleva data-l) */
+@media(max-width:640px){
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack tr:last-child{border:0}
+  .stack td{border:0;padding:3px 0}
+  .stack td[data-l]::before{content:attr(data-l);display:block;color:var(--mut);font-size:13px}
+}
+
+/* ---------- 5. Fórmulas ---------- */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+.formula{font-size:clamp(23px,3.4vw,38px);font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:.25em;margin:.3em 0 .6em}
+.formula.chica{font-size:clamp(20px,2.6vw,28px)}
+.raiz{border-top:2px solid currentColor;padding:.05em .15em 0}
+.calc{font-size:18px;line-height:1.8;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;overflow-x:auto}
+
+/* ---------- 6. Dibujos SVG ---------- */
+svg text{font-family:Lexend,system-ui,sans-serif;text-anchor:middle}
+.mat svg text{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.mat svg text.limpio{stroke:none}
+.vl{font-size:24px;font-weight:600}.sl{font-size:19px;font-weight:500}.al{font-size:16px;font-weight:500}
+.tx{font-size:17px;fill:var(--ink)}.txm{font-size:15px;fill:var(--mut)}
+.tfill{fill:var(--pri);fill-opacity:.06}
+.drag{touch-action:none}
+.hd{cursor:grab}.hit{fill:transparent}.dt{stroke:var(--card);stroke-width:3}
+.tap{cursor:pointer}
+.nw{animation:fi .9s ease both}
+@keyframes fi{from{opacity:0}}
+.draw.nw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.1s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pop{animation:pop .5s ease both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.drop{animation:drop 1.4s ease forwards}
+@keyframes drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.come{animation:come .9s ease forwards}
+@keyframes come{0%{transform:translateY(-70px);opacity:0}100%{transform:translateY(0);opacity:1}}
+
+/* ---------- 7. Controles ---------- */
+input[type=range]{width:100%;accent-color:var(--pri);min-height:44px;margin:0}
+input[type=text]{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:7.5em;min-height:44px}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+label.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+label.ck input{width:20px;height:20px;accent-color:var(--pri)}
+.sliders{display:grid;gap:4px 16px;grid-template-columns:minmax(0,1fr);margin:10px 0}
+@media(min-width:600px){.sliders{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.sliders label{font-size:15px;color:var(--mut)}
+.sliders output{font-weight:600;color:var(--ink)}
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.ro div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.ro small{display:block;color:var(--mut);font-size:13px}
+.ro b{font-size:clamp(17px,2vw,22px);font-weight:600}
+
+/* ---------- 8. Animación paso a paso ---------- */
+.anim{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.anim{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 48px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:opacity .3s}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--soft);color:var(--mut)}
+.steps li p{margin:0}
+.steps li.todo{opacity:.45}
+.steps li.cur{background:var(--card);border-color:var(--pri)}
+.steps li.cur::before,.steps li.done::before{background:var(--pri);color:var(--bg)}
+.eq{font-size:19px;font-weight:500;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:.2em}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ctr .mut{font-size:15px;margin-left:auto}
+
+/* ---------- 9. Ejemplos que se revelan ---------- */
+.wex{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.wex{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.wsteps{margin:0 0 14px;padding-left:1.4em}
+.wsteps li{margin:.5em 0}
+.wsteps li.todo{display:none}
+.wsteps li.nw{animation:fi .7s both}
+
+/* ---------- 10. Ejercicios ---------- */
+.exs{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.exs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ex-h{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.ex-h p{margin:0}
+.ex-n{flex:none;min-width:32px;height:32px;padding:0 6px;border-radius:16px;display:grid;place-items:center;background:var(--pri);color:var(--bg);font-weight:600;font-size:15px}
+.ex svg{display:block;width:100%;max-width:440px;height:auto;margin:8px auto}
+.ex-in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.campo{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.campo input[type=text]{width:6.5em}
+.campo input.largo{width:min(16em,100%)}
+.fb{min-height:1.6em;margin:8px 0;font-weight:500}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hint{background:var(--soft);border-radius:10px;padding:10px 14px;margin:8px 0 0}
+.sol{background:var(--soft);border-radius:10px;padding:10px 14px 10px 2.2em;margin:8px 0 0}
+.sol li{margin:.3em 0}
+
+/* ---------- 11. Relacionar y clasificar ---------- */
+.match{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.match{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sc p{margin:0 0 8px}
+.sc select{width:100%}
+.sc.ok{border-color:var(--ok)}.sc.no{border-color:var(--bad)}
+.sc small{display:block;margin-top:6px;font-size:15px}
+.sort{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.sort{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.sort{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.it{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.it b{font-size:17px;font-weight:600}
+.it .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.it .ch button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:14px;padding:4px 6px}
+.it .ch button.sel{border-color:var(--ink);font-weight:600}
+.it.ok{border-color:var(--ok)}.it.no{border-color:var(--bad)}
+.it small{font-size:14px;color:var(--mut)}
+
+/* ---------- 12. Juego y quiz ---------- */
+.game{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.game{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.choice{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:14px 0}
+.choice button{min-height:60px;font-size:18px;font-weight:500;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.score{font-size:15px;color:var(--mut)}
+.quiz{max-width:860px}
+.prog{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--pri);transition:width .4s}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opts button{text-align:left;min-height:56px;padding:12px 16px;font-size:17px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.opts button:hover:not(:disabled),.choice button:hover:not(:disabled){border-color:var(--pri)}
+.opts button.ok,.choice button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.no,.choice button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.qq{font-size:clamp(19px,2.2vw,23px);font-weight:500}
+.res{font-size:clamp(44px,7vw,72px);font-weight:600;color:var(--pri);line-height:1;margin:.1em 0 .2em}
+.sum{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sum ul,.sum ol{margin:0;padding-left:1.2em}
+.sum li{margin:.35em 0}
+
+/* ---------- 13. Portada e índices ---------- */
+.materias{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.materias{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.materia{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:16px;padding:clamp(18px,2.6vw,30px)}
+.materia:hover{border-color:var(--c)}
+.materia h2{color:var(--c);font-size:clamp(26px,3vw,36px)}
+.materia p:last-child{margin:0;color:var(--mut)}
+.caps{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.capit{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:14px 16px}
+@media(min-width:800px){.capit{grid-template-columns:64px minmax(0,1fr) 220px}}
+.capit:hover{border-color:var(--c)}
+.capit .num{font-size:26px;font-weight:600;color:var(--c)}
+.capit .tit{font-size:19px;font-weight:500;line-height:1.25}
+.capit .tit small{display:block;font-size:15px;font-weight:400;color:var(--mut);margin-top:4px;line-height:1.4}
+.capit .cuando{font-size:15px;color:var(--mut);grid-column:2}
+@media(min-width:800px){.capit .cuando{grid-column:3;text-align:right}}
+.capit .cuando b{color:var(--ink);font-weight:500;display:block}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;background:var(--soft);color:var(--ink)}
+.pill.sig{background:var(--c);color:var(--bg)}
+
+.row+.row{margin-top:10px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw.nw{stroke-dashoffset:0}}

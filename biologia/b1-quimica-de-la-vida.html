@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>B1. La química de la vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.bars{display:grid;gap:6px;margin:14px 0}
+.bar{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px}
+.bar b{font-size:18px}.bar .tr{height:22px;border-radius:6px;background:var(--soft);overflow:hidden}.bar .tr i{display:block;height:100%;border-radius:6px;width:0;transition:width 1.2s ease}
+.levels{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.levels{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.lv{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left;color:var(--ink);min-height:44px}
+.lv.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--card))}
+.lv svg{width:100%;height:70px;display:block}.lv b{display:block;font-size:17px;margin-top:4px}.lv span{font-size:13px;color:var(--mut)}
+.qs{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.qs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.qs .box p{margin:0}
+.ptable{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media(min-width:700px){.ptable{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.el{aspect-ratio:1;border-radius:12px;border:2px solid transparent;color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;min-height:44px}
+.el b{font-size:clamp(20px,2.6vw,28px);line-height:1}.el span{font-size:11px;opacity:.9;line-height:1.1;text-align:center}
+.el.c1{background:var(--p1)}.el.c2{background:var(--p2)}.el.c3{background:var(--p3)}.el.sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--bg) inset}
+.el.dim{opacity:.25}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.keys button{border:0;border-radius:999px;padding:8px 14px;color:var(--bg);font-size:15px;min-height:44px}.keys .k0{background:var(--ink);color:var(--bg)}.keys .k1{background:var(--p1)}.keys .k2{background:var(--p2)}.keys .k3{background:var(--p3)}
+.eldet{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:center}
+.eldet .sym{width:90px;height:90px;border-radius:16px;display:grid;place-items:center;font-size:40px;font-weight:600;color:var(--bg)}
+.eldet h3{margin:0}.eldet p{margin:.2em 0 0}
+.cls{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.cls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cls .box{border-top:6px solid}.cls p{margin:0;font-size:15px}
+.wtog{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.props{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.props button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.props button.on{background:var(--pri);border-color:var(--pri);color:var(--bg)}
+.ptxt h3{margin-bottom:.3em}.ptxt .why{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px}
+.jig{animation:jig 2.4s ease-in-out infinite alternate}@keyframes jig{to{transform:translate(3px,-2px) rotate(4deg)}}
+.rise{animation:rise 3s ease-in-out infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.tree{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.tree{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+.bld .types{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+.stage div{text-align:center;padding:10px 6px;border-radius:12px;background:var(--soft);font-size:14px;color:var(--mut);transition:all .3s}.stage div b{display:block;font-size:16px;color:var(--ink)}
+.stage div.on{background:var(--pri);color:var(--bg)}.stage div.on b{color:var(--bg)}
+.wcount{font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--p2)}
+.tree .box h3{margin-bottom:.3em}
+</style>
+</head>
+<body class="bio">
+<main>
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>La química de la vida</h1>
+      <p class="lead">Tú, una planta y una bacteria están hechos de los mismos ingredientes: unos cuantos elementos químicos que se combinan en moléculas. Hoy vamos a ver cuáles son, por qué el agua es tan especial y cómo se arman las grandes moléculas de la vida.</p>
+      <div class="tip"><p><b>Pregunta para arrancar:</b> si pudieras separar tu cuerpo en elementos químicos, ¿cuál crees que pesaría más? Piénsalo antes de ver la gráfica.</p></div>
+      <div class="row" style="margin-top:16px"><button class="btn pri" id="h-go" type="button">Mostrar de qué estamos hechos</button></div>
+    </div>
+    <div class="box">
+      <h3 style="margin-bottom:4px">Elementos del cuerpo humano</h3>
+      <p class="mut small" style="margin:0">Porcentaje de la masa corporal. Valores aproximados: cambian según la persona y el libro.</p>
+      <div class="bars" id="h-bars"></div>
+      <p class="small" id="h-note" style="margin:0" hidden>Cuatro elementos (oxígeno, carbono, hidrógeno y nitrógeno) forman alrededor del 96 % de tu masa. El oxígeno gana porque la mayor parte de tu cuerpo es <b>agua</b> (H₂O).</p>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>De lo más pequeño a la célula</h2>
+    <p>La materia viva se organiza en niveles. Cada nivel se forma con piezas del anterior. Toca cada nivel para ver qué es.</p>
+    <div class="levels" id="lv"></div>
+    <p class="msg box" id="lv-txt" style="margin-top:14px"></p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Lo que vas a aprender hoy</h2>
+    <div class="qs">
+      <div class="box"><h3>Bioelementos</h3><p>Qué elementos forman a los seres vivos, cómo se clasifican (primarios, secundarios y oligoelementos) y para qué sirve cada uno.</p></div>
+      <div class="box"><h3>El agua</h3><p>Por qué la molécula de agua es polar y cómo eso explica sus propiedades: disolver, regular la temperatura, subir por los tallos y flotar al congelarse.</p></div>
+      <div class="box"><h3>Biomoléculas</h3><p>Cómo se clasifican y cómo se unen piezas pequeñas (monómeros) para formar dímeros, oligómeros y polímeros.</p></div>
+    </div>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar: bioelementos y agua</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+<div class="sub"><a href="#elementos">Parte 1: bioelementos y agua</a><a href="#biomoleculas">Parte 2: biomoléculas</a></div>
+
+<!-- ----- Parte 1 ----- -->
+<div class="parte" id="elementos">
+  <div class="band tint"><div class="in">
+    <h2>Bioelementos</h2>
+    <p class="lead">Un <b>bioelemento</b> es un elemento químico que forma parte de los seres vivos. De los más de cien elementos que existen, la vida usa solo unos cuantos, y en cantidades muy distintas. Por eso se clasifican en tres grupos según su abundancia.</p>
+    <div class="cls">
+      <div class="box" style="border-color:var(--p1)"><h3 style="color:var(--p1)">Primarios</h3><p>C, H, O, N, P y S. Son los más abundantes (cerca del 97 % de la masa de tu cuerpo, valor aproximado) y forman las biomoléculas: carbohidratos, lípidos, proteínas y ácidos nucleicos.</p></div>
+      <div class="box" style="border-color:var(--p2)"><h3 style="color:var(--p2)">Secundarios</h3><p>Ca, Na, K, Mg y Cl. Están en menor cantidad, casi siempre como iones (átomos con carga), y regulan funciones: huesos, nervios, músculos.</p></div>
+      <div class="box" style="border-color:var(--p3)"><h3 style="color:var(--p3)">Oligoelementos</h3><p>Fe, I, F, Zn, Cu, Co, Mn y otros. Se necesitan en cantidades diminutas (menos del 0.1 %), pero sin ellos hay enfermedades.</p></div>
+    </div>
+    <p class="mut small" style="margin-top:10px">Algunos libros acomodan ciertos elementos en otro grupo (por ejemplo, el hierro). Usa la clasificación de tu profesor.</p>
+  </div></div>
+
+  <div class="band"><div class="in grid2">
+    <div>
+      <h3>Explora la tabla de la vida</h3>
+      <p>Toca un elemento para ver para qué lo usa tu cuerpo, o filtra por grupo.</p>
+      <div class="keys" id="keys"><button class="k0" data-g="0" type="button">Todos</button><button class="k1" data-g="1" type="button">Primarios</button><button class="k2" data-g="2" type="button">Secundarios</button><button class="k3" data-g="3" type="button">Oligoelementos</button></div>
+      <div class="box eldet" id="eldet"></div>
+    </div>
+    <div class="ptable" id="ptable" style="align-self:start"></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>¿Por qué el carbono es el centro de todo?</h2>
+    <div class="grid2">
+      <div>
+        <p>El carbono puede formar <b>cuatro enlaces</b> a la vez, con otros carbonos y con H, O, N, P y S. Así arma cadenas largas, ramificadas y anillos: el esqueleto de todas las biomoléculas orgánicas.</p>
+        <p>Por eso decimos que la vida en la Tierra está "basada en carbono". Mueve el control para alargar la cadena.</p>
+        <label for="cn" class="mut small">Átomos de carbono: <output id="cno">3</output></label>
+        <input type="range" id="cn" min="1" max="8" value="3" style="width:100%;accent-color:var(--pri);min-height:44px">
+        <p class="small mut" id="cname"></p>
+      </div>
+      <div class="fig"><svg id="csvg" viewBox="0 0 600 240" role="img" aria-label="Cadena de carbonos con hidrógenos"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in grid2">
+    <div>
+      <h2>El agua: la molécula estrella</h2>
+      <p>Una molécula de agua (H₂O) tiene un átomo de oxígeno unido a dos de hidrógeno, en forma de V con un ángulo de unos 104.5°.</p>
+      <p>El oxígeno jala los electrones con más fuerza que los hidrógenos. Por eso el lado del oxígeno queda un poco negativo (δ−) y los hidrógenos un poco positivos (δ+). Una molécula con un lado negativo y otro positivo se llama <b>polar</b>.</p>
+      <p>Como los opuestos se atraen, el H de una molécula se pega al O de otra. Esa atracción se llama <b>puente de hidrógeno</b>, y casi todas las propiedades del agua salen de ahí.</p>
+      <div class="wtog" id="wtog"><button class="btn on" data-w="1" type="button">Una molécula</button><button class="btn" data-w="2" type="button">Muchas moléculas y puentes de hidrógeno</button></div>
+      <p class="mut small" style="margin-top:12px">Además, el agua forma alrededor del 60 % de la masa de un adulto (valor aproximado: cambia con la edad).</p>
+    </div>
+    <div class="fig"><svg id="wsvg" viewBox="0 0 560 400" role="img" aria-label="Molécula de agua polar"></svg></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Propiedades del agua y por qué importan</h2>
+    <p>Elige una propiedad. Cada una se explica con la polaridad y los puentes de hidrógeno.</p>
+    <div class="props" id="props"></div>
+    <div class="grid2">
+      <div class="ptxt" id="ptxt"></div>
+      <div class="fig"><svg id="psvg" viewBox="0 0 560 350" role="img" aria-label="Ilustración de la propiedad del agua"></svg></div>
+    </div>
+    <p class="fuente">Para profundizar: Alberts et al., <i>Molecular Biology of the Cell</i>, 6.ª ed., Panel 2-2, p. 92.</p>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Comprueba: ¿qué propiedad lo explica?</h2>
+    <p>Elige la propiedad del agua que explica cada situación y luego revisa.</p>
+    <div id="scen"></div>
+    <div class="next"><a class="btn pri" href="#biomoleculas">Siguiente: biomoléculas</a></div>
+  </div></div>
+</div>
+
+<!-- ----- Parte 2 ----- -->
+<div class="parte" id="biomoleculas" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Biomoléculas</h2>
+    <p class="lead">Las <b>biomoléculas</b> son las moléculas que forman a los seres vivos. Están hechas de bioelementos, sobre todo de los primarios, y se dividen en dos grandes grupos.</p>
+    <div class="tree">
+      <div class="box"><h3>Inorgánicas</h3><p class="small">También existen fuera de los seres vivos. En general no tienen esqueleto de carbono con hidrógeno.</p><div class="chips"><span>Agua</span><span>Sales minerales</span><span>Gases (O₂, CO₂)</span></div></div>
+      <div class="box"><h3>Orgánicas</h3><p class="small">Tienen un esqueleto de carbono unido a hidrógeno. Las fabrican los seres vivos.</p><div class="chips"><span>Carbohidratos</span><span>Lípidos</span><span>Proteínas</span><span>Ácidos nucleicos</span></div></div>
+    </div>
+    <div class="tip" style="margin-top:16px"><p><b>Trampa común:</b> el CO₂ tiene carbono, pero se considera inorgánico, porque no tiene la cadena de carbono con hidrógeno.</p></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Clasifica: ¿orgánica o inorgánica?</h2>
+    <p>Elige una opción para cada molécula. Te digo al momento si es correcta y por qué.</p>
+    <div id="sort"></div>
+  </div></div>
+
+  <div class="band tint"><div class="in grid2 bld">
+    <div>
+      <h2>Monómeros, dímeros, oligómeros y polímeros</h2>
+      <p>Las biomoléculas grandes se arman como un collar de cuentas. Cada cuenta es un <b>monómero</b> (mono = uno). Al unir monómeros se forman:</p>
+      <ul style="margin:0 0 1em;padding-left:1.2em">
+        <li><b>Dímero:</b> dos monómeros.</li>
+        <li><b>Oligómero:</b> pocos monómeros (más o menos de 3 a 10; el número exacto varía según el libro).</li>
+        <li><b>Polímero:</b> muchos monómeros, a veces miles.</li>
+      </ul>
+      <p>Cada vez que se unen dos monómeros <b>sale una molécula de agua</b>: es una reacción de <b>condensación</b> (o síntesis por deshidratación). Para romper la unión se necesita agua otra vez: es la <b>hidrólisis</b> (hidro = agua, lisis = romper).</p>
+      <div class="types" id="btype"></div>
+      <div class="row"><button class="btn pri" id="b-add" type="button">Unir un monómero</button><button class="btn" id="b-hyd" type="button">Hidrólisis: separar uno</button><button class="btn" id="b-ten" type="button">Hacer un polímero</button></div>
+    </div>
+    <div>
+      <div class="fig"><svg id="bsvg" viewBox="0 0 600 330" role="img" aria-label="Cadena de monómeros"></svg></div>
+      <div class="stage" id="bstage"><div><b>Monómero</b>1</div><div><b>Dímero</b>2</div><div><b>Oligómero</b>3 a 10</div><div><b>Polímero</b>muchos</div></div>
+      <div class="box"><p style="margin:0" id="bname"></p><p style="margin:.4em 0 0">Moléculas de agua liberadas: <span class="wcount" id="bw">0</span></p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Paso a paso: así se unen dos glucosas</h2>
+    <p>Esta es la condensación vista de cerca. Cada hexágono es una glucosa; solo se dibujan los grupos OH que participan.</p>
+    <div class="anim" id="an-con" data-vb="0 0 600 330" data-l="Condensación de dos glucosas"><ol class="steps">
+      <li><p>Dos glucosas sueltas. Cada una tiene grupos <b>OH</b> en su orilla.</p></li>
+      <li><p>Se acomodan con un OH frente al otro.</p></li>
+      <li><p>De un lado sale el <b>OH</b> completo y del otro solo una <b>H</b>.</p></li>
+      <li><p>Esas piezas forman una molécula de agua, que se libera.</p><div class="eq">OH + H → H₂O</div></li>
+      <li><p>El oxígeno que quedó une a las dos glucosas. Ya tienes un <b>dímero</b>: la maltosa.</p></li>
+      <li><p>Para separarlas, el agua regresa y rompe el puente: eso es la <b>hidrólisis</b>.</p></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Las cuatro biomoléculas orgánicas</h2>
+    <p>Cada grupo tiene su propio monómero. Los lípidos son la excepción: no forman cadenas repetidas, sino que se arman con piezas como el glicerol y los ácidos grasos.</p>
+    <div class="tbl"><table class="stack">
+      <thead><tr><th>Biomolécula</th><th>Monómero</th><th>Dímero o ejemplo pequeño</th><th>Polímero</th><th>Función principal</th></tr></thead>
+      <tbody>
+        <tr><td><b>Carbohidratos</b></td><td>Monosacárido (glucosa)</td><td>Disacárido (sacarosa, el azúcar de mesa)</td><td>Polisacárido (almidón, glucógeno, celulosa)</td><td>Energía rápida y estructura</td></tr>
+        <tr><td><b>Lípidos</b></td><td>No tienen monómero que se repita</td><td>Glicerol + ácidos grasos</td><td>No forman polímeros verdaderos</td><td>Reserva de energía y membranas</td></tr>
+        <tr><td><b>Proteínas</b></td><td>Aminoácido</td><td>Dipéptido</td><td>Proteína (polipéptido)</td><td>Estructura, enzimas, transporte, defensa</td></tr>
+        <tr><td><b>Ácidos nucleicos</b></td><td>Nucleótido</td><td>Dinucleótido</td><td>ADN y ARN</td><td>Guardar y usar la información genética</td></tr>
+      </tbody></table></div>
+    <p class="mut small" style="margin-top:10px">En las siguientes clases veremos cada una de estas biomoléculas a detalle.</p>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo resuelto: contar enlaces y agua</h2>
+    <p>Una célula une 6 aminoácidos en una cadena. ¿Cuántos enlaces se forman y cuántas moléculas de agua se liberan? ¿Es un oligómero o un polímero?</p>
+    <div class="wex" id="w1" data-vb="0 0 560 230" data-l="Cadena de seis aminoácidos"><ol class="wsteps">
+      <li>Dibuja las 6 piezas en fila. Las uniones están <b>entre</b> las piezas.</li>
+      <li>Cuenta los huecos entre 6 piezas: hay 6 − 1 = <b>5 enlaces</b>.</li>
+      <li>Cada enlace nuevo libera una molécula de agua: <b>5 moléculas de agua</b>.</li>
+      <li>Son pocas piezas (entre 3 y 10, aproximadamente): es un <b>oligómero</b>, en este caso un oligopéptido.</li>
+      <li>Regla: con n monómeros en una cadena sin ramas se forman n − 1 enlaces y salen n − 1 moléculas de agua.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejercicios</h2>
+    <p>Si te atoras, pide una pista antes de ver la solución.</p>
+    <div id="ex"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Primero relaciona cada bioelemento con su función. Después contesta el quiz final. Al último queda un resumen para estudiar.</p>
+    <div class="box">
+      <h3>Relaciona cada elemento con su función</h3>
+      <div id="match"></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas sobre bioelementos, agua y biomoléculas.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box"><h3>Bioelementos</h3><ul>
+        <li><b>Primarios:</b> C, H, O, N, P, S. Forman las biomoléculas.</li>
+        <li><b>Secundarios:</b> Ca, Na, K, Mg, Cl. Casi siempre como iones.</li>
+        <li><b>Oligoelementos:</b> Fe, I, F, Zn, Cu, Co, Mn. Muy poca cantidad, pero indispensables.</li>
+        <li>El carbono forma 4 enlaces: es el esqueleto de las moléculas orgánicas.</li></ul></div>
+      <div class="box"><h3>El agua</h3><ul>
+        <li>Molécula polar: O con δ−, H con δ+. Se une a otras por puentes de hidrógeno.</li>
+        <li>Disolvente casi universal, alto calor específico, alto calor de vaporización.</li>
+        <li>Cohesión y adhesión: capilaridad y tensión superficial.</li>
+        <li>El hielo es menos denso que el agua líquida y flota.</li>
+        <li>Participa en reacciones: hidrólisis y fotosíntesis.</li></ul></div>
+      <div class="box"><h3>Biomoléculas</h3><ul>
+        <li><b>Inorgánicas:</b> agua, sales minerales, gases.</li>
+        <li><b>Orgánicas:</b> carbohidratos, lípidos, proteínas, ácidos nucleicos.</li>
+        <li>El CO₂ tiene carbono, pero es inorgánico.</li></ul></div>
+      <div class="box"><h3>Monómeros y polímeros</h3><ul>
+        <li>Monómero (1) → dímero (2) → oligómero (pocos) → polímero (muchos).</li>
+        <li><b>Condensación:</b> une monómeros y libera agua.</li>
+        <li><b>Hidrólisis:</b> rompe uniones usando agua.</li>
+        <li>Glucosa → almidón; aminoácido → proteína; nucleótido → ADN.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/bio.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+A.capitulo('b1');
+
+const{agua,txt,lin,flecha,poli}=B;
+
+/* intro: barras */
+const BODY=[['O','Oxígeno',65,1],['C','Carbono',18,1],['H','Hidrógeno',10,1],['N','Nitrógeno',3,1],['Ca','Calcio',1.5,2],['P','Fósforo',1,1],['K','Potasio',0.4,2],['S','Azufre',0.3,1],['Na','Sodio',0.2,2],['Cl','Cloro',0.2,2],['Mg','Magnesio',0.1,2]];
+const GC=['','var(--p1)','var(--p2)','var(--p3)'];
+$('#h-bars').innerHTML=BODY.map(([s,n,v,g])=>`<div class="bar"><span><b>${s}</b></span><div class="tr" title="${n}"><i style="background:${GC[g]}" data-w="${Math.max(1.2,v/65*100)}"></i></div><span>${v<1?'~'+v:'~'+v} %</span></div>`).join('');
+$('#h-go').onclick=()=>{$$('#h-bars i').forEach(i=>i.style.width=i.dataset.w+'%');$('#h-note').hidden=false};
+
+/* intro: niveles */
+const LV=[['Átomo','Bioelemento','La unidad más pequeña de un elemento, como un átomo de carbono (C) o de oxígeno (O).'],
+ ['Molécula','Ej. H₂O','Dos o más átomos unidos por enlaces químicos. El agua es una molécula: un oxígeno y dos hidrógenos.'],
+ ['Biomolécula','Ej. glucosa','Molécula que forma parte de los seres vivos, como la glucosa, que da energía a tus células.'],
+ ['Macromolécula','Ej. almidón','Biomolécula enorme formada por muchas piezas pequeñas iguales. El almidón tiene cientos de glucosas.'],
+ ['Célula','Unidad de vida','Las macromoléculas se organizan en estructuras (membranas, organelos) hasta formar una célula, la unidad básica de la vida.']];
+function lvIcon(i){const g=`<svg viewBox="0 0 120 70">`;
+  if(i===0)return g+`<circle cx="60" cy="35" r="16" fill="var(--ink)"/><text x="60" y="41" fill="var(--bg)" font-size="16" font-weight="600">C</text></svg>`;
+  if(i===1)return g+`<line x1="60" y1="35" x2="38" y2="52" stroke="var(--h)" stroke-width="6"/><line x1="60" y1="35" x2="82" y2="52" stroke="var(--h)" stroke-width="6"/><circle cx="60" cy="33" r="15" fill="var(--o)"/><circle cx="36" cy="54" r="9" fill="var(--h)"/><circle cx="84" cy="54" r="9" fill="var(--h)"/></svg>`;
+  if(i===2)return g+`<polygon points="60,12 82,24 82,48 60,60 38,48 38,24" fill="none" stroke="var(--p1)" stroke-width="5"/></svg>`;
+  if(i===3)return g+[10,32,54,76,98].map(x=>`<polygon points="${x+10},22 ${x+19},28 ${x+19},40 ${x+10},46 ${x+1},40 ${x+1},28" fill="var(--p1)"/>`).join('')+`</svg>`;
+  return g+`<ellipse cx="60" cy="35" rx="48" ry="28" fill="color-mix(in srgb,var(--p1) 18%,transparent)" stroke="var(--p1)" stroke-width="3"/><circle cx="64" cy="34" r="11" fill="var(--p2)"/><ellipse cx="38" cy="44" rx="8" ry="4" fill="var(--p3)"/></svg>`}
+$('#lv').innerHTML=LV.map(([n,s],i)=>`<button class="lv${i===0?' on':''}" data-i="${i}" type="button">${lvIcon(i)}<b>${n}</b><span>${s}</span></button>`).join('');
+const lvShow=i=>{$$('.lv').forEach((b,j)=>b.classList.toggle('on',j===i));$('#lv-txt').innerHTML=`<b>${LV[i][0]}:</b> ${LV[i][2]}`};
+$('#lv').onclick=e=>{const b=e.target.closest('[data-i]');if(b)lvShow(+b.dataset.i)};lvShow(0);
+
+/* tabla de bioelementos */
+const ELS=[['C','Carbono',1,'Forma cuatro enlaces y es el esqueleto de todas las biomoléculas orgánicas.'],
+ ['H','Hidrógeno',1,'Está en el agua y en todas las biomoléculas orgánicas.'],
+ ['O','Oxígeno',1,'Forma parte del agua y lo usan tus células para obtener energía en la respiración celular.'],
+ ['N','Nitrógeno',1,'Forma parte de las proteínas (en los aminoácidos) y de los ácidos nucleicos (ADN y ARN).'],
+ ['P','Fósforo',1,'Está en el ADN, el ARN y el ATP (la molécula de energía), en las membranas (fosfolípidos) y en huesos y dientes.'],
+ ['S','Azufre',1,'Forma parte de algunos aminoácidos, como la cisteína y la metionina, y ayuda a dar forma a las proteínas.'],
+ ['Ca','Calcio',2,'Forma huesos y dientes, y participa en la contracción de los músculos y en la coagulación de la sangre.'],
+ ['Na','Sodio',2,'Junto con el potasio, permite el impulso nervioso y regula el agua del cuerpo.'],
+ ['K','Potasio',2,'Junto con el sodio, permite el impulso nervioso y la contracción muscular.'],
+ ['Mg','Magnesio',2,'Forma parte de la clorofila de las plantas y ayuda a funcionar a muchas enzimas.'],
+ ['Cl','Cloro',2,'Como ion cloruro, ayuda a mantener el equilibrio de agua y forma parte del ácido del estómago.'],
+ ['Fe','Hierro',3,'Forma parte de la hemoglobina, la proteína de la sangre que transporta oxígeno. Su falta causa anemia.'],
+ ['I','Yodo',3,'Lo usa la glándula tiroides para fabricar sus hormonas. Por eso la sal de mesa se vende yodada.'],
+ ['F','Flúor',3,'Fortalece el esmalte de los dientes.'],
+ ['Zn','Zinc',3,'Lo necesitan muchas enzimas y el sistema inmune.'],
+ ['Cu','Cobre',3,'Ayuda a varias enzimas, entre ellas algunas que participan en la respiración celular.'],
+ ['Co','Cobalto',3,'Forma parte de la vitamina B12.'],
+ ['Mn','Manganeso',3,'Ayuda a varias enzimas; en las plantas participa en la fotosíntesis.']];
+const GN=['','Bioelemento primario','Bioelemento secundario','Oligoelemento'];
+let elSel=0,elG=0;
+function elDraw(){$('#ptable').innerHTML=ELS.map(([s,n,g],i)=>`<button class="el c${g}${i===elSel?' sel':''}${elG&&elG!==g?' dim':''}" data-i="${i}" type="button"><b>${s}</b><span>${n}</span></button>`).join('');
+  const[s,n,g,d]=ELS[elSel];$('#eldet').innerHTML=`<div class="sym" style="background:${GC[g]}">${s}</div><div><h3>${n}</h3><span class="mut small">${GN[g]}</span><p>${d}</p></div>`}
+$('#ptable').onclick=e=>{const b=e.target.closest('[data-i]');if(b){elSel=+b.dataset.i;elDraw()}};
+$('#keys').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;elG=+b.dataset.g;if(elG&&ELS[elSel][2]!==elG)elSel=ELS.findIndex(x=>x[2]===elG);elDraw()};elDraw();
+
+/* cadena de carbono */
+const CN=['metano','etano','propano','butano','pentano','hexano','heptano','octano'];
+function cDraw(){const n=+$('#cn').value;$('#cno').textContent=n;const svg=$('#csvg');svg.innerHTML='';const g=S('g',{},svg),dx=Math.min(68,520/Math.max(n,1)),x0=300-(n-1)*dx/2,y=120;
+  const H=(x,yy)=>{S('circle',{cx:x,cy:yy,r:13,fill:'var(--h)'},g);T(g,x,yy+5,'H',{'font-size':14,fill:'var(--bg)','font-weight':600})};
+  const L=(a,b,c,d)=>S('line',{x1:a,y1:b,x2:c,y2:d,stroke:'var(--mut)','stroke-width':4},g);
+  for(let i=0;i<n;i++){const x=x0+i*dx;L(x,y,x,y-48);L(x,y,x,y+48);if(i===0)L(x,y,x-46,y);if(i===n-1)L(x,y,x+46,y);if(i<n-1)L(x,y,x+dx,y)}
+  for(let i=0;i<n;i++){const x=x0+i*dx;H(x,y-52);H(x,y+52);if(i===0)H(x-50,y);if(i===n-1)H(x+50,y)}
+  for(let i=0;i<n;i++){const x=x0+i*dx;S('circle',{cx:x,cy:y,r:20,fill:'var(--ink)',class:'pop'},g);T(g,x,y+6,'C',{'font-size':17,fill:'var(--bg)','font-weight':600})}
+  $('#cname').textContent=`${CN[n-1][0].toUpperCase()+CN[n-1].slice(1)}: ${n} carbono${n>1?'s':''} y ${2*n+2} hidrógenos. Cada carbono tiene exactamente 4 enlaces.`}
+$('#cn').oninput=cDraw;cDraw();
+
+/* molécula de agua */
+function wDraw(mode){const svg=$('#wsvg');svg.innerHTML='';const g=S('g',{},svg);
+  if(mode===1){const W=S('g',{transform:'translate(280 150) scale(2)'},g);agua(W,0,0,0);
+    T(g,280,70,'δ−',{'font-size':30,fill:'var(--o)','font-weight':600});T(g,165,300,'δ+',{'font-size':28,fill:'var(--mut)','font-weight':600});T(g,395,300,'δ+',{'font-size':28,fill:'var(--mut)','font-weight':600});
+    S('path',{d:'M248 196 A40 40 0 0 0 312 196',fill:'none',stroke:'var(--ink)','stroke-width':2},g);T(g,280,232,'104.5°',{'font-size':17,fill:'var(--ink)'});
+    T(g,280,370,'El oxígeno jala los electrones: un lado queda negativo y el otro positivo',{'font-size':16,fill:'var(--mut)'});return}
+  const M=[[150,110,30],[300,90,-150],[430,120,80],[200,250,170],[350,240,20],[480,270,-100],[90,300,-60]];
+  const pos=M.map(([x,y,r])=>{const a=104.5/2*Math.PI/180,d=46*.85,c=Math.cos(r*Math.PI/180),s=Math.sin(r*Math.PI/180),tr=([px,py])=>[x+(px*c-py*s),y+(px*s+py*c)];return{O:[x,y],H:[tr([-Math.sin(a)*d,Math.cos(a)*d]),tr([Math.sin(a)*d,Math.cos(a)*d])]}});
+  const hb=S('g',{},g);
+  pos.forEach((p,i)=>p.H.forEach(h=>{let best=null,bd=1e9;pos.forEach((q,j)=>{if(j===i)return;const dd=Math.hypot(q.O[0]-h[0],q.O[1]-h[1]);if(dd<bd){bd=dd;best=q}});
+    if(bd<120)S('line',{x1:h[0],y1:h[1],x2:best.O[0],y2:best.O[1],stroke:'var(--p2)','stroke-width':3,'stroke-dasharray':'6 6'},hb)}));
+  M.forEach(([x,y,r],i)=>agua(g,x,y,r,.85,RM?null:'jig'));
+  T(g,280,385,'Líneas punteadas azules: puentes de hidrógeno (H δ+ atraído por O δ−)',{'font-size':16,fill:'var(--p2)'})}
+$('#wtog').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;$$('#wtog .btn').forEach(x=>x.classList.toggle('on',x===b));wDraw(+b.dataset.w)};wDraw(1);
+
+/* propiedades del agua */
+const PR=[
+ {n:'Disolvente',t:'Disolvente casi universal',d:'El agua disuelve muchísimas sustancias, sobre todo las que tienen carga o son polares, como la sal y el azúcar.',w:'Sus polos rodean a cada partícula: el lado negativo (O) apunta a los iones positivos y el lado positivo (H) a los negativos, y los separan.',v:'Así se transportan nutrientes en la sangre y en la savia, y ocurren las reacciones dentro de las células.'},
+ {n:'Calor específico alto',t:'Alto calor específico',d:'El agua necesita mucha energía para subir su temperatura. Se calienta y se enfría despacio.',w:'Primero hay que romper muchos puentes de hidrógeno antes de que las moléculas se muevan más rápido.',v:'Mantiene estable la temperatura de tu cuerpo y de mares y lagos.'},
+ {n:'Calor de vaporización',t:'Alto calor de vaporización',d:'Para evaporarse, el agua se lleva mucho calor de la superficie donde estaba.',w:'Cada molécula que escapa como vapor tiene que romper sus puentes de hidrógeno, y eso cuesta energía.',v:'Por eso sudar te refresca: el sudor se evapora y se lleva calor de tu piel.'},
+ {n:'Cohesión y adhesión',t:'Cohesión, adhesión y capilaridad',d:'Las moléculas de agua se pegan entre sí (cohesión) y a otras superficies (adhesión). Juntas producen la capilaridad: el agua sube por tubos muy delgados.',w:'Los puentes de hidrógeno mantienen unidas a las moléculas de agua y también las pegan a superficies polares.',v:'El agua sube desde la raíz hasta las hojas, y algunos insectos caminan sobre el agua gracias a la tensión superficial.'},
+ {n:'El hielo flota',t:'El hielo es menos denso que el agua líquida',d:'Casi todas las sustancias son más densas en sólido, pero el agua no: el hielo flota.',w:'Al congelarse, los puentes de hidrógeno acomodan a las moléculas en una red con huecos, que ocupa más espacio.',v:'El hielo forma una capa arriba que aísla, y debajo el agua sigue líquida (alrededor de 4 °C en el fondo), así sobreviven los peces en invierno.'},
+ {n:'Participa en reacciones',t:'Reactivo en reacciones químicas',d:'El agua no solo es el medio: también entra y sale de reacciones.',w:'En la hidrólisis, el agua rompe enlaces de moléculas grandes. En la fotosíntesis, las plantas usan agua y CO₂ para fabricar glucosa.',v:'6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ (con energía de la luz).'}];
+let prSel=0;
+const mini=(g,x,y,r,s=.5)=>agua(g,x,y,r,s);
+function pDraw(){$('#props').innerHTML=PR.map((p,i)=>`<button class="${i===prSel?'on':''}" data-i="${i}" type="button">${p.n}</button>`).join('');
+  const p=PR[prSel];$('#ptxt').innerHTML=`<h3>${p.t}</h3><p>${p.d}</p><div class="why"><b>¿Por qué?</b> ${p.w}</div><p style="margin-top:12px"><b>Importancia para la vida:</b> ${p.v}</p>`;
+  const svg=$('#psvg');svg.innerHTML='';const g=S('g',{},svg),txt=(x,y,s,c='var(--ink)',fs=16)=>T(g,x,y,s,{'font-size':fs,fill:c});
+  if(prSel===0){const ion=(cx,cy,lab,col,out)=>{for(let k=0;k<6;k++){const a=k*60*Math.PI/180,x=cx+Math.cos(a)*78,y=cy+Math.sin(a)*78,deg=a*180/Math.PI+(out?-90:90);mini(g,x,y,deg,.5)}S('circle',{cx,cy,r:30,fill:col},g);T(g,cx,cy+8,lab,{'font-size':22,fill:'#fff','font-weight':600})};
+    ion(150,160,'Na⁺','var(--p2)',true);ion(410,160,'Cl⁻','var(--p1)',false);txt(150,290,'O (δ−) hacia el Na⁺');txt(410,290,'H (δ+) hacia el Cl⁻');txt(280,325,'La sal se separa en iones rodeados de agua','var(--mut)',15)}
+  if(prSel===1){const th=(x,lab,h,col,temp)=>{S('rect',{x:x-14,y:60,width:28,height:200,rx:14,fill:'var(--soft)',stroke:'var(--line)'},g);S('rect',{x:x-8,y:250-h,width:16,height:h+10,rx:8,fill:col},g);S('circle',{cx:x,cy:270,r:22,fill:col},g);txt(x,320,lab);txt(x,45,temp,col,20)};
+    S('circle',{cx:280,cy:70,r:30,fill:'var(--p3)'},g);txt(280,125,'mismo sol','var(--mut)',14);th(150,'Arena',170,'var(--o)','≈ 50 °C');th(410,'Agua',60,'var(--p2)','≈ 25 °C');txt(280,180,'misma energía,','var(--mut)',14);txt(280,198,'distinto calentamiento','var(--mut)',14)}
+  if(prSel===2){S('path',{d:'M40 250 Q280 220 520 250 L520 330 L40 330Z',fill:'color-mix(in srgb,var(--p3) 30%,transparent)'},g);txt(280,300,'Piel');
+    for(const x of [140,260,380]){S('path',{d:`M${x} 236 q-14 -22 0 -40 q14 18 0 40Z`,fill:'var(--p2)'},g);const r=S('g',{class:RM?null:'rise'},g);r.style.animationDelay=(x/400)+'s';mini(r,x,170,0,.32);S('path',{d:`M${x+30} 200 l0 -60 m-8 10 l8 -10 l8 10`,stroke:'var(--o)','stroke-width':3,fill:'none'},g)}
+    txt(280,60,'El sudor se evapora y se lleva calor','var(--ink)',18);txt(280,85,'(flechas rojas)','var(--o)',14)}
+  if(prSel===3){S('rect',{x:60,y:220,width:440,height:100,fill:'color-mix(in srgb,var(--p2) 25%,transparent)'},g);
+    for(const [x,w,h] of [[150,40,140],[280,22,190],[400,10,240]]){S('rect',{x:x-w/2,y:60,width:w,height:250,fill:'none',stroke:'var(--mut)','stroke-width':3},g);const top=220-(h-110);S('path',{d:`M${x-w/2} ${top} Q${x} ${top+w*.5} ${x+w/2} ${top} L${x+w/2} 300 L${x-w/2} 300Z`,fill:'var(--p2)',opacity:.75},g)}
+    txt(280,40,'Mientras más delgado el tubo, más sube el agua');txt(150,340,'ancho','var(--mut)',14);txt(400,340,'delgado','var(--mut)',14)}
+  if(prSel===4){S('rect',{x:80,y:110,width:400,height:210,fill:'color-mix(in srgb,var(--p2) 28%,transparent)'},g);S('rect',{x:80,y:100,width:400,height:28,fill:'var(--soft)',stroke:'var(--p2)'},g);txt(280,120,'Hielo (flota)','var(--p2)',15);
+    txt(280,200,'Agua líquida','var(--ink)',16);txt(280,300,'≈ 4 °C en el fondo','var(--p2)',15);
+    S('path',{d:'M200 250 q20 -16 40 0 q-20 16 -40 0Z M240 250 l12 -9 l0 18Z',fill:'var(--p3)'},g);S('path',{d:'M330 230 q20 -16 40 0 q-20 16 -40 0Z M370 230 l12 -9 l0 18Z',fill:'var(--p3)'},g);txt(280,60,'El hielo aísla y la vida sigue debajo')}
+  if(prSel===5){const box=(x,y,w,s,c)=>{S('rect',{x:x-w/2,y:y-24,width:w,height:48,rx:12,fill:'var(--soft)',stroke:c,'stroke-width':2},g);txt(x,y+6,s,c,18)};
+    box(150,90,170,'Polímero','var(--p1)');S('path',{d:'M240 90 L320 90 m-10 -8 l10 8 l-10 8',stroke:'var(--ink)','stroke-width':3,fill:'none'},g);box(410,90,170,'Monómeros','var(--p1)');mini(g,280,55,0,.35);txt(280,135,'Hidrólisis: el agua rompe enlaces','var(--mut)',15);
+    box(280,230,420,'6 CO₂ + 6 H₂O  →  C₆H₁₂O₆ + 6 O₂','var(--p2)');txt(280,290,'Fotosíntesis: el agua es un ingrediente','var(--mut)',15)}}
+$('#props').onclick=e=>{const b=e.target.closest('[data-i]');if(b){prSel=+b.dataset.i;pDraw()}};pDraw();
+
+
+/* escenarios */
+const OPTS=['Disolvente','Calor específico alto','Calor de vaporización alto','Cohesión y adhesión','Hielo menos denso'];
+const SC=[['Sudas cuando haces ejercicio y eso te refresca.',2],['En invierno, un lago se congela por arriba y los peces sobreviven debajo.',4],['El azúcar desaparece cuando la mezclas en el agua de limón.',0],['Un insecto camina sobre la superficie de un estanque.',3],['En verano, el mar tarda mucho más en calentarse que la arena.',1],['El agua sube desde las raíces hasta las hojas de un árbol.',3]];
+A.relacionar('#scen',SC.map(([q,i])=>[q,OPTS[i]]),{ops:OPTS,ph:'Elige una propiedad'});
+
+/* clasificador */
+const SO=[['Agua','i','Es la biomolécula inorgánica más abundante.'],['Glucosa','o','Es un carbohidrato: esqueleto de carbono con hidrógeno.'],['Cloruro de sodio (sal)','i','Es una sal mineral.'],['ADN','o','Es un ácido nucleico, hecho de nucleótidos.'],['Dióxido de carbono (CO₂)','i','Tiene carbono, pero no cadena de carbono con hidrógeno: es inorgánico.'],['Colesterol','o','Es un lípido (un esteroide).'],['Hemoglobina','o','Es una proteína que transporta oxígeno.'],['Fosfato de calcio de los huesos','i','Es una sal mineral.'],['Oxígeno (O₂)','i','Es un gas, una molécula inorgánica.'],['Almidón','o','Es un polisacárido, un polímero de glucosa.'],['Triglicérido','o','Es un lípido: glicerol con tres ácidos grasos.'],['Ion potasio (K⁺)','i','Es un ion mineral.']];
+A.clasificar('#sort',SO,[['i','Inorgánica','Es inorgánica'],['o','Orgánica','Es orgánica']]);
+
+/* constructor de polímeros */
+const BT={glu:{n:'Glucosa',c:'var(--p1)',sh:6,names:['una glucosa (monosacárido)','maltosa (disacárido)','un oligosacárido','un polisacárido, como el almidón o el glucógeno']},
+ aa:{n:'Aminoácido',c:'var(--p2)',sh:0,names:['un aminoácido','un dipéptido','un oligopéptido','una proteína (polipéptido)']},
+ nu:{n:'Nucleótido',c:'var(--p3)',sh:5,names:['un nucleótido','un dinucleótido','un oligonucleótido','un ácido nucleico, como el ADN o el ARN']}};
+let bt='glu',bn=1,bw=0,banim=null;
+$('#btype').innerHTML=Object.entries(BT).map(([k,v])=>`<button class="btn${k===bt?' on':''}" data-t="${k}" type="button">${v.n}</button>`).join('');
+$('#btype').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;bt=b.dataset.t;bn=1;bw=0;$$('#btype .btn').forEach(x=>x.classList.toggle('on',x===b));bDraw(null)};
+function shape(g,x,y,k,cls){const v=BT[k],r=19;let el;if(v.sh===0)el=S('circle',{cx:x,cy:y,r,fill:v.c},g);else{const p=[];for(let i=0;i<v.sh;i++){const a=(i/v.sh)*2*Math.PI-Math.PI/2;p.push((x+r*Math.cos(a))+','+(y+r*Math.sin(a)))}el=S('polygon',{points:p.join(' '),fill:v.c},g)}if(cls)el.setAttribute('class',cls)}
+function bDraw(ev){const svg=$('#bsvg');svg.innerHTML='';const g=S('g',{},svg),per=12,dx=44,rows=Math.ceil(bn/per);
+  const posOf=i=>{const r=Math.floor(i/per),c=i%per,cc=r%2?per-1-c:c;return[58+cc*dx,90+r*70]};
+  for(let i=1;i<bn;i++){const[a,b]=posOf(i-1),[c,d]=posOf(i);S('line',{x1:a,y1:b,x2:c,y2:d,stroke:'var(--ink)','stroke-width':4},g)}
+  for(let i=0;i<bn;i++){const[x,y]=posOf(i);shape(g,x,y,bt,ev==='add'&&i===bn-1&&!RM?'pop':null)}
+  if(ev&&!RM){const[x,y]=posOf(Math.max(0,bn-1)),wg=S('g',{class:ev==='add'?'drop':'come'},g);agua(wg,x+22,y-20,0,.36);T(g,x+22,y+52,ev==='add'?'+ H₂O liberada':'+ H₂O usada',{'font-size':14,fill:'var(--p2)'})}
+  T(g,300,30,bn===1?'1 '+BT[bt].n.toLowerCase():`${bn} ${BT[bt].n.toLowerCase()}s unidos`,{'font-size':18,fill:'var(--ink)','font-weight':600});
+  const st=bn===1?0:bn===2?1:bn<=10?2:3;$$('#bstage div').forEach((d,i)=>d.classList.toggle('on',i===st));
+  $('#bname').innerHTML=`Tienes <b>${BT[bt].names[st]}</b>. ${bn>1?`Se formaron ${bn-1} enlace${bn>2?'s':''}.`:''}`;$('#bw').textContent=bw;
+  $('#b-hyd').disabled=bn<=1;$('#b-add').disabled=bn>=36}
+$('#b-add').onclick=()=>{if(bn<36){bn++;bw++;bDraw('add')}};
+$('#b-hyd').onclick=()=>{if(bn>1){bn--;bw--;bDraw('hyd')}};
+$('#b-ten').onclick=()=>{clearInterval(banim);if(RM){bw+=24-bn;bn=24;bDraw(null);return}banim=setInterval(()=>{if(bn>=24)return clearInterval(banim);bn++;bw++;bDraw('add')},160)};
+bDraw(null);
+
+
+/* condensación paso a paso */
+A.animador('#an-con',(g,i,nw)=>{const junto=i>=1,x1=junto?170:130,x2=junto?430:470,y=165,hex=(x,c)=>{poli(g,x,y,62,6,{fill:'var(--p1)','fill-opacity':.15,stroke:'var(--p1)','stroke-width':4});txt(g,x,y+6,'glucosa',17,'var(--p1)',600)};
+  hex(x1);hex(x2);const a=x1+54,b=x2-54,H='var(--mut)',O='var(--o)';
+  if(i<2){lin(g,a,y,a+24,y);lin(g,b,y,b-24,y);txt(g,a+42,y+7,'OH',20,O,600);txt(g,b-42,y+7,'HO',20,O,600)}
+  if(i===2){lin(g,a,y,a+24,y);lin(g,b,y,b-24,y);txt(g,a+42,y+7,'OH',20,O,600,'middle');S('circle',{cx:a+42,cy:y,r:22,fill:'none',stroke:'var(--p2)','stroke-width':3,'stroke-dasharray':'5 5',class:nw(2)},g);txt(g,b-34,y+7,'O',20,O,600);txt(g,b-58,y+7,'H',20,H,600);S('circle',{cx:b-58,cy:y,r:14,fill:'none',stroke:'var(--p2)','stroke-width':3,'stroke-dasharray':'5 5',class:nw(2)},g)}
+  if(i===3||i===4){lin(g,a,y,290,y);lin(g,b,y,310,y);S('circle',{cx:300,cy:y,r:19,fill:'var(--card)'},g);txt(g,300,y+7,'O',22,O,600);agua(g,300,i===3?75:60,0,.6,nw(3)||null);txt(g,372,i===3?88:73,'+ H₂O',18,'var(--p2)',600)}
+  if(i===5){lin(g,a,y,a+20,y);lin(g,b,y,b-20,y);txt(g,a+38,y+7,'OH',20,O,600);txt(g,b-38,y+7,'HO',20,O,600);agua(g,300,48,0,.5,'nw');flecha(g,300,92,300,140,'var(--p2)')}
+  txt(g,300,290,['Dos monómeros','Un OH frente al otro','Se van OH y H','Condensación: sale agua','Maltosa, un dímero','Hidrólisis: entra agua y se separan'][i],19,'var(--ink)',600)});
+
+/* ejemplo: contar enlaces */
+A.ejemplo('#w1',(g,k)=>{for(let i=0;i<6;i++){const x=65+i*86;if(i<5)lin(g,x,100,x+86,100,k>=2?'var(--p2)':'var(--line)',k>=2?6:3);if(i<5&&k>=2)txt(g,x+43,82,String(i+1),16,'var(--p2)',600);if(i<5&&k>=3)agua(g,x+43,132,0,.26)}
+  for(let i=0;i<6;i++){S('circle',{cx:65+i*86,cy:100,r:25,fill:'var(--p1)'},g);txt(g,65+i*86,106,String(i+1),17,'var(--bg)',600)}
+  txt(g,280,195,k>=4?'6 aminoácidos, 5 enlaces, 5 aguas: oligopéptido':k>=3?'5 enlaces y 5 moléculas de agua':k>=2?'5 enlaces (en azul)':'6 aminoácidos',18,'var(--ink)',600)});
+
+/* ejercicios */
+const etapa=n=>n===2?0:n<=10?1:2;
+const cadena=(n,que)=>({txt:`Se unen <b>${n} ${que[0]}</b> en una cadena sin ramas. ¿Cuántas moléculas de agua se liberan y cómo se llama el resultado?`,campos:[{l:'Aguas:',a:n-1},{l:'Es un',tipo:'sel',ops:['dímero','oligómero','polímero'],a:etapa(n)}],pista:'Las uniones están entre las piezas: con n piezas hay n − 1 uniones, y cada una libera una molécula de agua.',sol:[`Enlaces: ${n} − 1 = ${n-1}.`,`Cada enlace libera una molécula de agua: <b>${n-1}</b>.`,n===2?'Con dos piezas es un <b>dímero</b>.':n<=10?`Con ${n} piezas es un <b>oligómero</b> (de 3 a 10, más o menos).`:`Con ${n} piezas es un <b>polímero</b>: ${que[1]}.`]});
+const Q3=[['glucosas','un polisacárido'],['aminoácidos','un polipéptido'],['nucleótidos','un ácido nucleico']];
+A.ejercicios('#ex',[cadena(2,Q3[0]),cadena(150,Q3[1]),
+ {txt:'Una cadena de <b>8 nucleótidos</b> se separa por completo en piezas sueltas. ¿Cuántas moléculas de agua se usan?',campos:[{l:'Aguas:',a:7}],pista:'Es hidrólisis: se gasta una molécula de agua por cada enlace que se rompe.',sol:['Con 8 piezas hay 8 − 1 = 7 enlaces.','Cada enlace se rompe con una molécula de agua: <b>7</b>.']},
+ {txt:'El butano tiene 4 carbonos en fila y todos sus demás enlaces son con hidrógeno. Recuerda que cada carbono forma 4 enlaces. ¿Cuántos hidrógenos tiene?',campos:[{l:'Hidrógenos:',a:10}],pista:'Los carbonos de las orillas tienen un solo vecino, así que les quedan 3 enlaces libres. A los de en medio les quedan 2.',sol:['Dos carbonos de las orillas: 2 · 3 = 6 hidrógenos.','Dos carbonos de en medio: 2 · 2 = 4 hidrógenos.','Total: 6 + 4 = <b>10</b>. Su fórmula es C₄H₁₀.']}],()=>cadena(pick([2,ri(3,9),ri(20,400)]),pick(Q3)));
+
+/* relacionar */
+const MT=[['Fe','Transporte de oxígeno en la hemoglobina'],['Ca','Huesos, dientes y contracción muscular'],['I','Hormonas de la tiroides'],['Na y K','Impulso nervioso'],['P','ADN, ARN y ATP'],['Mg','Clorofila de las plantas']];
+A.relacionar('#match',MT.map(([e,t])=>[`<b style="font-size:20px">${e}</b>`,t]),{ph:'Elige su función'});
+
+/* quiz */
+A.quiz('b1',[
+ {q:'¿Cuál de estos NO es un bioelemento primario?',o:['Carbono','Nitrógeno','Hierro','Azufre'],c:2,e:'Los primarios son C, H, O, N, P y S. El hierro es un oligoelemento: se necesita en cantidades muy pequeñas.'},
+ {q:'¿Por qué el carbono es el esqueleto de las biomoléculas orgánicas?',o:['Porque es el elemento más abundante del cuerpo','Porque puede formar cuatro enlaces y armar cadenas y anillos','Porque es un gas','Porque tiene carga positiva'],c:1,e:'El carbono forma cuatro enlaces a la vez, así que construye cadenas largas, ramificadas y anillos. El elemento más abundante por masa es el oxígeno.'},
+ {q:'Una persona tiene anemia por falta de un oligoelemento. ¿Cuál es el más probable?',o:['Yodo','Hierro','Flúor','Sodio'],c:1,e:'El hierro forma parte de la hemoglobina, que transporta oxígeno en la sangre. Sin suficiente hierro aparece la anemia.'},
+ {q:'¿Por qué se dice que la molécula de agua es polar?',o:['Porque tiene dos átomos de hidrógeno','Porque el oxígeno queda con carga parcial negativa y los hidrógenos con carga parcial positiva','Porque es líquida a temperatura ambiente','Porque no tiene carbono'],c:1,e:'El oxígeno jala los electrones con más fuerza: su lado queda δ− y los hidrógenos δ+. Por eso la molécula tiene dos polos.'},
+ {q:'Sudar te refresca gracias a que el agua tiene…',o:['alto calor de vaporización','baja densidad','poca cohesión','muchos átomos de carbono'],c:0,e:'Para evaporarse, el agua se lleva mucho calor de tu piel. Eso significa tener un alto calor de vaporización.'},
+ {q:'¿Por qué el hielo flota sobre el agua líquida?',o:['Porque tiene aire atrapado siempre','Porque es menos denso: los puentes de hidrógeno forman una red con huecos','Porque está más caliente','Porque es más denso'],c:1,e:'Al congelarse, los puentes de hidrógeno acomodan las moléculas en una red abierta que ocupa más espacio. Menos densidad = flota.'},
+ {q:'¿Cuál de estas biomoléculas es inorgánica?',o:['Glucosa','Colesterol','Sales minerales','ADN'],c:2,e:'Las biomoléculas inorgánicas son el agua, las sales minerales y algunos gases. Las otras tres son orgánicas.'},
+ {q:'La sacarosa está formada por dos monosacáridos unidos. Es un…',o:['monómero','dímero','polímero','oligoelemento'],c:1,e:'Dos monómeros unidos forman un dímero. La sacarosa es un disacárido: glucosa más fructosa.'},
+ {q:'Cuando dos monómeros se unen por condensación, se libera…',o:['oxígeno','una molécula de agua','dióxido de carbono','energía solar'],c:1,e:'En la condensación (síntesis por deshidratación) cada enlace nuevo libera una molécula de agua.'},
+ {q:'¿Qué significa hidrólisis?',o:['Formar agua a partir de hidrógeno','Romper un enlace usando una molécula de agua','Evaporar el agua','Unir monómeros sin agua'],c:1,e:'Hidro = agua y lisis = romper. La hidrólisis separa monómeros usando agua: es lo contrario de la condensación.'}]);
+}
+</script>
+</body>
+</html>

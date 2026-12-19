@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>M8. Gráficas de la recta y repaso general</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.mini{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mini svg{width:100%;max-width:260px;display:block;margin:0 auto 10px}
+#si-l{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin:18px 0}@media(min-width:900px){#si-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#si-l .ex svg{width:100%;max-width:440px}
+#si-l .ex.ok{border-color:var(--ok)}#si-l .ex.no{border-color:var(--bad)}
+</style>
+</head>
+<body class="mat">
+<main>
+<!-- ================= INTRODUCCIÓN ================= -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>Gráficas de la recta y repaso general</h1>
+      <p class="lead">Tu celular está al 80 % y pierde 10 % cada hora. ¿A qué hora se apaga? Una recta te lo dice: solo hay que ver dónde toca el eje x.</p>
+      <p>Cambia la carga inicial y el consumo.</p>
+      <div class="sliders">
+        <div><label for="ba-b">Carga al inicio: <output id="ba-bo"></output></label><input type="range" id="ba-b" min="20" max="100" step="10" value="80"></div>
+        <div><label for="ba-m">Gasto por hora: <output id="ba-mo"></output></label><input type="range" id="ba-m" min="5" max="25" step="5" value="10"></div>
+      </div>
+      <p class="msg" id="ba-t"></p>
+    </div>
+    <div class="fig"><svg id="ba-s" viewBox="0 0 560 420" role="img" aria-label="Gráfica de la carga de la batería"></svg></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <h2>Lo que ya sabes y vas a usar</h2>
+    <div class="cols3">
+      <div class="box"><h3>Dos puntos bastan</h3><p>Por dos puntos distintos pasa una sola recta. Para graficar, consigue dos.</p></div>
+      <div class="box"><h3>Forma ordinaria</h3><p>y = <span class="cm">m</span>x + <span class="cn">b</span>. Te da un punto y la inclinación.</p></div>
+      <div class="box"><h3>Forma general</h3><p>Ax + By + C = 0. Te da rápido los cortes con los ejes.</p></div>
+    </div>
+  </div></div>
+  <div class="band tint"><div class="in">
+    <h2>Lo que vas a hacer hoy</h2>
+    <ul class="lista lead"><li>Graficar desde la forma general con las intersecciones.</li><li>Graficar desde la forma ordinaria con la ordenada y la pendiente.</li><li>Repasar todo el parcial y hacer un simulacro de examen.</li></ul>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Desde la forma general: intersecciones</h2>
+    <p class="lead">Sobre el eje x, todos los puntos tienen y = 0. Sobre el eje y, todos tienen x = 0. Aprovéchalo.</p>
+    <div class="cols2">
+      <div class="box"><h3 class="cdx">Corte con el eje x</h3><p>Pon <b>y = 0</b> y despeja x. El punto es (x, 0).</p></div>
+      <div class="box"><h3 class="cdy">Corte con el eje y</h3><p>Pon <b>x = 0</b> y despeja y. El punto es (0, y).</p></div>
+    </div>
+    <div class="grid2 even sec">
+      <div>
+        <h3>Graficador</h3>
+        <div class="sliders">
+          <div><label for="ge-a">A: <output id="ge-ao"></output></label><input type="range" id="ge-a" min="-6" max="6" step="1" value="2"></div>
+          <div><label for="ge-b">B: <output id="ge-bo"></output></label><input type="range" id="ge-b" min="-6" max="6" step="1" value="3"></div>
+          <div><label for="ge-c">C: <output id="ge-co"></output></label><input type="range" id="ge-c" min="-12" max="12" step="1" value="-6"></div>
+        </div>
+        <div class="formula chica" id="ge-e"></div>
+        <div class="calc" id="ge-r"></div>
+        <p class="msg" id="ge-m"></p>
+      </div>
+      <div class="fig plano"><svg id="ge-s" viewBox="0 0 560 560" role="img" aria-label="Recta en forma general con sus intersecciones"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Grafica 3x + 2y − 12 = 0, paso a paso</h2>
+    <div class="anim" id="an" data-vb="0 0 560 520" data-l="Gráfica de una recta por intersecciones"><ol class="steps">
+      <li><p>Queremos dos puntos. Los más fáciles son los cortes con los ejes.</p><div class="eq">3x + 2y − 12 = 0</div></li>
+      <li><p>Con <b class="cdx">y = 0</b>:</p><div class="eq cdx">3x − 12 = 0, x = 4</div><p>Marca (4, 0).</p></li>
+      <li><p>Con <b class="cdy">x = 0</b>:</p><div class="eq cdy">2y − 12 = 0, y = 6</div><p>Marca (0, 6).</p></li>
+      <li><p>Traza la recta que pasa por los dos puntos, con regla y de lado a lado.</p></li>
+      <li><p>Comprueba con otro punto de la recta, por ejemplo (2, 3).</p><div class="eq">3(2) + 2(3) − 12 = 0</div></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Tres casos especiales</h2>
+    <div class="mini" id="es"></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Desde la forma ordinaria: la escalera</h2>
+    <div class="grid2 even">
+      <div>
+        <p class="lead">En y = <span class="cm">m</span>x + <span class="cn">b</span>, empieza en <b class="cn">(0, b)</b>. Luego usa la pendiente como escalón: el denominador dice cuánto <b class="cdx">avanzas</b> y el numerador, cuánto <b class="cdy">subes o bajas</b>.</p>
+        <div class="sliders">
+          <div><label for="es-n">Numerador de m: <output id="es-no"></output></label><input type="range" id="es-n" min="-5" max="5" step="1" value="2"></div>
+          <div><label for="es-d">Denominador de m: <output id="es-do"></output></label><input type="range" id="es-d" min="1" max="5" step="1" value="3"></div>
+          <div><label for="es-b">Ordenada b: <output id="es-bo"></output></label><input type="range" id="es-b" min="-6" max="6" step="1" value="1"></div>
+        </div>
+        <div class="formula chica" id="es-e"></div>
+        <p class="msg" id="es-m"></p>
+      </div>
+      <div class="fig plano"><svg id="es-s" viewBox="0 0 560 560" role="img" aria-label="Recta con escalones de la pendiente"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ahora grafica tú</h2>
+    <div class="grid2 even">
+      <div>
+        <p>Arrastra los dos puntos hasta que la recta sea la de la ecuación.</p>
+        <div class="formula chica" id="tu-e"></div>
+        <div class="row"><button class="btn pri" id="tu-r" type="button">Revisar</button><button class="btn" id="tu-p" type="button">Pista</button><button class="btn" id="tu-n" type="button">Otra recta</button></div>
+        <p class="msg" id="tu-m" aria-live="polite"></p>
+      </div>
+      <div class="fig plano"><svg id="tu-s" viewBox="0 0 560 560" role="img" aria-label="Plano con dos puntos arrastrables para trazar una recta"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 1: desde la forma general</h2>
+    <p>Encuentra las intersecciones de 2x − 5y + 10 = 0 y grafícala.</p>
+    <div class="wex" id="w1" data-vb="0 0 520 400" data-l="Gráfica del ejemplo 1"><ol class="wsteps">
+      <li>Con y = 0: 2x + 10 = 0, entonces x = −10 / 2 = <b>−5</b>. Punto (−5, 0).</li>
+      <li>Con x = 0: −5y + 10 = 0, entonces y = −10 / (−5) = <b>2</b>. Punto (0, 2).</li>
+      <li>Une los dos puntos. La recta sube: su pendiente es −A/B = 2/5.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 2: desde la forma ordinaria</h2>
+    <p>Grafica y = −3/2 x + 4.</p>
+    <div class="wex" id="w2" data-vb="0 0 520 440" data-l="Gráfica del ejemplo 2"><ol class="wsteps">
+      <li>b = 4: marca <b>(0, 4)</b>.</li>
+      <li>m = −3/2: avanza 2 y baja 3. Llegas a <b>(2, 1)</b>.</li>
+      <li>Otro escalón igual: <b>(4, −2)</b>. Los tres puntos quedan alineados.</li>
+      <li>Traza la recta. Revisa (4, −2): −3/2 · 4 + 4 = −6 + 4 = −2. Correcto.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejercicios de gráficas</h2>
+    <p>Puedes escribir fracciones, por ejemplo 7/2.</p>
+    <div id="ex"></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Repaso general: todas las fórmulas del parcial</h2>
+    <p class="lead">No se trata de memorizar sin pensar. Pregúntate primero qué datos tienes.</p>
+    <div class="tbl"><table class="stack"><thead><tr><th>Si tienes…</th><th>Usa</th><th>Repasa en</th></tr></thead><tbody id="ma"></tbody></table></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: simulacro de examen</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Simulacro de examen</h2>
+    <p class="lead">Diez problemas, uno por cada tema del parcial. Resuélvelos en tu cuaderno y escribe las respuestas. Al final te digo qué repasar.</p>
+    <p>Redondea a dos decimales. Puedes escribir fracciones. Calculadora en DEG. Cada vez que pides otro examen cambian los números.</p>
+    <div id="si-l"></div>
+    <div class="row"><button class="btn pri" id="si-c" type="button">Calificar</button><button class="btn" id="si-n" type="button">Otro examen</button></div>
+    <div id="si-r" aria-live="polite"></div>
+  </div></div>
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas rápidas de conceptos de todo el parcial.</p>
+  </div></div>
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box"><h3>Desde la general</h3><ol><li>y = 0, despeja x: corte con el eje x.</li><li>x = 0, despeja y: corte con el eje y.</li><li>Une los puntos.</li></ol><p>Si C = 0, la recta pasa por el origen: busca otro punto.</p></div>
+      <div class="box"><h3>Desde la ordinaria</h3><ol><li>Marca (0, b).</li><li>Avanza el denominador; sube o baja el numerador.</li><li>Une los puntos.</li></ol></div>
+      <div class="box"><h3>El día del examen</h3><ol><li>Lee todo y empieza por lo que dominas.</li><li>Haz un dibujo, aunque no lo pidan.</li><li>Escribe la fórmula antes de sustituir.</li><li>Revisa: ¿el resultado tiene sentido en el dibujo?</li></ol></div>
+      <div class="box"><h3>Errores comunes</h3><ul><li>Confundir los cortes: para el eje <b>x</b> se pone <b>y</b> = 0.</li><li>Contar el escalón al revés: primero avanzas, luego subes.</li><li>Con pendiente negativa, subir en lugar de bajar.</li><li>Perder un signo al despejar −5y = −10.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/geometria.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+const{V,add,sub,mul,len,unit,mid,pts,sn,cs,tn,COL,K3,SD,ENDS}=G;
+A.capitulo('m8');
+
+const{plano,planoDrag,PT,par,fr,frT,frH,ordT,ordH,genN,genT,ppT,rectaDe,inclin,randTri}=G;
+const CA='var(--ca)',CB='var(--cb)',DX='var(--dx)',DY='var(--dy)',M_='var(--m)',N_='var(--n)';
+const PL={x0:-10,x1:10,y0:-10,y1:10},P_=m=>m.n<0?`(${frT(m)})`:frT(m),val=q=>q.n/q.d;
+
+/* ---------- intro: batería ---------- */
+{const draw=()=>{const b=+$('#ba-b').value,m=+$('#ba-m').value,g=limpia($('#ba-s')),h=b/m,p=(x,y)=>V(70+x*22,365-y*3.2),li=(a,c,st)=>S('line',{x1:a.x,y1:a.y,x2:c.x,y2:c.y,'stroke-linecap':'round',style:st},g);
+   for(let x=0;x<=20;x+=4){li(p(x,0),p(x,104),'stroke:var(--line)');T(g,p(x,0).x,386,x,{class:'txm'})}for(let y=0;y<=100;y+=20){li(p(0,y),p(20.5,y),'stroke:var(--line)');T(g,44,p(0,y).y+5,y,{class:'txm'})}li(p(0,0),p(21,0),'stroke:var(--mut);stroke-width:2');li(p(0,0),p(0,106),'stroke:var(--mut);stroke-width:2');T(g,290,412,'horas (x)',{class:'txm'});T(g,66,20,'carga % (y)',{class:'txm'});
+   li(p(0,b),p(h,0),`stroke:${M_};stroke-width:5`);for(const[q,c,t,dx,dy]of[[p(0,b),N_,`(0, ${b})`,14,-12],[p(h,0),DX,`(${nf(h)}, 0)`,10,-16]]){S('circle',{cx:q.x,cy:q.y,r:9,class:'dt',style:`fill:${c}`},g);T(g,Math.min(q.x+dx,470),q.y+dy,t,{class:'sl',style:`fill:${c};text-anchor:start`})}
+   $('#ba-bo').textContent=b+' %';$('#ba-mo').textContent=m+' %';$('#ba-t').textContent=`y = −${m}x + ${b}. Con y = 0: x = ${b} / ${m} = ${nf(h)} ${h===1?'hora':'horas'} hasta apagarse.`};
+ $('#ba-b').oninput=$('#ba-m').oninput=draw;draw()}
+
+/* ---------- graficador desde la general ---------- */
+const ejeX=(a,c)=>fr(-c,a),ejeY=(b,c)=>fr(-c,b);
+{const draw=()=>{const[a,b,c]=['a','b','c'].map(k=>+$('#ge-'+k).value),g=limpia($('#ge-s')),L=plano(g,PL),R=$('#ge-r'),M=$('#ge-m');['a','b','c'].forEach((k,i)=>$(`#ge-${k}o`).textContent=nf([a,b,c][i]));$('#ge-e').textContent=genT(a,b,c).replace(/^ = /,'0 = ');
+   if(!a&&!b){R.innerHTML='Sin x ni y no hay recta.';M.textContent='A y B no pueden ser cero al mismo tiempo.';return}
+   L.general(a,b,c,`stroke:${M_}`);const X=a?ejeX(a,c):null,Y=b?ejeY(b,c):null;
+   const t=[];if(X)t.push(`<span class="cdx">y = 0: ${genT(a,0,c)}, x = <b>${frT(X)}</b></span>`);if(Y)t.push(`<span class="cdy">x = 0: ${genT(0,b,c)}, y = <b>${frT(Y)}</b></span>`);R.innerHTML=t.join('<br>');
+   if(c===0&&a&&b){L.punto(0,0,{col:DX,txt:'(0, 0)',dx:40,dy:24});M.textContent='C = 0: las dos intersecciones son el origen. Necesitas otro punto para trazarla.';return}
+   if(X&&Math.abs(val(X))<=10)L.punto(val(X),0,{col:DX,txt:`(${frT(X)}, 0)`,dy:28});if(Y&&Math.abs(val(Y))<=10)L.punto(0,val(Y),{col:DY,txt:`(0, ${frT(Y)})`,dx:val(Y)===0?0:46});
+   M.textContent=!b?(c?'B = 0: es vertical. Nunca corta al eje y.':'Es el eje y.'):!a?(c?'A = 0: es horizontal. Nunca corta al eje x.':'Es el eje x.'):(Math.abs(val(X))>10||Math.abs(val(Y))>10)?'Un corte queda fuera de lo que se ve en la cuadrícula.':'Dos puntos: ya puedes trazarla.'};
+ for(const k of'abc')$('#ge-'+k).oninput=draw;draw()}
+
+/* ---------- animación ---------- */
+A.animador('#an',(g,i,nw)=>{const L=plano(g,{x0:-4,x1:9.5,y0:-3.5,y1:9});if(i>=3)L.recta(V(4,0),V(0,6),`stroke:${M_};stroke-width:5`,nw(3));if(i>=1)L.punto(4,0,{col:DX,r:10,txt:'(4, 0)',dx:38,dy:-14,cls:nw(1)});if(i>=2)L.punto(0,6,{col:DY,r:10,txt:'(0, 6)',dx:42,dy:-8,cls:nw(2)});if(i>=4)L.punto(2,3,{col:'var(--t)',r:9,txt:'(2, 3)',dx:40,dy:-6,cls:nw(4)});L.txt(5.8,7.6,'3x + 2y − 12 = 0',{cls:'sl',col:M_})});
+
+/* ---------- casos especiales ---------- */
+{const E=[['Falta x: horizontal','y − 3 = 0, o sea y = 3. No corta al eje x.',[0,1,-3]],['Falta y: vertical','x + 2 = 0, o sea x = −2. No corta al eje y y no tiene pendiente.',[1,0,2]],['Falta C: pasa por el origen','4x − 3y = 0. Las dos intersecciones son (0, 0). Dale un valor a x: con x = 3, y = 4.',[4,-3,0]]];
+ $('#es').innerHTML=E.map(([h,t])=>`<div class="box"><svg viewBox="0 0 240 240" aria-hidden="true"></svg><h3>${h}</h3><p>${t}</p></div>`).join('');$$('#es svg').forEach((s,i)=>{const L=plano(S('g',{},s),{x0:-6,x1:6,y0:-6,y1:6,num:false});L.general(...E[i][2],`stroke:${M_}`);if(i===0)L.punto(0,3,{col:DY,r:6,txt:'(0, 3)',dx:36});if(i===1)L.punto(-2,0,{col:DX,r:6,txt:'(−2, 0)',dx:-34});if(i===2){L.punto(0,0,{r:6});L.punto(3,4,{col:'var(--t)',r:6,txt:'(3, 4)',dx:32,dy:24})}})}
+
+/* ---------- escalera ---------- */
+{const draw=()=>{const n=+$('#es-n').value,d=+$('#es-d').value,b=+$('#es-b').value,g=limpia($('#es-s')),L=plano(g,PL);L.recta(V(0,b),V(d,b+n),`stroke:${M_}`);$('#es-no').textContent=nf(n);$('#es-do').textContent=d;$('#es-bo').textContent=nf(b);
+   for(const s of[1,-1])for(let k=0;k<4;k++){const a=V(s*k*d,b+s*k*n),e=V(s*(k+1)*d,a.y),q=V(e.x,b+s*(k+1)*n);if(Math.abs(q.x)>10||Math.abs(q.y)>10)break;if(s>0){L.seg(a,e,`stroke:${DX};stroke-dasharray:8 6;stroke-width:3`);if(n)L.seg(e,q,`stroke:${DY};stroke-dasharray:8 6;stroke-width:3`)}L.punto(q.x,q.y,{col:M_,r:6})}
+   L.punto(0,b,{col:N_,r:9,txt:`(0, ${nf(b)})`,dx:n>0?-44:44});const m=fr(n,d);$('#es-e').innerHTML=ordH(m,fr(b));
+   $('#es-m').textContent=`Empieza en (0, ${nf(b)}). `+(n?`Avanza ${d} y ${n>0?'sube':'baja'} ${Math.abs(n)}: llegas a (${d}, ${nf(b+n)}).`:'m = 0: no sube ni baja, es horizontal.')+(n&&m.d!==d?` ${nf(n)}/${d} se simplifica a ${frT(m)}; es la misma recta.`:'')};
+ for(const k of'ndb')$('#es-'+k).oninput=draw;draw()}
+
+/* ---------- grafica tú ---------- */
+{const svg=$('#tu-s'),P={P:V(-3,-2),Q:V(4,-2)},cf={x0:-8,x1:8,y0:-8,y1:8};let r,et,pista,estado=0;
+ const draw=()=>{const g=limpia(svg),L=plano(g,cf);L.recta(P.P,P.Q,`stroke:${estado?'var(--ok)':M_}`);L.punto(P.P.x,P.P.y,{key:'P',col:CA,txt:PT('P',P.P.x,P.P.y)});L.punto(P.Q.x,P.Q.y,{key:'Q',col:CB,txt:PT('Q',P.Q.x,P.Q.y)})};
+ const ev=p=>r[0]*p.x+r[1]*p.y+r[2];
+ const nueva=()=>{estado=0;Object.assign(P,{P:V(-3,-6),Q:V(4,-6)});if(ri(0,1)){let x,y;do{x=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);y=pick([-6,-5,-4,-3,-2,2,3,4,5,6])}while(y===-6);r=genN(y,x,-x*y);et=genT(...r);pista='Pon y = 0 para el corte con el eje x. Pon x = 0 para el corte con el eje y.'}
+   else{const m=fr(pick([-1,1])*ri(1,3),ri(1,4)),b=ri(-4,4);r=genN(m.n,-m.d,m.d*b);et=ordT(m,fr(b));pista=`Empieza en (0, ${nf(b)}). Luego avanza ${m.d} y ${m.n>0?'sube':'baja'} ${Math.abs(m.n)}.`}
+   $('#tu-e').textContent=et;$('#tu-m').className='msg';$('#tu-m').textContent='Coloca P y Q sobre la recta.';draw()};
+ planoDrag(svg,P,cf,()=>{estado=0;draw()},{vale:n=>n.P.x!==n.Q.x||n.P.y!==n.Q.y});
+ $('#tu-r').onclick=()=>{const a=ev(P.P)===0,b=ev(P.Q)===0,m=$('#tu-m');estado=a&&b?1:0;m.className='msg'+(estado?' ok':'');m.textContent=estado?'Correcto: los dos puntos cumplen la ecuación.':a?'P sí está en la recta. Corrige Q.':b?'Q sí está en la recta. Corrige P.':'Ninguno de los dos puntos cumple la ecuación todavía.';draw()};
+ $('#tu-p').onclick=()=>{$('#tu-m').className='msg';$('#tu-m').textContent=pista};$('#tu-n').onclick=nueva;nueva()}
+
+/* ---------- ejemplos ---------- */
+A.ejemplo('#w1',(g,k)=>{const L=plano(g,{x0:-8,x1:5,y0:-4,y1:6});if(k>=3)L.recta(V(-5,0),V(0,2),`stroke:${M_}`);L.punto(-5,0,{col:DX,txt:'(−5, 0)',dy:-18,dx:-10});if(k>=2)L.punto(0,2,{col:DY,txt:'(0, 2)',dx:42,dy:20})});
+A.ejemplo('#w2',(g,k)=>{const L=plano(g,{x0:-4,x1:9,y0:-4,y1:7}),es=(a,b)=>{L.seg(a,V(b.x,a.y),`stroke:${DX};stroke-dasharray:8 6`);L.seg(V(b.x,a.y),b,`stroke:${DY};stroke-dasharray:8 6`)};if(k>=4)L.recta(V(0,4),V(2,1),`stroke:${M_}`);if(k>=2)es(V(0,4),V(2,1));if(k>=3)es(V(2,1),V(4,-2));L.punto(0,4,{col:N_,txt:'(0, 4)',dx:-40,dy:6});if(k>=2)L.punto(2,1,{col:M_,txt:'(2, 1)',dx:-40,dy:20});if(k>=3)L.punto(4,-2,{col:M_,txt:'(4, −2)',dx:-44,dy:16})});
+
+/* ---------- ejercicios de gráficas ---------- */
+const nz=(a,b)=>{let v;do v=ri(a,b);while(!v);return v},rm=(n=4,d=4)=>fr(pick([-1,1])*ri(1,n),ri(1,d));
+const eInt=(a,b,c)=>{const X=ejeX(a,c),Y=ejeY(b,c);return{txt:`Encuentra dónde corta a los ejes la recta ${genT(a,b,c)}.`,campos:[{l:'Corte con el eje x: x =',a:val(X),r:frT(X)},{l:'Corte con el eje y: y =',a:val(Y),r:frT(Y)}],pista:'Para el eje x, pon y = 0. Para el eje y, pon x = 0.',sol:[`Con y = 0: ${genT(a,0,c)}, x = ${nf(-c)} / ${par(a)} = <b>${frT(X)}</b>. Punto (${frT(X)}, 0).`,`Con x = 0: ${genT(0,b,c)}, y = ${nf(-c)} / ${par(b)} = <b>${frT(Y)}</b>. Punto (0, ${frT(Y)}).`]}};
+const eEsc=(m,b)=>({txt:`Vas a graficar ${ordT(m,fr(b))}. ¿En qué punto empiezas y a cuál llegas con un escalón hacia la derecha?`,campos:[{l:'Empiezas en (0, ?):',a:b},{l:'Llegas a x =',a:m.d},{l:'y =',a:b+m.n}],pista:'Empiezas en b. El denominador es lo que avanzas y el numerador, lo que subes o bajas.',sol:[`b = ${nf(b)}: empiezas en <b>(0, ${nf(b)})</b>.`,`m = ${frT(m)}: avanzas ${m.d} y ${m.n>0?'subes':'bajas'} ${Math.abs(m.n)}.`,`Llegas a <b>(${m.d}, ${nf(b+m.n)})</b>.`]});
+const eLee=(m,b)=>({txt:'Escribe la ecuación y = mx + b de la recta de la gráfica.',vb:'0 0 440 440',draw:g=>{const L=plano(g,{x0:-7,x1:7,y0:-7,y1:7});L.recta(V(0,b),V(m.d,b+m.n),`stroke:${M_}`);L.punto(0,b,{col:N_,r:7});L.punto(m.d,b+m.n,{col:M_,r:7})},campos:[{l:'m =',a:val(m),r:frT(m)},{l:'b =',a:b}],pista:'b es la altura donde corta al eje y. Para m, cuenta cuadros entre los dos puntos.',sol:[`Corta al eje y en ${nf(b)}: <b>b = ${nf(b)}</b>.`,`Entre los puntos avanza ${m.d} y ${m.n>0?'sube':'baja'} ${Math.abs(m.n)}: <b>m = ${frT(m)}</b>.`,`La recta es ${ordT(m,fr(b))}.`]});
+const azInt=()=>{for(;;){const q=genN(nz(1,6),nz(-6,6),nz(-12,12));if(q[0]&&q[1])return eInt(...q)}};
+A.ejercicios('#ex',[eInt(3,4,-12),eInt(2,-3,9),eEsc(fr(3,4),-2),eLee(fr(-2,3),3)],()=>pick([azInt,()=>eEsc(rm(),ri(-5,5)),()=>eLee(rm(3,4),ri(-3,3))])());
+
+/* ---------- mapa de fórmulas ---------- */
+$('#ma').innerHTML=[
+ ['Un triángulo con un lado y su ángulo opuesto, más otro dato','a / sen A = b / sen B = c / sen C','m2'],
+ ['Dos lados y el ángulo entre ellos, o los tres lados','c² = a² + b² − 2ab · cos C','m3'],
+ ['Dos puntos y quieres cuánto hay entre ellos','d = √((x₂ − x₁)² + (y₂ − y₁)²)','m4'],
+ ['Dos puntos y quieres el de en medio','M = ((x₁ + x₂) / 2, (y₁ + y₂) / 2)','m4'],
+ ['Dos puntos y quieres la inclinación','m = (y₂ − y₁) / (x₂ − x₁); θ = tan⁻¹(m), y suma 180° si es negativo','m5'],
+ ['Tres puntos y quieres saber si están alineados','Pendiente de AB = pendiente de BC','m5'],
+ ['Dos rectas y quieres compararlas','Paralelas: m₁ = m₂. Perpendiculares: m₁ · m₂ = −1','m6'],
+ ['Un punto y la pendiente','y − y₁ = m(x − x₁)','m6'],
+ ['La pendiente y el corte con el eje y','y = mx + b','m7'],
+ ['Una ecuación que hay que ordenar','Ax + By + C = 0, con enteros','m7'],
+ ['Una ecuación general y quieres graficar','y = 0 para el eje x; x = 0 para el eje y','m8']].map(([q,u,c])=>{const k=A.CAPS.find(x=>x.id===c);return`<tr><td><b>${q}</b></td><td data-l="Usa">${u}</td><td data-l="Repasa">${c==='m8'?'Este capítulo':`<a href="${k.f}">${c.toUpperCase()}</a>`}</td></tr>`}).join('');
+
+/* ---------- simulacro ---------- */
+/* Cada tema: [nombre, capítulo, generador de ejercicio] */
+const pt=()=>[ri(-7,7),ri(-6,6)],dosP=()=>{for(;;){const a=pt(),b=pt();if(a[0]!==b[0]&&a[1]!==b[1])return[a,b]}};
+const TEMAS=[
+ ['Ley de senos','m2',()=>randTri('s')],['Ley de cosenos','m3',()=>randTri('c')],
+ ['Distancia entre dos puntos','m4',()=>{const[a,b]=dosP(),X=b[0]-a[0],Y=b[1]-a[1],s=X*X+Y*Y;return{txt:`Calcula la distancia entre ${PT('A',...a)} y ${PT('B',...b)}.`,campos:[{l:'d =',a:Math.sqrt(s)}],sol:[`d = √(${par(X)}² + ${par(Y)}²) = √${s} ${Number.isInteger(Math.sqrt(s))?'=':'≈'} <b>${nf(Math.sqrt(s))}</b>.`]}}],
+ ['Punto medio','m4',()=>{const[a,b]=dosP();return{txt:`Encuentra el punto medio de ${PT('A',...a)} y ${PT('B',...b)}.`,campos:[{l:'x =',a:(a[0]+b[0])/2},{l:'y =',a:(a[1]+b[1])/2}],sol:[`x = (${nf(a[0])} + ${par(b[0])}) / 2 = <b>${nf((a[0]+b[0])/2,1)}</b>.`,`y = (${nf(a[1])} + ${par(b[1])}) / 2 = <b>${nf((a[1]+b[1])/2,1)}</b>.`]}}],
+ ['Pendiente e inclinación','m5',()=>{const[a,b]=dosP(),m=fr(b[1]-a[1],b[0]-a[0]),v=val(m);return{txt:`Calcula la pendiente y el ángulo de inclinación de la recta que pasa por ${PT('A',...a)} y ${PT('B',...b)}.`,campos:[{l:'m =',a:v,r:frT(m)},{l:'θ =',a:inclin(v),u:'°',r:f(inclin(v))}],sol:[`m = ${nf(b[1]-a[1])} / ${par(b[0]-a[0])} = <b>${frT(m)}</b>.`,`θ = tan⁻¹(${f(v,4)})${v<0?' + 180°':''} = <b>${f(inclin(v))}°</b>.`]}}],
+ ['Puntos colineales','m5',()=>{const m=rm(3,3),a=[ri(-5,0),ri(-4,3)],b=[a[0]+m.d,a[1]+m.n],h=ri(1,2),c=[b[0]+h*m.d,b[1]+h*m.n];return{txt:`Encuentra k para que ${PT('A',...a)}, ${PT('B',...b)} y C(${nf(c[0])}, k) sean colineales.`,campos:[{l:'k =',a:c[1]}],sol:[`Pendiente de AB: ${frT(m)}.`,`k = ${nf(b[1])} + ${P_(m)} · ${nf(c[0]-b[0])} = <b>${nf(c[1])}</b>.`]}}],
+ ['Paralelas y perpendiculares','m6',()=>{const m=rm(),[x,y]=pt(),pe=ri(0,1),k=pe?fr(-m.d,m.n):m,r=rectaDe(x,y,k);return{txt:`Encuentra la recta <b>${pe?'perpendicular':'paralela'}</b> a ${ordT(m,fr(ri(-5,5)))} que pasa por ${PT('P',x,y)}. Escríbela como y = mx + b.`,campos:[{l:'m =',a:val(k),r:frT(k)},{l:'b =',a:val(r.b),r:frT(r.b)}],sol:[pe?`Recíproca negativa de ${frT(m)}: <b>${frT(k)}</b>.`:`Misma pendiente: <b>${frT(k)}</b>.`,`Punto-pendiente: ${ppT(x,y,k)}.`,`Resultado: <b>${ordT(k,r.b)}</b>.`]}}],
+ ['Ecuación punto-pendiente','m6',()=>{const m=rm(5,3),[x,y]=pt(),r=rectaDe(x,y,m);return{txt:`Una recta pasa por ${PT('P',x,y)} con pendiente ${frT(m)}. Escríbela como y = mx + b.`,campos:[{l:'m =',a:val(m),r:frT(m)},{l:'b =',a:val(r.b),r:frT(r.b)}],sol:[`${ppT(x,y,m)}.`,`Resultado: <b>${ordT(m,r.b)}</b>.`]}}],
+ ['Forma general','m7',()=>{const[a,b]=dosP(),m=fr(b[1]-a[1],b[0]-a[0]),r=rectaDe(...a,m);return{txt:`Encuentra la ecuación general de la recta que pasa por ${PT('A',...a)} y ${PT('B',...b)}. Usa enteros sin factor común y A positiva.`,campos:['A','B','C'].map((l,i)=>({l:l+' =',a:r.g[i]})),sol:[`m = ${frT(m)}.`,`${ppT(...a,m)}.`,`Resultado: <b>${genT(...r.g)}</b>.`]}}],
+ ['Intersecciones con los ejes','m8',azInt]];
+{const L=$('#si-l'),R=$('#si-r');let E;
+ const nuevo=()=>{E=TEMAS.map(t=>t[2]());R.innerHTML='';$('#si-c').disabled=false;L.innerHTML=E.map((e,i)=>`<article class="ex" data-i="${i}"><div class="ex-h"><span class="ex-n">${i+1}</span><p>${e.txt}</p></div>${e.draw?`<svg viewBox="${e.vb}" role="img" aria-label="Figura del problema"></svg>`:''}<div class="ex-in">${e.campos.map((c,j)=>A.campoHTML(c,`si${i}-${j}`)).join('')}</div><p class="fb" aria-live="polite"></p><ol class="sol" hidden>${e.sol.map(s=>`<li>${s}</li>`).join('')}</ol></article>`).join('');$$('.ex',L).forEach((a,i)=>{if(E[i].draw)E[i].draw(S('g',{},$('svg',a)))});L._E=E};
+ $('#si-c').onclick=()=>{let ok=0,blanco=0;const mal=[];$$('.ex',L).forEach((a,i)=>{const I=$$('.ex-in input,.ex-in select',a),r=E[i].campos.map((c,j)=>A.campoOk(c,I[j])),g=r.every(x=>x===true);if(r.includes(null))blanco++;if(g)ok++;else mal.push(i);a.classList.add(g?'ok':'no');const fb=$('.fb',a);fb.className='fb '+(g?'ok':'no');fb.textContent=(g?'Correcto. ':'Respuesta: ')+E[i].campos.map(A.campoTxt).join('; ')+'.';$('.sol',a).hidden=g;I.forEach(x=>x.disabled=true)});
+   $('#si-c').disabled=true;R.innerHTML=`<div class="box" style="margin-top:18px"><p class="mut" style="margin:0">Calificación</p><p class="res">${ok} / 10</p><p class="lead">${ok>=9?'Excelente: estás listo para el examen.':ok>=7?'Muy bien. Repasa lo que faltó y haz otro.':ok>=5?'Vas a la mitad. Repasa estos temas y vuelve a intentarlo.':'Todavía falta. Ve tema por tema, con calma.'}</p>${blanco?`<p>Dejaste ${blanco} sin completar.</p>`:''}${mal.length?`<p><b>Para repasar:</b></p><ul class="lista">${mal.map(i=>{const c=A.CAPS.find(x=>x.id===TEMAS[i][1]);return`<li>Problema ${i+1}, ${TEMAS[i][0].toLowerCase()}: ${c.id==='m8'?'este capítulo':`<a href="${c.f}">capítulo ${c.id.toUpperCase()}</a>`}</li>`}).join('')}</ul>`:''}</div>`;R.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})};
+ $('#si-n').onclick=()=>{nuevo();L.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};nuevo()}
+
+A.quiz('m8',[
+ {q:'Para encontrar dónde corta una recta al eje x, haces…',o:['x = 0','y = 0','m = 0','b = 0'],c:1,e:'Todos los puntos del eje x tienen y = 0.'},
+ {q:'¿Dónde corta al eje y la recta 4x + 3y − 12 = 0?',o:['(0, 4)','(3, 0)','(0, 3)','(4, 0)'],c:0,e:'Con x = 0: 3y = 12, y = 4. El (3, 0) es el corte con el eje x.'},
+ {q:'Vas a graficar y = −1/4 x + 2. ¿Qué haces después de marcar (0, 2)?',o:['Avanzas 4 y bajas 1','Avanzas 1 y bajas 4','Avanzas 4 y subes 1','Bajas 2'],c:0,e:'El denominador (4) es el avance y el numerador (−1), la bajada.'},
+ {q:'¿Cómo es la gráfica de y = −5?',o:['Vertical','Horizontal','Pasa por el origen','Baja de izquierda a derecha'],c:1,e:'Todos sus puntos tienen y = −5 y su pendiente es 0.'},
+ {q:'¿Cuál recta pasa por el origen?',o:['2x + y − 1 = 0','x − 4 = 0','3x − 2y = 0','y = x + 1'],c:2,e:'Con (0, 0) se cumple 3(0) − 2(0) = 0. Eso pasa cuando C = 0.'},
+ {q:'Conoces los tres lados de un triángulo y quieres un ángulo. ¿Qué usas?',o:['Ley de senos','Ley de cosenos','Pitágoras siempre','Punto medio'],c:1,e:'No hay ningún ángulo conocido, así que no tienes un par para la ley de senos.'},
+ {q:'Conoces A = 40°, B = 75° y a = 10. ¿Qué usas para encontrar b?',o:['Ley de senos','Ley de cosenos','La fórmula de distancia','tan⁻¹'],c:0,e:'Tienes el par a y A completo. Entonces b = 10 · sen 75° / sen 40°.'},
+ {q:'Dos rectas tienen pendientes 3/5 y −5/3. Son…',o:['paralelas','perpendiculares','la misma','ninguna de las anteriores'],c:1,e:'3/5 · (−5/3) = −1.'},
+ {q:'El ángulo de inclinación de una recta es de 120°. Su pendiente es…',o:['positiva','negativa','cero','inexistente'],c:1,e:'Entre 90° y 180° la recta baja. tan 120° ≈ −1.73.'},
+ {q:'¿Cuál es la distancia del origen al punto (−6, 8)?',o:['2','14','10','100'],c:2,e:'√(36 + 64) = √100 = 10.'}]);
+}
+</script>
+</body>
+</html>

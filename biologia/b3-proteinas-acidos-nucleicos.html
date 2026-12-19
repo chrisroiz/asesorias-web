@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>B3. Proteínas, ácidos nucleicos y la célula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.dato{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;margin:0}.dato dt{color:var(--mut);font-size:15px}.dato dd{margin:0}
+.veinte{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));margin:14px 0}
+.veinte button{min-height:56px;border:2px solid var(--k);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;padding:6px;line-height:1.2}
+.veinte button b{display:block;font-size:19px;color:var(--k)}.veinte button small{font-size:13px}.veinte button.on{background:var(--k);color:var(--bg)}.veinte button.on b{color:var(--bg)}
+.linea{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.linea{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.linea button{text-align:left;border:1px solid var(--line);border-top:6px solid var(--pri);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:12px;cursor:pointer;min-height:64px}.linea button b{display:block;font-size:24px;color:var(--pri)}.linea button.on{background:var(--pri);color:var(--bg)}.linea button.on b{color:var(--bg)}
+.seq{font-size:clamp(17px,2.2vw,22px);font-weight:600;letter-spacing:.06em;overflow-wrap:anywhere}
+</style>
+</head>
+<body class="bio">
+<main>
+<!-- ================= INTRODUCCIÓN ================= -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>Proteínas, ácidos nucleicos y la célula</h1>
+      <p class="lead">Tu cabello, tus músculos y los anticuerpos que te defienden están hechos de proteínas. Se ven muy distintas, pero se arman con las mismas 20 piezas. ¿Cómo salen cosas tan diferentes?</p>
+      <p>Es como el alfabeto: con las mismas letras, cambiar el orden cambia la palabra. Reordena las piezas y verás.</p>
+      <div class="row"><button class="btn pri" id="or-b" type="button">Cambiar el orden</button></div>
+      <p class="msg" id="or-m"></p>
+    </div>
+    <div class="fig"><svg id="or-s" viewBox="0 0 560 330" role="img" aria-label="Cadena de aminoácidos que cambia de orden"></svg></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <h2>Lo que ya sabes y vas a usar</h2>
+    <div class="cols3">
+      <div class="box"><h3>Condensación</h3><p>Dos piezas se unen y sale agua. Así se formaron el enlace glucosídico y el éster. Hoy verás el peptídico.</p></div>
+      <div class="box"><h3>Ribosa</h3><p>Es un azúcar de 5 carbonos. Hoy aparece dentro de los ácidos nucleicos.</p></div>
+      <div class="box"><h3>Puente de hidrógeno</h3><p>Es una atracción débil. Muchos juntos mantienen unidas las dos hebras del ADN.</p></div>
+    </div>
+  </div></div>
+  <div class="band tint"><div class="in">
+    <h2>Lo que vas a aprender hoy</h2>
+    <div class="cols2">
+      <div class="box"><h3>Hora 1: aminoácidos y proteínas</h3><p>Las partes de un aminoácido, cómo se unen, cómo se pliega una proteína y para qué sirve.</p></div>
+      <div class="box"><h3>Hora 2: ácidos nucleicos y la célula</h3><p>Qué son el ADN y el ARN, cómo guardan las instrucciones de las proteínas y qué es una célula.</p></div>
+    </div>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar: hora 1, proteínas</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+<div class="sub"><a href="#hora1">Hora 1: aminoácidos y proteínas</a><a href="#hora2">Hora 2: ácidos nucleicos y célula</a></div>
+
+<!-- ----- Hora 1 ----- -->
+<div class="parte" id="hora1">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h2>Arma un aminoácido</h2>
+      <p class="lead">Los aminoácidos son los monómeros de las proteínas. Todos tienen los mismos <b>cinco componentes</b>.</p>
+      <p>Toca cada uno para colocarlo.</p>
+      <div class="row" id="aa-b"></div>
+      <p class="msg" id="aa-m" aria-live="polite"></p>
+      <div id="aa-r" hidden><p style="margin-bottom:6px">Ahora cambia la cadena lateral:</p><div class="row" id="aa-v"></div></div>
+      <div class="tip"><p><b>Lo importante:</b> cuatro componentes son iguales en todos. Solo cambia la <b>cadena lateral (R)</b>, y ella le da su personalidad a cada aminoácido.</p></div>
+    </div>
+    <div class="fig"><svg id="aa-s" viewBox="0 0 520 440" role="img" aria-label="Aminoácido por armar"></svg><p class="cap">Se dibuja la forma sin carga. Dentro de la célula, el grupo amino suele estar como NH₃⁺ y el carboxilo como COO⁻.</p></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Los 20 aminoácidos de las proteínas</h2>
+    <p>Se agrupan por su cadena lateral. Toca uno para conocerlo y agrégalo a tu cadena.</p>
+    <div class="chips" id="vg"></div>
+    <div class="veinte" id="ve"></div>
+    <div class="grid2">
+      <div class="box"><h3 id="vi-n"></h3><dl class="dato" id="vi-d"></dl><div class="row" style="margin-top:12px"><button class="btn pri" id="ca-mas" type="button">Agregar a la cadena</button><button class="btn" id="ca-men" type="button">Quitar el último</button><button class="btn" id="ca-cero" type="button">Empezar otra</button></div><p class="msg" id="ca-m" aria-live="polite"></p></div>
+      <div class="fig"><svg id="ca-s" viewBox="0 0 560 300" role="img" aria-label="Cadena de aminoácidos"></svg></div>
+    </div>
+    <p class="small mut">Los grupos siguen al libro de Alberts. Otros libros clasifican distinto algunos, como la glicina y la cisteína. Los esenciales son los que una persona debe obtener de la comida.</p>
+    <p class="fuente">Para profundizar: Alberts et al., <i>Molecular Biology of the Cell</i>, 6.ª ed., Panel 3-1, p. 112.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>El enlace peptídico, paso a paso</h2>
+    <div class="anim" id="an-pep" data-vb="0 0 640 340" data-l="Formación del enlace peptídico"><ol class="steps">
+      <li><p>Dos aminoácidos. El <b>carboxilo</b> del primero queda frente al <b>amino</b> del segundo.</p></li>
+      <li><p>Del carboxilo sale un <b>OH</b>. Del amino sale una <b>H</b>.</p></li>
+      <li><p>Juntos forman una molécula de agua: es una condensación.</p><div class="eq">OH + H → H₂O</div></li>
+      <li><p>El carbono y el nitrógeno quedan unidos. Ese es el <b>enlace peptídico</b> y el resultado es un <b>dipéptido</b>.</p></li>
+    </ol></div>
+    <div class="cols3 sec">
+      <div class="box"><h3>Dipéptido</h3><p>2 aminoácidos, 1 enlace.</p></div>
+      <div class="box"><h3>Oligopéptido</h3><p>Pocos aminoácidos. El límite varía según el libro.</p></div>
+      <div class="box"><h3>Polipéptido</h3><p>Una cadena larga, de decenas a miles. Cuando se pliega y funciona, hablamos de proteína.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in grid2">
+    <div>
+      <h2>Cuatro niveles de estructura</h2>
+      <p>Una proteína no es un hilo estirado: se pliega, y su forma decide lo que puede hacer.</p>
+      <div class="row" id="ni-b"></div>
+      <h3 id="ni-n" style="margin-top:20px"></h3>
+      <p id="ni-t"></p>
+      <div class="tip"><p><b>Desnaturalizar</b> es perder la forma por calor o acidez, sin romper los enlaces peptídicos. Por eso la clara de huevo se vuelve blanca y sólida al cocerla.</p></div>
+    </div>
+    <div class="fig"><svg id="ni-s" viewBox="0 0 560 400" role="img" aria-label="Nivel de estructura elegido"></svg></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Holoproteínas y heteroproteínas</h2>
+    <div class="cols2">
+      <div class="box"><h3>Holoproteínas</h3><p>Formadas <b>solo</b> por aminoácidos. También se llaman simples.</p><div class="chips"><span>Queratina (cabello, uñas)</span><span>Insulina</span><span>Albúmina de la sangre</span></div></div>
+      <div class="box"><h3>Heteroproteínas</h3><p>Aminoácidos <b>más otra parte</b> que no es proteína, llamada grupo prostético. También se llaman conjugadas.</p><div class="chips"><span>Hemoglobina: grupo hemo con hierro</span><span>Glucoproteínas: azúcar</span><span>Lipoproteínas: lípido</span><span>Caseína: fosfato</span></div></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Qué hacen las proteínas</h2>
+    <p>Empareja cada proteína con su trabajo.</p>
+    <div id="fun"></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 1: contar enlaces</h2>
+    <p>Una de las dos cadenas de la insulina humana tiene 30 aminoácidos. ¿Cuántos enlaces peptídicos tiene y cuántas aguas salieron al formarla?</p>
+    <div class="wex" id="w1"><ol class="wsteps">
+      <li>Los enlaces están <b>entre</b> los aminoácidos, como los huecos entre los dedos.</li>
+      <li>30 − 1 = <b>29 enlaces</b> peptídicos.</li>
+      <li>Cada enlace libera una molécula de agua: <b>29 aguas</b>.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejercicios de proteínas</h2>
+    <div id="ex1"></div>
+    <div class="next"><a class="btn pri" href="#hora2">Siguiente: hora 2, ácidos nucleicos y célula</a></div>
+  </div></div>
+</div>
+
+<!-- ----- Hora 2 ----- -->
+<div class="parte" id="hora2" hidden>
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h2>Arma un nucleótido</h2>
+      <p class="lead">Los ácidos nucleicos guardan y usan la información genética. Son el <b>ADN</b> y el <b>ARN</b>, y su monómero es el <b>nucleótido</b>.</p>
+      <p>Un nucleótido tiene tres partes: un <b>fosfato</b>, un <b>azúcar</b> y una <b>base nitrogenada</b>.</p>
+      <div class="row" id="nu-t"></div>
+      <div class="row" id="nu-b"></div>
+      <p class="msg" id="nu-m" aria-live="polite"></p>
+      <p class="fuente">Para profundizar: Alberts et al., <i>Molecular Biology of the Cell</i>, 6.ª ed., Panel 2-6, p. 100, y Fig. 4-3, p. 176.</p>
+    </div>
+    <div class="fig"><svg id="nu-s" viewBox="0 0 540 380" role="img" aria-label="Nucleótido armado"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Las cinco bases</h2>
+    <div class="cols2">
+      <div class="box"><h3>Purinas: dos anillos</h3><p><b>Adenina (A)</b> y <b>guanina (G)</b>. Están en el ADN y en el ARN.</p></div>
+      <div class="box"><h3>Pirimidinas: un anillo</h3><p><b>Citosina (C)</b>, en ambos. <b>Timina (T)</b>, en el ADN. <b>Uracilo (U)</b>, en el ARN.</p></div>
+    </div>
+    <div class="grid2 sec">
+      <div>
+        <h3>Completa la doble hélice</h3>
+        <p>En el ADN, cada base tiene una pareja fija: <b>A con T</b> y <b>C con G</b>. Toca la base que va en el lugar marcado.</p>
+        <div class="row" id="pa-b"><button class="btn" data-b="A" type="button">A</button><button class="btn" data-b="T" type="button">T</button><button class="btn" data-b="C" type="button">C</button><button class="btn" data-b="G" type="button">G</button></div>
+        <p class="msg" id="pa-m" aria-live="polite"></p>
+        <div class="row"><button class="btn" id="pa-n" type="button">Otra cadena</button></div>
+        <div class="tip"><p>A y T se unen con <b>2</b> puentes de hidrógeno; C y G, con <b>3</b>. Siempre va una purina con una pirimidina, por eso la hélice tiene el mismo ancho.</p></div>
+      </div>
+      <div class="fig"><svg id="pa-s" viewBox="0 0 560 300" role="img" aria-label="Dos hebras de ADN por completar"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>ADN y ARN: en qué se parecen y en qué no</h2>
+    <div class="tbl"><table class="stack"><thead><tr><th></th><th>ADN</th><th>ARN</th></tr></thead><tbody>
+      <tr><td><b>Azúcar</b></td><td data-l="ADN">Desoxirribosa</td><td data-l="ARN">Ribosa</td></tr>
+      <tr><td><b>Bases</b></td><td data-l="ADN">A, T, C, G</td><td data-l="ARN">A, U, C, G</td></tr>
+      <tr><td><b>Forma</b></td><td data-l="ADN">Doble hélice: dos hebras en sentidos opuestos</td><td data-l="ARN">Casi siempre una sola hebra</td></tr>
+      <tr><td><b>Trabajo</b></td><td data-l="ADN">Guardar la información</td><td data-l="ARN">Usarla para fabricar proteínas</td></tr>
+      <tr><td><b>Dónde (eucariotas)</b></td><td data-l="ADN">Núcleo, y un poco en mitocondrias y cloroplastos</td><td data-l="ARN">Se forma en el núcleo y trabaja sobre todo en el citoplasma</td></tr>
+    </tbody></table></div>
+    <h3 class="sec">Tres tipos de ARN</h3>
+    <div class="cols3">
+      <div class="box"><h3>Mensajero (ARNm)</h3><p>Lleva la copia de las instrucciones del ADN al ribosoma.</p></div>
+      <div class="box"><h3>De transferencia (ARNt)</h3><p>Trae los aminoácidos, uno por uno, en el orden correcto.</p></div>
+      <div class="box"><h3>Ribosomal (ARNr)</h3><p>Junto con proteínas forma los ribosomas, donde se arma la cadena.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Del ADN a la proteína</h2>
+    <div class="anim" id="an-adn" data-vb="0 0 640 400" data-l="Transcripción y traducción"><ol class="steps">
+      <li><p>En el núcleo, una hebra del ADN tiene la receta. La leemos de tres en tres bases.</p></li>
+      <li><p><b>Transcripción:</b> se copia en ARNm con bases complementarias. Como es ARN, frente a una A va <b>U</b>, no T.</p></li>
+      <li><p>El ARNm sale del núcleo y llega a un <b>ribosoma</b>. Cada grupo de tres bases es un <b>codón</b>.</p></li>
+      <li><p><b>Traducción:</b> cada codón indica un aminoácido. AUG es metionina y también la señal de inicio.</p></li>
+      <li><p>UAA es una señal de <b>alto</b>: no pone aminoácido. La cadena queda terminada y lista para plegarse.</p><div class="eq">ADN → ARN → proteína</div></li>
+    </ol></div>
+    <div class="tip"><p><b>Este es el enlace entre las dos horas de hoy:</b> el orden de las bases del ADN decide el orden de los aminoácidos, y ese orden decide la forma y el trabajo de la proteína.</p></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 2: transcribir y traducir</h2>
+    <p>Una hebra molde de ADN es <b>TAC AAA CGA ATT</b>. Usa estos codones: AUG = Met (inicio), UUU = Phe, GCU = Ala, UAA = alto.</p>
+    <div class="wex" id="w2"><ol class="wsteps">
+      <li>Transcribe cada base: T da A, A da U, C da G y G da C.</li>
+      <li>ARNm: <b>AUG UUU GCU UAA</b>.</li>
+      <li>Traduce codón por codón: AUG es Met, UUU es Phe, GCU es Ala.</li>
+      <li>UAA es alto. La cadena es <b>Met–Phe–Ala</b>: 4 codones, pero 3 aminoácidos.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>La célula y la teoría celular</h2>
+    <p class="lead">La célula es la unidad básica de la vida: la parte más pequeña de un ser vivo que está viva por sí misma.</p>
+    <p>La idea se construyó entre muchas personas. Toca cada fecha.</p>
+    <div class="linea" id="li"></div>
+    <p class="msg" id="li-m" aria-live="polite"></p>
+    <div class="grid2 even sec">
+      <div class="box"><h3>Teoría celular</h3><ol><li>Todos los seres vivos están formados por una o más células.</li><li>La célula es la unidad de estructura y de función de los seres vivos.</li><li>Toda célula proviene de otra célula.</li></ol></div>
+      <div class="box"><h3>Funciones básicas</h3><ul class="lista"><li><b>Nutrición:</b> obtiene materia y energía, las transforma y elimina desechos.</li><li><b>Relación:</b> detecta cambios en su entorno y responde.</li><li><b>Reproducción:</b> forma células nuevas.</li></ul></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Procariotas y eucariotas</h2>
+    <div class="grid2">
+      <div>
+        <p class="lead">La gran diferencia es el <b>núcleo</b>. Las eucariotas guardan su ADN dentro de una envoltura; las procariotas, no.</p>
+        <div class="row" id="pe-b"></div>
+        <dl class="dato" id="pe-d" style="margin-top:16px"></dl>
+        <p class="small mut" style="margin-top:12px">Las dos tienen membrana, citoplasma, ADN y ribosomas. Los tamaños son aproximados y hay excepciones.</p>
+        <p class="fuente">Para profundizar: Alberts et al., <i>Molecular Biology of the Cell</i>, 6.ª ed., Fig. 1-14, p. 13, y Fig. 12-1, p. 642.</p>
+      </div>
+      <div class="fig"><svg id="pe-s" viewBox="0 0 560 400" role="img" aria-label="Célula elegida"></svg><p class="cap">Los dos dibujos no están a la misma escala.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejercicios de ácidos nucleicos y célula</h2>
+    <p>Escribe las secuencias con letras mayúsculas o minúsculas, con o sin espacios.</p>
+    <div id="ex2"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Primero separa lo que es de procariotas, de eucariotas o de las dos. Después contesta el quiz y termina con el resumen.</p>
+    <h3>¿De quién es esta característica?</h3>
+    <div id="clas"></div>
+  </div></div>
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas sobre proteínas, ácidos nucleicos y la célula.</p>
+  </div></div>
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box"><h3>Proteínas</h3><ul><li><b>Aminoácido:</b> carbono alfa, grupo amino, grupo carboxilo, hidrógeno y cadena lateral R.</li><li><b>Enlace peptídico:</b> une carboxilo con amino y libera agua.</li><li><b>Niveles:</b> primaria (orden), secundaria (hélice o lámina), terciaria (forma 3D), cuaternaria (varias cadenas).</li><li><b>Holoproteína:</b> solo aminoácidos. <b>Heteroproteína:</b> lleva además un grupo prostético.</li></ul></div>
+      <div class="box"><h3>Ácidos nucleicos</h3><ul><li><b>Nucleótido:</b> fosfato, azúcar y base.</li><li><b>ADN:</b> desoxirribosa; A–T, C–G; doble hélice.</li><li><b>ARN:</b> ribosa; U en lugar de T. Tipos: ARNm, ARNt, ARNr.</li><li>ADN → ARNm (transcripción) → proteína (traducción).</li></ul></div>
+      <div class="box"><h3>Célula</h3><ul><li>Unidad de estructura, función y origen de los seres vivos.</li><li><b>Procariota:</b> sin núcleo. Bacterias y arqueas.</li><li><b>Eucariota:</b> con núcleo y organelos con membrana. Animales, plantas, hongos y protistas.</li></ul></div>
+      <div class="box"><h3>Errores comunes</h3><ul><li>Poner T en el ARN. Lleva U.</li><li>Contar tantos enlaces como aminoácidos. Siempre hay uno menos.</li><li>Decir que las procariotas no tienen ADN. Sí tienen; lo que no tienen es núcleo.</li><li>Confundir transcripción (copiar a ARN) con traducción (armar la proteína).</li><li>Creer que el codón de alto pone un aminoácido.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/bio.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+A.capitulo('b3');
+
+const{txt,lin,flecha,agua,poli,elegir,fichas}=B;
+const P1='var(--p1)',P2='var(--p2)',P3='var(--p3)',P4='var(--p4)',INK='var(--ink)',BG='var(--bg)',CARD='var(--card)',MUT='var(--mut)',OX='var(--o)';
+const bola=(g,x,y,r,c,t,fs=15,cls)=>{const h=S('g',{class:cls||null},g);S('circle',{cx:x,cy:y,r,fill:c},h);if(t)txt(h,x,y+fs*.36,t,fs,BG,600);return h};
+
+/* ---------- los 20 aminoácidos (grupos según Alberts, Panel 3-1) ---------- */
+const GR={n:['No polar',P3],p:['Polar sin carga',P1],a:['Ácido (carga negativa)',P4],b:['Básico (carga positiva)',P2]};
+const AAS=[['Ala','Alanina','n'],['Val','Valina','n',1],['Leu','Leucina','n',1],['Ile','Isoleucina','n',1],['Pro','Prolina','n'],['Phe','Fenilalanina','n',1],['Met','Metionina','n',1],['Trp','Triptófano','n',1],['Gly','Glicina','n'],['Cys','Cisteína','n'],['Asn','Asparagina','p'],['Gln','Glutamina','p'],['Ser','Serina','p'],['Thr','Treonina','p',1],['Tyr','Tirosina','p'],['Asp','Ácido aspártico','a'],['Glu','Ácido glutámico','a'],['Lys','Lisina','b',1],['Arg','Arginina','b'],['His','Histidina','b',1]];
+const aaDe=k=>AAS.find(a=>a[0]===k),colAA=k=>GR[aaDe(k)[2]][1];
+const NOTA={Gly:'Es el más pequeño: su cadena lateral es solo un H.',Cys:'Lleva azufre. Dos cisteínas pueden unirse y dar firmeza a la proteína.',Met:'Con él empieza la fabricación de casi todas las proteínas en eucariotas.',Pro:'Su cadena lateral se cierra en anillo y dobla la cadena.',Trp:'Es el más grande de los 20.',Lys:'Su cadena lateral termina en un grupo amino.',Glu:'Da el sabor umami cuando está libre, como glutamato.',Ser:'Su cadena lateral tiene un grupo OH.'};
+
+/* ---------- intro: cambiar el orden ---------- */
+{let o=['Met','Ala','Phe','Gly','Lys','Ser','Glu','Leu'];const formas=[[[60,170],[125,120],[190,170],[255,220],[320,170],[385,120],[450,170],[505,225]],[[150,90],[220,70],[290,90],[330,150],[290,210],[220,225],[160,190],[180,135]],[[70,90],[140,90],[210,90],[210,155],[140,155],[140,220],[210,220],[280,220]],[[280,60],[350,90],[385,155],[350,220],[280,245],[210,220],[175,155],[210,95]]];let k=0;
+ const draw=()=>{const g=limpia($('#or-s')),F=formas[k%4];for(let i=1;i<8;i++)lin(g,...F[i-1],...F[i],INK,5);F.forEach(([x,y],i)=>bola(g,x,y,27,colAA(o[i]),o[i],16,RM?null:'nw'));txt(g,280,310,o.join('–'),16,MUT);
+   $('#or-m').textContent=k?'Mismas ocho piezas, otro orden: otra cadena, que se pliega de otra forma. (Las formas son ilustrativas.)':'Cada bolita es un aminoácido.'};
+ $('#or-b').onclick=()=>{k++;o=shuffle(o);draw()};draw()}
+
+/* ---------- armar un aminoácido ---------- */
+{const K=[['c','Carbono alfa'],['n','Grupo amino'],['x','Grupo carboxilo'],['h','Hidrógeno'],['r','Cadena lateral R']],ya=new Set(),R={Gly:'H',Ala:'CH₃',Ser:'CH₂–OH',Cys:'CH₂–SH'};let r=null;
+ const M={c:'Es el centro: tiene cuatro enlaces y de él cuelga todo lo demás.',n:'–NH₂. Lleva nitrógeno y por aquí se une al aminoácido anterior.',x:'–COOH. Es un ácido y por aquí se une al aminoácido siguiente.',h:'Un solo átomo de hidrógeno.',r:'Es la parte que cambia de un aminoácido a otro.'};
+ $('#aa-b').innerHTML=K.map(([k,t])=>`<button class="btn" data-k="${k}" type="button">${t}</button>`).join('');$('#aa-v').innerHTML=Object.keys(R).map(k=>`<button class="btn" data-r="${k}" type="button">${aaDe(k)[1]}</button>`).join('');
+ const draw=()=>{const g=limpia($('#aa-s')),X=260,Y=210,pz=(k,x,y,w,h,c,t,e,ey)=>{const on=ya.has(k);if(on)lin(g,X,Y,x,y,INK,5);S('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:h/2,fill:on?c:CARD,stroke:on?c:'var(--line)','stroke-width':3,'stroke-dasharray':on?null:'8 7'},g);txt(g,x,y+7,on?t:'?',on?20:22,on?BG:MUT,600);if(on)txt(g,x,ey,e,15,c,600)};
+   pz('n',92,Y,104,64,P2,'H₂N','grupo amino',Y+56);pz('x',428,Y,116,64,OX,'COOH','grupo carboxilo',Y+56);pz('h',X,78,60,60,MUT,'H','hidrógeno',36);pz('r',X,342,r&&R[r].length>3?150:110,64,P3,r?R[r]:'R',r?aaDe(r)[1]:'cadena lateral',398);
+   const on=ya.has('c');S('circle',{cx:X,cy:Y,r:36,fill:on?P1:CARD,stroke:on?P1:'var(--line)','stroke-width':3,'stroke-dasharray':on?null:'8 7'},g);txt(g,X,Y+8,on?'Cα':'?',22,on?BG:MUT,600);
+   $$('#aa-b .btn').forEach(b=>b.classList.toggle('on',ya.has(b.dataset.k)));$$('#aa-v .btn').forEach(b=>b.classList.toggle('on',b.dataset.r===r));$('#aa-r').hidden=ya.size<5};
+ $('#aa-b').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,m=$('#aa-m');ya.add(k);m.className='msg'+(ya.size===5?' ok':'');m.textContent=b.textContent+': '+M[k]+(ya.size===5?' Ya tienes los cinco.':'');draw()};
+ $('#aa-v').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;r=b.dataset.r;$('#aa-m').textContent=`Con R = ${R[r]} es ${aaDe(r)[1].toLowerCase()}.`;draw()};$('#aa-m').textContent='Te faltan los cinco componentes.';draw()}
+
+/* ---------- tabla de los 20 y constructor de cadena ---------- */
+{let sel='Ala',cad=['Met','Ala'];const N=16;
+ $('#vg').innerHTML=Object.values(GR).map(([t,c])=>`<span style="background:${c};color:${BG};font-weight:600">${t}</span>`).join('');
+ $('#ve').innerHTML=AAS.map(([k,n,g])=>`<button type="button" data-k="${k}" style="--k:${GR[g][1]}"><b>${k}</b><small>${n}</small></button>`).join('');
+ const info=()=>{const a=aaDe(sel);$('#vi-n').textContent=`${a[1]} (${a[0]})`;$('#vi-d').innerHTML=fichas({Grupo:GR[a[2]][0],'¿Esencial?':a[3]?'Sí: hay que comerlo':'No: el cuerpo puede fabricarlo',...(NOTA[sel]?{Dato:NOTA[sel]}:{})});$$('#ve button').forEach(b=>b.classList.toggle('on',b.dataset.k===sel))};
+ const draw=ev=>{const g=limpia($('#ca-s')),n=cad.length,P=i=>{const r=Math.floor(i/6),c=i%6;return[65+(r%2?5-c:c)*86,60+r*78]};for(let i=1;i<n;i++)lin(g,...P(i-1),...P(i),INK,6);cad.forEach((k,i)=>bola(g,...P(i),28,colAA(k),k,16,ev&&i===n-1&&!RM?'pop':null));
+   $('#ca-mas').disabled=n>=N;$('#ca-men').disabled=n<=1;$('#ca-m').textContent=n===1?'Un aminoácido solo: todavía no hay enlaces.':`${n} aminoácidos, ${n-1} ${n===2?'enlace peptídico':'enlaces peptídicos'} y ${n-1} ${n===2?'agua liberada':'aguas liberadas'}. Es un ${n===2?'dipéptido':n===3?'tripéptido':n<=10?'oligopéptido':'polipéptido corto'}.${n>=N?' Hasta aquí cabe en la pantalla: una proteína real suele tener cientos.':''}`};
+ $('#ve').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;info()}};$('#ca-mas').onclick=()=>{if(cad.length<N){cad.push(sel);draw(1)}};$('#ca-men').onclick=()=>{if(cad.length>1){cad.pop();draw()}};$('#ca-cero').onclick=()=>{cad=[sel];draw()};info();draw()}
+
+/* ---------- enlace peptídico ---------- */
+A.animador('#an-pep',(g,i,nw)=>{const y=180,un=i===3,x1=un?185:150,x2=un?435:490;
+  const am=(x,R,c,izq)=>{lin(g,x-70,y,x+70,y,INK,4);lin(g,x,y-58,x,y+58,INK,4);bola(g,x,y,24,P1,'Cα',15);txt(g,x,y-66,'H',18,MUT,600);bola(g,x,y+74,24,P3,R,17)};
+  am(x1,'R₁');am(x2,'R₂');
+  const cC=x1+72,cN=x2-72;txt(g,x1-88,y+7,'H₂N',19,P2,600);txt(g,x2+96,y+7,'COOH',19,OX,600);
+  lin(g,cC-4,y,cC-4,y-44,INK,3);lin(g,cC+4,y,cC+4,y-44,INK,3);txt(g,cC,y-52,'O',20,OX,600);bola(g,cC,y,18,INK,'C',16);
+  lin(g,cN,y,cN,y+44,INK,3);txt(g,cN,y+62,'H',18,MUT,600);bola(g,cN,y,18,P2,'N',16);
+  if(!un){const a=cC+42,b=cN-40;if(i===0){lin(g,cC+18,y,a-14,y,INK,3);lin(g,cN-18,y,b+9,y,INK,3)}if(i<2){txt(g,a,y+7,'OH',19,OX,600);txt(g,b,y+7,'H',19,MUT,600)}
+    if(i===1)for(const[cx,r]of[[a,20],[b,15]])S('circle',{cx,cy:y,r,fill:'none',stroke:P2,'stroke-width':2.5,'stroke-dasharray':'4 4',class:nw(1)},g);
+    if(i===2){agua(g,320,82,0,.7,nw(2));txt(g,320,48,'sale H₂O',17,P2,600)}}
+  else{S('rect',{x:cC-26,y:y-26,width:cN-cC+52,height:52,rx:26,fill:OX,'fill-opacity':.16,class:nw(3)},g);lin(g,cC+18,y,cN-18,y,OX,8,{class:nw(3)});txt(g,(cC+cN)/2,y-96,'enlace peptídico',18,OX,600)}
+  txt(g,320,322,['Dos aminoácidos','Salen OH y H','Se libera agua','Dipéptido'][i],19,INK,600)},4600);
+
+/* ---------- niveles de estructura ---------- */
+{const cinta=(g,d,c,w=16)=>{S('path',{d,fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},g)};
+ const helice=(g,x,y,n,c,p=34,h=34)=>{for(let k=0;k<n;k++){S('path',{d:`M${x+k*p} ${y+h}C${x+k*p+6} ${y-h*.2} ${x+k*p+p*.8} ${y-h*1.2} ${x+k*p+p*.9} ${y-h}`,fill:'none',stroke:c,'stroke-width':13,'stroke-linecap':'round'},g);if(k<n-1)S('path',{d:`M${x+k*p+p*.9} ${y-h}L${x+(k+1)*p} ${y+h}`,fill:'none',stroke:c,'stroke-width':6,opacity:.5},g)}};
+ const ovillo=(g,x,y,s,c)=>{const h=S('g',{transform:`translate(${x} ${y}) scale(${s})`},g);S('path',{d:'M-70 -20C-90 -80 -20 -95 0 -55S60 -90 78 -38S40 20 72 52S10 95 -12 58S-88 70 -70 20S-10 10 -22 -18S30 -30 34 2S-6 40 22 34',fill:'none',stroke:c,'stroke-width':17,'stroke-linecap':'round','stroke-linejoin':'round'},h);return h};
+ const NI={1:['Primaria','El orden de los aminoácidos, unidos por enlaces peptídicos. Es la lista de letras; todo lo demás depende de ella.',g=>{const L=['Met','Ala','Phe','Gly','Lys','Ser','Glu','Leu','Val','Cys'],P=i=>[70+(i<5?i:9-i)*105,i<5?140:255];for(let i=1;i<10;i++)lin(g,...P(i-1),...P(i),INK,6);L.forEach((k,i)=>bola(g,...P(i),31,colAA(k),k,17))}],
+  2:['Secundaria','Partes de la cadena se enrollan en hélice alfa o se acomodan en lámina beta. Las sostienen puentes de hidrógeno.',g=>{helice(g,60,150,6,P1);txt(g,160,235,'hélice alfa',17,P1,600);for(let r=0;r<3;r++){const y=100+r*52,iz=r%2;S('path',{d:iz?`M520 ${y}H350l0 -18l-32 26l32 26v-18H520z`:`M318 ${y}H488v-18l32 26l-32 26v-18H318z`,fill:P2,'fill-opacity':.85},g);}for(let r=0;r<2;r++)for(let k=0;k<4;k++)lin(g,368+k*34,119+r*52,368+k*34,149+r*52-4,OX,2.5,{'stroke-dasharray':'3 6'});txt(g,420,285,'lámina beta',17,P2,600);txt(g,280,350,'punteado: puentes de hidrógeno',15,MUT)}],
+  3:['Terciaria','Toda la cadena se pliega en una forma tridimensional. La mantienen las atracciones entre cadenas laterales. Ya puede trabajar.',g=>{ovillo(g,280,195,1.6,P1);txt(g,280,380,'una sola cadena, plegada',16,MUT)}],
+  4:['Cuaternaria','Varias cadenas plegadas se juntan y trabajan en equipo. No todas las proteínas la tienen. La hemoglobina tiene cuatro cadenas.',g=>{for(const[x,y,c]of[[200,120,P1],[360,120,P2],[200,270,P2],[360,270,P1]]){ovillo(g,x,y,.78,c);bola(g,x,y,12,OX)}txt(g,280,380,'hemoglobina: 4 cadenas, cada una con un grupo hemo (rojo)',15,MUT)}]};
+ elegir('#ni-b',Object.entries(NI).map(([k,v])=>[k,v[0]]),k=>{const[n,t,f]=NI[k];f(limpia($('#ni-s')));$('#ni-n').textContent='Estructura '+n.toLowerCase();$('#ni-t').textContent=t})}
+
+A.relacionar('#fun',[['Amilasa de la saliva','Enzima: acelera reacciones'],['Hemoglobina','Transporte'],['Colágeno de la piel y los tendones','Estructura'],['Anticuerpos','Defensa'],['Actina y miosina del músculo','Movimiento'],['Insulina','Hormona: regula la glucosa']],{ph:'Elige su función'});
+A.ejemplo('#w1');A.ejemplo('#w2');
+
+/* ---------- ejercicios de proteínas ---------- */
+const ePep=n=>({txt:`Se unen <b>${n} aminoácidos</b> en una sola cadena. ¿Cuántos enlaces peptídicos se forman y cuántas moléculas de agua salen?`,campos:[{l:'Enlaces:',a:n-1},{l:'Aguas:',a:n-1}],pista:'Los enlaces están entre los aminoácidos: siempre hay uno menos.',sol:[`Enlaces: ${n} − 1 = <b>${n-1}</b>.`,`Cada enlace libera un agua: <b>${n-1}</b> aguas.`]});
+const eGru=k=>{const a=aaDe(k),o=Object.values(GR).map(x=>x[0]);return{txt:`¿A qué grupo pertenece la cadena lateral de <b>${a[1]}</b> (${a[0]})? Usa la tabla de los 20 si lo necesitas.`,campos:[{l:'Grupo:',tipo:'sel',ops:o,a:Object.keys(GR).indexOf(a[2])}],pista:'El color en la tabla indica el grupo.',sol:[`${a[1]} está en el grupo <b>${GR[a[2]][0].toLowerCase()}</b>.`]}};
+A.ejercicios('#ex1',[ePep(8),
+ {txt:'La hemoglobina tiene cuatro cadenas y cada una lleva un grupo hemo con hierro. ¿Qué tipo de proteína es y cuál es su nivel más alto de estructura?',campos:[{l:'Tipo:',tipo:'sel',ops:['holoproteína','heteroproteína'],a:1},{l:'Nivel:',tipo:'sel',ops:['primario','secundario','terciario','cuaternario'],a:3}],pista:'El hemo no está hecho de aminoácidos. Y son varias cadenas juntas.',sol:['Lleva una parte que no es proteína (el hemo): es <b>heteroproteína</b>.','Son cuatro cadenas unidas: nivel <b>cuaternario</b>.']},
+ {txt:'Al freír un huevo, la clara cambia de forma y se vuelve sólida. ¿Qué le pasó a sus proteínas?',campos:[{l:'Respuesta:',tipo:'sel',ops:['se desnaturalizaron','se rompieron en aminoácidos','se volvieron lípidos'],a:0}],pista:'El calor cambia la forma, pero no rompe los enlaces peptídicos.',sol:['Perdieron su forma por el calor: se <b>desnaturalizaron</b>.','Los aminoácidos siguen unidos en el mismo orden.']},
+ {txt:'Una cadena se fabricó liberando 145 moléculas de agua. ¿Cuántos aminoácidos tiene?',campos:[{l:'Aminoácidos:',a:146}],pista:'Hay un aminoácido más que enlaces.',sol:['145 aguas significan 145 enlaces.','Aminoácidos: 145 + 1 = <b>146</b>. Es el tamaño de la cadena beta de la hemoglobina humana.']}],()=>ri(0,1)?ePep(ri(5,300)):eGru(pick(AAS)[0]));
+
+/* ---------- nucleótido ---------- */
+const BAS={A:['Adenina',2,P1],G:['Guanina',2,P3],C:['Citosina',1,P2],T:['Timina',1,P4],U:['Uracilo',1,OX]};
+{let t='ADN',b='A';const draw=()=>{const g=limpia($('#nu-s')),[n,an,c]=BAS[b],rn=t==='ARN';lin(g,110,130,190,165,INK,6);lin(g,290,170,370,150,INK,6);bola(g,92,120,44,P3,'P',28);txt(g,92,196,'fosfato',17,P3,600);
+   poli(g,240,190,62,5,{fill:'var(--soft)',stroke:INK,'stroke-width':4});txt(g,240,126,'O',19,OX,600);txt(g,240,198,rn?'ribosa':'desoxi-',15,INK,600);if(!rn)txt(g,240,216,'rribosa',15,INK,600);
+   lin(g,276,240,276,272,INK,4);txt(g,276,294,rn?'OH':'H',22,rn?OX:MUT,600);txt(g,276,322,rn?'con oxígeno aquí: ribosa':'sin oxígeno aquí: "desoxi"',15,MUT);
+   if(an===2){poli(g,400,150,46,6,{fill:c});poli(g,470,150,38,5,{fill:c,transform:'rotate(90 470 150)'})}else poli(g,415,150,50,6,{fill:c});txt(g,an===2?402:415,160,b,30,BG,600);txt(g,an===2?430:415,226,n.toLowerCase(),17,c,600);txt(g,an===2?430:415,247,an===2?'purina, 2 anillos':'pirimidina, 1 anillo',15,MUT);txt(g,270,364,`Nucleótido de ${t}`,19,INK,600);
+   $('#nu-t').innerHTML=['ADN','ARN'].map(k=>`<button class="btn${k===t?' on':''}" data-t="${k}" type="button">${k}</button>`).join('');$('#nu-b').innerHTML=(rn?'AGCU':'AGCT').split('').map(k=>`<button class="btn${k===b?' on':''}" data-b="${k}" type="button">${BAS[k][0]}</button>`).join('');
+   $('#nu-m').textContent=rn?`ARN: ribosa y ${n.toLowerCase()}. En el ARN no hay timina; en su lugar está el uracilo.`:`ADN: desoxirribosa y ${n.toLowerCase()}. En el ADN no hay uracilo.`};
+ $('#nu-t').onclick=e=>{const x=e.target.closest('[data-t]');if(!x)return;t=x.dataset.t;if(t==='ARN'&&b==='T')b='U';if(t==='ADN'&&b==='U')b='T';draw()};$('#nu-b').onclick=e=>{const x=e.target.closest('[data-b]');if(x){b=x.dataset.b;draw()}};draw()}
+
+/* ---------- apareamiento ---------- */
+const CO={A:'T',T:'A',C:'G',G:'C'},TR={A:'U',T:'A',C:'G',G:'C'},comp=(s,M)=>[...s].map(x=>M[x]||x).join(''),azarADN=n=>Array.from({length:n},()=>pick(['A','T','C','G'])).join('');
+{let s='ATCGGTA',k=0,mal=0;const draw=()=>{const g=limpia($('#pa-s')),n=s.length,X=i=>60+i*73;lin(g,30,60,530,60,MUT,8);lin(g,30,240,530,240,MUT,8);[...s].forEach((b,i)=>{const x=X(i),c=CO[b],on=i<k;S('rect',{x:x-24,y:64,width:48,height:62,rx:8,fill:BAS[b][2]},g);txt(g,x,104,b,26,BG,600);
+     S('rect',{x:x-24,y:174,width:48,height:62,rx:8,fill:on?BAS[c][2]:CARD,stroke:on?'none':i===k?INK:'var(--line)','stroke-width':i===k?4:2,'stroke-dasharray':on?null:'6 5'},g);txt(g,x,214,on?c:i===k?'?':'',26,on?BG:INK,600);if(on){const m=b==='A'||b==='T'?2:3;for(let j=0;j<m;j++)lin(g,x+(j-(m-1)/2)*12,132,x+(j-(m-1)/2)*12,168,INK,2.5,{'stroke-dasharray':'3 6'})}});
+   $$('#pa-b .btn').forEach(b=>b.disabled=k>=n)};
+ $('#pa-b').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||k>=s.length)return;const m=$('#pa-m'),q=s[k];if(b.dataset.b===CO[q]){k++;m.className='msg ok';m.textContent=k>=s.length?`Cadena completa: ${comp(s,CO)}. Errores: ${mal}.`:`Bien: ${q} con ${CO[q]}, ${q==='A'||q==='T'?2:3} puentes de hidrógeno.`}else{mal++;m.className='msg';m.textContent=`${q} no se une con ${b.dataset.b}. Recuerda: A con T, C con G.`}draw()};
+ const ini=()=>{k=mal=0;$('#pa-m').className='msg';$('#pa-m').textContent='Empieza por la izquierda.';draw()};$('#pa-n').onclick=()=>{s=azarADN(7);ini()};ini()}
+
+/* ---------- del ADN a la proteína ---------- */
+A.animador('#an-adn',(g,i,nw)=>{const D=['TAC','CGA','AAA','ATT'],M=D.map(x=>comp(x,TR)),AA=['Met','Ala','Phe'],X=j=>125+j*130;
+  const fila=(y,L,et,c)=>{const h=S('g',{class:c||null},g);lin(h,60,y+30,580,y+30,MUT,6);L.forEach((co,j)=>[...co].forEach((b,q)=>{const x=X(j)+(q-1)*36;S('rect',{x:x-16,y:y-22,width:32,height:48,rx:6,fill:BAS[b][2]},h);txt(h,x,y+10,b,21,BG,600)}));txt(h,320,y-32,et,16,INK,600)};
+  if(i<2){S('rect',{x:20,y:16,width:600,height:310,rx:40,fill:'var(--soft)',stroke:'var(--line)','stroke-width':3},g);txt(g,90,48,'núcleo',17,MUT,600);fila(110,D,'ADN (hebra molde)');if(i===1){fila(240,M,'ARNm',nw(1));flecha(g,320,150,320,186,MUT,3)}txt(g,320,372,['La receta está en el ADN','Transcripción: ADN a ARNm'][i],19,INK,600);return}
+  S('ellipse',{cx:320,cy:262,rx:290,ry:72,fill:P1,'fill-opacity':.14},g);S('ellipse',{cx:320,cy:330,rx:200,ry:30,fill:P1,'fill-opacity':.2},g);txt(g,320,336,'ribosoma',16,P1,600);fila(250,M,'');if(i===2)txt(g,320,180,'ARNm',17,INK,600);
+  if(i===2)M.forEach((c,j)=>{S('rect',{x:X(j)-58,y:220,width:116,height:64,rx:12,fill:'none',stroke:INK,'stroke-width':3,class:nw(2)},g);txt(g,X(j),308,'codón '+(j+1),14,MUT)});
+  if(i>=3){AA.forEach((a,j)=>{if(j)lin(g,X(j-1),110,X(j),110,INK,6);});AA.forEach((a,j)=>{flecha(g,X(j),208,X(j),152,MUT,3);bola(g,X(j),110,32,colAA(a),a,18,nw(3))});if(i===4){S('rect',{x:X(3)-42,y:86,width:84,height:48,rx:10,fill:'var(--bad)',class:nw(4)},g);txt(g,X(3),117,'ALTO',18,BG,600);flecha(g,X(3),208,X(3),146,MUT,3)}txt(g,255,56,'cadena de aminoácidos',16,INK,600)}
+  txt(g,320,386,['','','El ARNm llega al ribosoma','Traducción: codón a aminoácido','Met–Ala–Phe, cadena terminada'][i],19,INK,600)},5200);
+
+/* ---------- línea del tiempo ---------- */
+{const L=[['1665','Robert Hooke','Observó una lámina de corcho al microscopio y llamó "células" a los huecos que vio. Eran paredes de células muertas.'],['1670s','Anton van Leeuwenhoek','Con microscopios que él mismo fabricaba, vio por primera vez microorganismos vivos en gotas de agua.'],['1838','Matthias Schleiden','Propuso que todas las plantas están formadas por células.'],['1839','Theodor Schwann','Extendió la idea a los animales: todos los seres vivos están hechos de células.'],['1855','Rudolf Virchow','Difundió la idea de que toda célula proviene de otra célula. Robert Remak ya la había defendido.']];
+ const r=$('#li');r.innerHTML=L.map(([a,n],i)=>`<button type="button" data-i="${i}"><b>${a}</b>${n}</button>`).join('');const ver=i=>{$$('button',r).forEach((b,j)=>b.classList.toggle('on',j===i));$('#li-m').textContent=`${L[i][1]}. ${L[i][2]}`};r.onclick=e=>{const b=e.target.closest('[data-i]');if(b)ver(+b.dataset.i)};ver(0)}
+
+/* ---------- procariota y eucariota ---------- */
+{const et=(g,x,y,x2,y2,t,an='start')=>{lin(g,x,y,x2,y2,MUT,2);txt(g,x2+(an==='start'?6:-6),y2+5,t,15,INK,500,an)},rib=(g,L)=>L.forEach(([x,y])=>S('circle',{cx:x,cy:y,r:4.5,fill:INK},g));
+ const C={pro:['Procariota',{Núcleo:'No tiene; su ADN está libre en una zona llamada nucleoide',ADN:'Casi siempre una molécula circular','Organelos con membrana':'No',Tamaño:'Entre 1 y 10 µm, aproximadamente',Ejemplos:'Bacterias y arqueas'},g=>{
+   S('path',{d:'M468 190C500 170 505 215 530 195S548 170 552 190',fill:'none',stroke:MUT,'stroke-width':5,'stroke-linecap':'round'},g);S('rect',{x:80,y:110,width:390,height:170,rx:85,fill:P3,'fill-opacity':.25,stroke:P3,'stroke-width':9},g);S('rect',{x:92,y:122,width:366,height:146,rx:73,fill:CARD,stroke:P2,'stroke-width':4},g);
+   S('path',{d:'M200 190C190 150 250 150 262 178S320 150 340 180S310 232 280 212S215 235 200 190Z',fill:'none',stroke:P4,'stroke-width':7},g);rib(g,[[140,170],[150,220],[175,245],[230,245],[370,160],[400,200],[380,235],[330,248],[170,150],[415,175],[300,145]]);
+   et(g,270,212,270,330,'ADN (nucleoide)');et(g,400,200,430,345,'ribosomas');et(g,130,130,120,60,'pared celular');et(g,300,122,310,60,'membrana');et(g,515,208,505,290,'flagelo','end')}],
+  euc:['Eucariota',{Núcleo:'Sí, con doble membrana',ADN:'Varias moléculas lineales, en cromosomas','Organelos con membrana':'Sí: mitocondrias, Golgi, retículo…',Tamaño:'Entre 10 y 100 µm, aproximadamente',Ejemplos:'Animales, plantas, hongos y protistas'},g=>{
+   S('ellipse',{cx:280,cy:195,rx:205,ry:140,fill:CARD,stroke:P2,'stroke-width':6},g);S('circle',{cx:260,cy:190,r:66,fill:P4,'fill-opacity':.15,stroke:P4,'stroke-width':5},g);S('circle',{cx:260,cy:190,r:58,fill:'none',stroke:P4,'stroke-width':2},g);S('path',{d:'M225 180q12 -20 24 0t24 0t24 0M228 208q12 -18 22 0t22 0t18 0',fill:'none',stroke:P4,'stroke-width':4},g);
+   for(const[x,y,r]of[[390,140,20],[370,265,-25],[150,245,30]]){const h=S('g',{transform:`translate(${x} ${y}) rotate(${r})`},g);S('ellipse',{cx:0,cy:0,rx:36,ry:18,fill:OX,'fill-opacity':.25,stroke:OX,'stroke-width':3},h);S('path',{d:'M-24 -4v-9M-12 14v-18M0 -16v18M12 14v-18M24 -4v-8',stroke:OX,'stroke-width':3,fill:'none'},h)}
+   for(let k=0;k<3;k++)S('path',{d:`M395 ${190+k*13}q28 ${14} 56 0`,fill:'none',stroke:P3,'stroke-width':6,'stroke-linecap':'round'},g);rib(g,[[170,130],[190,110],[330,100],[130,180],[340,245],[300,290],[210,290],[440,170],[180,200],[350,200]]);
+   et(g,240,130,210,32,'núcleo con ADN','end');et(g,395,125,420,32,'mitocondria');et(g,435,215,500,250,'Golgi');et(g,300,290,300,370,'ribosomas');et(g,110,272,90,345,'membrana')}]};
+ elegir('#pe-b',Object.entries(C).map(([k,v])=>[k,v[0]]),k=>{C[k][2](limpia($('#pe-s')));$('#pe-d').innerHTML=fichas(C[k][1])})}
+
+/* ---------- ejercicios de ácidos nucleicos ---------- */
+const tri=s=>s.match(/.{1,3}/g).join(' '),sec=s=>[s,tri(s),s.split('').join(' '),tri(s).replace(/ /g,'-')];
+const eTr=s=>{const m=comp(s,TR);return{txt:`Escribe el ARNm que se forma a partir de esta hebra molde de ADN: <b class="seq">${tri(s)}</b>`,campos:[{l:'ARNm:',tipo:'txt',a:sec(m)}],pista:'T da A, A da U, C da G y G da C. En el ARN no hay T.',mal:'Revisa base por base. ¿Pusiste alguna T?',sol:[`Cambia cada base por su complementaria de ARN.`,`ARNm: <b>${tri(m)}</b>.`]}};
+const eCo=s=>{const m=comp(s,CO);return{txt:`Escribe la hebra de ADN complementaria de <b class="seq">${tri(s)}</b>`,campos:[{l:'ADN:',tipo:'txt',a:sec(m)}],pista:'En el ADN: A con T, C con G.',mal:'Revisa base por base: A con T, C con G.',sol:[`Cambia A por T, T por A, C por G y G por C.`,`Hebra complementaria: <b>${tri(m)}</b>.`]}};
+const ePor=a=>({txt:`En un ADN de doble hebra, el <b>${a} %</b> de las bases es adenina. ¿Qué porcentaje hay de timina y de guanina?`,campos:[{l:'T:',a,u:'%'},{l:'G:',a:50-a,u:'%'}],pista:'Cada A tiene una T enfrente. Lo que sobra se reparte igual entre C y G.',sol:[`Cada A va con una T: T = <b>${a} %</b>.`,`Quedan 100 − ${2*a} = ${100-2*a} % para C y G juntas.`,`Son iguales: G = ${100-2*a} / 2 = <b>${50-a} %</b>.`]});
+const eCod=n=>({txt:`Un ARNm tiene ${3*(n+1)} bases desde el codón de inicio hasta el de alto, contando los dos. ¿Cuántos codones tiene y cuántos aminoácidos se unen?`,campos:[{l:'Codones:',a:n+1},{l:'Aminoácidos:',a:n}],pista:'Un codón son 3 bases. El de alto no pone aminoácido.',sol:[`Codones: ${3*(n+1)} / 3 = <b>${n+1}</b>.`,`El último es de alto: ${n+1} − 1 = <b>${n}</b> aminoácidos.`]});
+A.ejercicios('#ex2',[eCo('ATGCCA'),eTr('TACGGATTC'),ePor(30),eCod(20),
+ {txt:'Encuentras una célula con ribosomas, membrana y ADN circular, pero sin núcleo. ¿Qué tipo de célula es?',campos:[{l:'Es:',tipo:'sel',ops:['procariota','eucariota animal','eucariota vegetal'],a:0}],pista:'La pregunta clave siempre es: ¿tiene núcleo?',sol:['No tiene núcleo: es <b>procariota</b>, como una bacteria.']}],
+ ()=>pick([()=>eTr(azarADN(9)),()=>eCo(azarADN(9)),()=>ePor(ri(10,40)),()=>eCod(ri(5,150))])());
+
+/* ---------- análisis ---------- */
+A.clasificar('#clas',[['Tiene núcleo','e','El núcleo rodeado por membrana es la marca de las eucariotas.'],['Tiene ribosomas','d','Todas las células fabrican proteínas.'],['ADN libre en el nucleoide','p','No hay envoltura que lo separe del citoplasma.'],['Bacteria del yogur','p','Todas las bacterias son procariotas.'],['Tiene mitocondrias','e','Son organelos con membrana, propios de eucariotas.'],['Tiene membrana plasmática','d','Toda célula tiene un límite que la separa del exterior.'],['Célula de la raíz de una planta','e','Las plantas son eucariotas.'],['Guarda su información en ADN','d','Es el material genético de todas las células.'],['Hongo del champiñón','e','Los hongos son eucariotas.']],[['p','Procariota','Es de procariotas'],['e','Eucariota','Es de eucariotas'],['d','Las dos','Es de las dos']]);
+
+A.quiz('b3',[
+ {q:'¿Qué parte cambia de un aminoácido a otro?',o:['El grupo amino','La cadena lateral R','El grupo carboxilo','El carbono alfa'],c:1,e:'Los otros cuatro componentes se repiten en la estructura general. R es la que distingue a cada uno.'},
+ {q:'¿Qué grupos se unen en un enlace peptídico?',o:['Carboxilo con amino','Fosfato con azúcar','Dos cadenas laterales','Glicerol con ácido graso'],c:0,e:'El carboxilo de un aminoácido se une al amino del siguiente y sale agua.'},
+ {q:'Una cadena tiene 51 aminoácidos. ¿Cuántos enlaces peptídicos tiene?',o:['51','50','52','102'],c:1,e:'Siempre hay uno menos: 51 − 1 = 50.'},
+ {q:'La hélice alfa es un ejemplo de estructura…',o:['primaria','secundaria','terciaria','cuaternaria'],c:1,e:'La hélice alfa y la lámina beta son estructura secundaria. La sostienen puentes de hidrógeno.'},
+ {q:'¿Por qué la hemoglobina es una heteroproteína?',o:['Porque es muy grande','Porque lleva un grupo hemo, que no está hecho de aminoácidos','Porque está en la sangre','Porque tiene los 20 aminoácidos'],c:1,e:'Además de aminoácidos tiene un grupo prostético: el hemo, con hierro.'},
+ {q:'¿Cuáles son las tres partes de un nucleótido?',o:['Amino, carboxilo y R','Fosfato, azúcar y base nitrogenada','Glicerol y dos ácidos grasos','ADN, ARN y proteína'],c:1,e:'Fosfato, azúcar de 5 carbonos y base. Las otras opciones son de aminoácidos y de lípidos.'},
+ {q:'¿Qué base está en el ARN, pero no en el ADN?',o:['Timina','Uracilo','Guanina','Citosina'],c:1,e:'El uracilo ocupa en el ARN el lugar de la timina.'},
+ {q:'La hebra molde es TAC. ¿Cuál es el codón del ARNm?',o:['ATG','AUG','UAC','TAC'],c:1,e:'T da A, A da U y C da G: AUG. El ATG sería ADN, no ARN.'},
+ {q:'¿Qué ARN lleva los aminoácidos al ribosoma?',o:['ARNm','ARNt','ARNr','Ninguno'],c:1,e:'El de transferencia (ARNt). El mensajero lleva las instrucciones y el ribosomal forma parte del ribosoma.'},
+ {q:'¿Cuál afirmación es parte de la teoría celular?',o:['Todas las células tienen núcleo','Toda célula proviene de otra célula','Las células solo están en los animales','Las células aparecen de materia muerta'],c:1,e:'Es el tercer principio. Las bacterias no tienen núcleo, y también hay células en plantas, hongos y más.'}]);
+}
+</script>
+</body>
+</html>

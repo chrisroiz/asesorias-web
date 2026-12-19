@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>B2. Carbohidratos y lípidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.trio{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.trio .box{border-top:6px solid var(--k,var(--pri))}.trio h3{color:var(--k,var(--pri))}
+.dato{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;margin:0}.dato dt{color:var(--mut);font-size:15px}.dato dd{margin:0}
+.cuenta{font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--p2)}
+.armar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.armar label{display:block;font-size:15px;color:var(--mut)}.armar select{width:100%}
+</style>
+</head>
+<body class="bio">
+<main>
+<!-- ================= INTRODUCCIÓN ================= -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>Carbohidratos y lípidos</h1>
+      <p class="lead">Mastica un pedazo de pan blanco durante un minuto, sin tragarlo. Poco a poco empieza a saber dulce, aunque nadie le puso más azúcar. ¿De dónde sale ese sabor?</p>
+      <p>Mueve el control para ver qué le pasa al almidón del pan dentro de tu boca.</p>
+      <label for="pan" class="mut">Tiempo masticando: <b><output id="pan-o"></output></b></label>
+      <input type="range" id="pan" min="0" max="60" step="10" value="0">
+      <p class="msg" id="pan-m"></p>
+    </div>
+    <div class="fig"><svg id="pan-s" viewBox="0 0 560 330" role="img" aria-label="Cadena de almidón que se corta en pedazos"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Lo que ya sabes y vas a usar</h2>
+    <div class="cols3">
+      <div class="box"><h3>Monómero y polímero</h3><p>Las moléculas grandes se arman uniendo piezas pequeñas. Hoy las piezas son azúcares.</p></div>
+      <div class="box"><h3>Condensación e hidrólisis</h3><p>Al unir dos piezas sale una molécula de agua. Para separarlas, el agua regresa.</p></div>
+      <div class="box"><h3>El agua es polar</h3><p>Por eso se mezcla con sustancias polares, como el azúcar, pero no con el aceite.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Lo que vas a aprender hoy</h2>
+    <div class="cols2">
+      <div class="box"><h3>Hora 1: carbohidratos</h3><p>Qué son los monosacáridos, disacáridos y polisacáridos, cómo se forma el enlace glucosídico y por qué el almidón te alimenta y la celulosa no.</p></div>
+      <div class="box"><h3>Hora 2: lípidos</h3><p>Cómo es un ácido graso, qué diferencia a una grasa de un aceite, cómo se forma una membrana y cómo se hace el jabón.</p></div>
+    </div>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar: hora 1, carbohidratos</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+<div class="sub"><a href="#hora1">Hora 1: carbohidratos</a><a href="#hora2">Hora 2: lípidos</a></div>
+
+<!-- ----- Hora 1 ----- -->
+<div class="parte" id="hora1">
+  <div class="band tint"><div class="in">
+    <h2>Qué son los carbohidratos</h2>
+    <p class="lead">Son biomoléculas orgánicas hechas de carbono, hidrógeno y oxígeno. También se llaman glúcidos o hidratos de carbono. Tu cuerpo los usa sobre todo para obtener energía rápida, y las plantas también para construir.</p>
+    <p>Se clasifican por el número de piezas que tienen:</p>
+    <div class="trio">
+      <div class="box"><h3>Monosacáridos</h3><p>Una sola pieza: el azúcar más simple. Ejemplos: glucosa, fructosa, galactosa y ribosa.</p></div>
+      <div class="box" style="--k:var(--p2)"><h3>Disacáridos</h3><p>Dos monosacáridos unidos. Ejemplos: maltosa, lactosa y sacarosa.</p></div>
+      <div class="box" style="--k:var(--p3)"><h3>Polisacáridos</h3><p>Muchos monosacáridos, de cientos a miles. Ejemplos: almidón, glucógeno, celulosa y quitina.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in grid2">
+    <div>
+      <h2>Cuatro monosacáridos clave</h2>
+      <p>Toca cada uno. En agua, estos azúcares forman anillos como los del dibujo.</p>
+      <div class="row" id="mono-b"></div>
+      <h3 id="mono-n" style="margin-top:20px"></h3>
+      <dl class="dato" id="mono-d"></dl>
+      <div class="tip"><p><b>Fíjate:</b> glucosa, fructosa y galactosa tienen la misma fórmula, C₆H₁₂O₆, pero sus átomos están acomodados distinto. Se llaman <b>isómeros</b>.</p></div>
+    </div>
+    <div class="fig"><svg id="mono-s" viewBox="0 0 520 400" role="img" aria-label="Anillo del monosacárido elegido"></svg><p class="cap">Cada esquina sin letra es un carbono. Los números indican cuál es. No se dibujan los H unidos a los carbonos, y se muestra solo una de las formas posibles de cada anillo.</p></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>El enlace glucosídico, paso a paso</h2>
+    <p>Así se unen dos monosacáridos. Es una condensación, igual que las que viste en la clase anterior.</p>
+    <div class="anim" id="an-glu" data-vb="0 0 640 340" data-l="Formación del enlace glucosídico entre dos glucosas"><ol class="steps">
+      <li><p>Dos glucosas. Fíjate en el OH del <b>carbono 1</b> de la izquierda y en el OH del <b>carbono 4</b> de la derecha.</p></li>
+      <li><p>Se acercan y los dos OH quedan frente a frente.</p></li>
+      <li><p>De un OH sale completo el grupo <b>OH</b>; del otro sale solo la <b>H</b>.</p></li>
+      <li><p>Juntos forman agua, que se libera. Por eso es una condensación.</p></li>
+      <li><p>El oxígeno que queda hace de puente entre los dos anillos: ese es el <b>enlace glucosídico</b>. El resultado es la <b>maltosa</b>.</p><div class="eq">C₆H₁₂O₆ + C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O</div></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in grid2">
+    <div>
+      <h2>Arma un disacárido</h2>
+      <p>Elige dos monosacáridos y únelos. Prueba las tres combinaciones de tu temario.</p>
+      <div class="armar"><div><label for="di-a">Primera pieza</label><select id="di-a"></select></div><div><label for="di-b">Segunda pieza</label><select id="di-b"></select></div></div>
+      <div class="row"><button class="btn pri" id="di-u" type="button">Unir (condensación)</button><button class="btn" id="di-s" type="button">Separar (hidrólisis)</button></div>
+      <p class="msg" id="di-m" aria-live="polite"></p>
+    </div>
+    <div class="fig"><svg id="di-svg" viewBox="0 0 560 320" role="img" aria-label="Dos monosacáridos que se unen"></svg></div>
+  </div>
+  <div class="in sec">
+    <div class="tbl"><table class="stack"><thead><tr><th>Disacárido</th><th>Piezas</th><th>Dónde está</th><th>Enzima que lo separa</th></tr></thead><tbody>
+      <tr><td><b>Maltosa</b></td><td data-l="Piezas">Glucosa + glucosa</td><td data-l="Dónde está">Granos germinados; aparece al digerir almidón</td><td data-l="Enzima">Maltasa</td></tr>
+      <tr><td><b>Lactosa</b></td><td data-l="Piezas">Galactosa + glucosa</td><td data-l="Dónde está">Leche</td><td data-l="Enzima">Lactasa</td></tr>
+      <tr><td><b>Sacarosa</b></td><td data-l="Piezas">Glucosa + fructosa</td><td data-l="Dónde está">Azúcar de mesa, caña y betabel</td><td data-l="Enzima">Sacarasa</td></tr>
+    </tbody></table></div>
+    <div class="tip"><p><b>En la vida real:</b> las personas con intolerancia a la lactosa producen poca lactasa. Como no separan bien la lactosa, las bacterias del intestino la fermentan y eso causa gases y malestar.</p></div>
+  </div></div>
+
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h2>Compara los polisacáridos</h2>
+      <p>Los cuatro son cadenas larguísimas de azúcares. Lo que cambia es la forma, y la forma decide la función.</p>
+      <div class="row" id="po-b"></div>
+      <h3 id="po-n" style="margin-top:20px"></h3>
+      <dl class="dato" id="po-d"></dl>
+    </div>
+    <div class="fig"><svg id="po-s" viewBox="0 0 560 400" role="img" aria-label="Forma del polisacárido elegido"></svg><p class="cap">Dibujo simplificado: una cadena real tiene cientos o miles de piezas.</p></div>
+  </div>
+  <div class="in"><div class="tip"><p><b>¿Por qué digieres el almidón y no la celulosa, si los dos son pura glucosa?</b> Porque el enlace apunta hacia lados distintos. El almidón y el glucógeno tienen enlaces tipo alfa (α), que tus enzimas sí rompen. La celulosa tiene enlaces tipo beta (β) y no tienes enzimas para ellos. Por eso la celulosa pasa como <b>fibra</b>.</p></div>
+  <p class="fuente">Para profundizar: Alberts et al., <i>Molecular Biology of the Cell</i>, 6.ª ed., Panel 2-4, p. 96.</p></div></div>
+
+  <div class="band"><div class="in">
+    <h2>Para qué sirven</h2>
+    <div class="cols3">
+      <div class="box"><h3>Energía inmediata</h3><p>La glucosa se usa en la respiración celular para fabricar ATP.</p></div>
+      <div class="box"><h3>Reserva</h3><p>Almidón en las plantas; glucógeno en el hígado y los músculos de los animales.</p></div>
+      <div class="box"><h3>Estructura</h3><p>Celulosa en la pared de las células vegetales; quitina en hongos y en el esqueleto externo de insectos y crustáceos.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 1: la fórmula de un disacárido</h2>
+    <p>La glucosa es C₆H₁₂O₆. ¿Por qué la maltosa no es C₁₂H₂₄O₁₂?</p>
+    <div class="wex" id="w1"><ol class="wsteps">
+      <li>Suma los átomos de dos glucosas: C₁₂H₂₄O₁₂.</li>
+      <li>Al unirse, sale una molécula de agua: hay que quitar 2 hidrógenos y 1 oxígeno.</li>
+      <li>H: 24 − 2 = <b>22</b>. O: 12 − 1 = <b>11</b>. Los 12 carbonos se quedan.</li>
+      <li>Maltosa: <b>C₁₂H₂₂O₁₁</b>. La lactosa y la sacarosa tienen esa misma fórmula: también son isómeros.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 2: ¿qué carbohidrato es?</h2>
+    <p>En el laboratorio analizan una fibra de algodón. Es un polímero formado solo por glucosa, con cadenas rectas, y nuestro sistema digestivo no lo rompe. ¿Qué es?</p>
+    <div class="wex" id="w2"><ol class="wsteps">
+      <li>Es un polímero: se trata de un <b>polisacárido</b>. Quedan almidón, glucógeno, celulosa y quitina.</li>
+      <li>Está hecho solo de glucosa: descartamos la quitina, cuya pieza es una glucosa modificada con nitrógeno.</li>
+      <li>El algodón es una planta: descartamos el glucógeno, que es de animales y hongos.</li>
+      <li>Cadenas rectas que no digerimos: no es almidón. Es <b>celulosa</b>.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejercicios de carbohidratos</h2>
+    <div id="ex1"></div>
+    <div class="next"><a class="btn pri" href="#hora2">Siguiente: hora 2, lípidos</a></div>
+  </div></div>
+</div>
+
+<!-- ----- Hora 2 ----- -->
+<div class="parte" id="hora2" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Qué son los lípidos</h2>
+    <p class="lead">Los lípidos son un grupo muy variado: aceites, mantecas, ceras, colesterol y algunas hormonas. Lo que tienen en común es que <b>casi no se disuelven en agua</b>.</p>
+    <p>¿Por qué? Están hechos sobre todo de cadenas de carbono e hidrógeno, que no son polares. El agua, que sí es polar, prefiere juntarse con el agua y los deja aparte. Se dice que son <b>hidrofóbicos</b> (hidro = agua, fobia = rechazo).</p>
+    <div class="cols2">
+      <div class="box" style="border-top:6px solid var(--p1)"><h3>Saponificables</h3><p>Contienen <b>ácidos grasos</b>. Con una base fuerte forman jabón; de ahí el nombre (<i>sapo</i> es jabón en latín).</p><div class="chips"><span>Triglicéridos</span><span>Fosfolípidos</span><span>Ceras</span></div></div>
+      <div class="box" style="border-top:6px solid var(--p3)"><h3>No saponificables</h3><p>No contienen ácidos grasos, así que no forman jabón.</p><div class="chips"><span>Esteroides</span><span>Colesterol</span><span>Hormonas sexuales</span></div><p class="small mut" style="margin-top:10px">Muchos libros incluyen aquí también a los terpenos, como el pigmento naranja de la zanahoria.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in grid2">
+    <div>
+      <h2>El ácido graso</h2>
+      <p>Es una cadena larga de carbonos con un grupo ácido (COOH) en una punta. Elige uno y mira su forma.</p>
+      <div class="row" id="ag-b"></div>
+      <h3 id="ag-n" style="margin-top:20px"></h3>
+      <dl class="dato" id="ag-d"></dl>
+    </div>
+    <div class="fig"><svg id="ag-s" viewBox="0 0 560 340" role="img" aria-label="Cadena del ácido graso elegido"></svg><p class="cap">Cada esquina es un carbono. En naranja, los dobles enlaces.</p></div>
+  </div>
+  <div class="in"><div class="tip"><p><b>La forma explica la cocina:</b> las cadenas rectas (saturadas) se acomodan muy juntas y forman grasas <b>sólidas</b>, como la manteca. Los dobles enlaces doblan la cadena, ya no se pueden apretar y resultan aceites <b>líquidos</b>.</p></div></div></div>
+
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h2>Arma un triglicérido</h2>
+      <p>El <b>glicerol</b> tiene tres grupos OH, y en cada uno cabe un ácido graso. Cada unión es un <b>enlace éster</b> y libera una molécula de agua.</p>
+      <div class="row"><button class="btn pri" id="tg-u" type="button">Unir un ácido graso</button><button class="btn" id="tg-s" type="button">Hidrólisis: separar uno</button></div>
+      <p class="msg" id="tg-m" aria-live="polite"></p>
+      <p style="margin:0">Moléculas de agua liberadas: <span class="cuenta" id="tg-w">0</span></p>
+      <p class="mut small" style="margin-top:12px">Los triglicéridos son las grasas y los aceites de la comida, y la reserva de energía de tu tejido adiposo.</p>
+    </div>
+    <div class="fig"><svg id="tg-svg" viewBox="0 0 560 340" role="img" aria-label="Glicerol con ácidos grasos"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in grid2">
+    <div>
+      <h2>Fosfolípidos: la membrana de tus células</h2>
+      <p>Un fosfolípido se parece a un triglicérido, pero en lugar del tercer ácido graso tiene un grupo con <b>fosfato</b>. El resultado es una molécula con dos caras:</p>
+      <ul class="lista"><li><b>Cabeza hidrofílica:</b> es polar y busca el agua.</li><li><b>Colas hidrofóbicas:</b> son los dos ácidos grasos y la evitan.</li></ul>
+      <p>¿Qué pasa si echas muchos al agua? Pruébalo.</p>
+      <div class="row" id="fo-b"><button class="btn on" data-e="0" type="button">Uno solo</button><button class="btn" data-e="1" type="button">Muchos en agua</button></div>
+      <p class="msg" id="fo-m" aria-live="polite"></p>
+      <p class="fuente">Para profundizar: Alberts et al., <i>Molecular Biology of the Cell</i>, 6.ª ed., Panel 2-5, p. 98, y Fig. 10-1, p. 565.</p>
+    </div>
+    <div class="fig"><svg id="fo-s" viewBox="0 0 560 400" role="img" aria-label="Fosfolípido y bicapa"></svg></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ceras y esteroides</h2>
+    <div class="cols2">
+      <div class="box"><h3>Ceras</h3><p>Un ácido graso largo unido a un alcohol también largo. Repelen muy bien el agua.</p><ul class="lista"><li>Cubren las hojas y los frutos para que no se sequen.</li><li>Impermeabilizan las plumas de las aves.</li><li>Con cera construyen sus panales las abejas.</li></ul></div>
+      <div class="box"><h3>Esteroides</h3><p>No son cadenas, sino <b>cuatro anillos</b> de carbono pegados. No tienen ácidos grasos.</p><svg id="es-s" viewBox="0 0 400 150" role="img" aria-label="Cuatro anillos de un esteroide" style="width:100%;max-width:400px;display:block"></svg><ul class="lista"><li><b>Colesterol:</b> forma parte de las membranas de los animales.</li><li><b>Hormonas sexuales:</b> testosterona, estradiol y progesterona.</li><li>A partir del colesterol el cuerpo también fabrica sales biliares y vitamina D.</li></ul></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Saponificación: cómo se hace el jabón</h2>
+    <div class="anim" id="an-sap" data-vb="0 0 600 360" data-l="Saponificación de un triglicérido"><ol class="steps">
+      <li><p>Empezamos con un <b>triglicérido</b>: grasa o aceite de cocina.</p></li>
+      <li><p>Se agrega una base fuerte, como el hidróxido de sodio (NaOH, la sosa). Se necesitan <b>tres</b>, una por cada ácido graso.</p></li>
+      <li><p>La base rompe los tres enlaces éster.</p></li>
+      <li><p>Quedan <b>glicerol</b> y <b>tres moléculas de jabón</b>, que son sales de los ácidos grasos.</p><div class="eq">Triglicérido + 3 NaOH → glicerol + 3 jabones</div></li>
+      <li><p>El jabón tiene una punta que busca el agua y una cola que busca la grasa. Rodea la mugre en una bolita (<b>micela</b>) y el agua se la lleva.</p></li>
+    </ol></div>
+    <div class="tip cuidado"><p><b>Precaución:</b> la sosa quema la piel y los ojos. Este proceso se hace solo con equipo de protección y supervisión.</p></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Funciones de los lípidos</h2>
+    <div class="tbl"><table class="stack"><thead><tr><th>Función</th><th>Lípido</th><th>Ejemplo</th></tr></thead><tbody>
+      <tr><td><b>Reserva de energía</b></td><td data-l="Lípido">Triglicéridos</td><td data-l="Ejemplo">Un gramo de grasa da unas 9 kcal; uno de carbohidrato, unas 4</td></tr>
+      <tr><td><b>Estructura</b></td><td data-l="Lípido">Fosfolípidos y colesterol</td><td data-l="Ejemplo">Membrana de todas tus células</td></tr>
+      <tr><td><b>Aislante y protección</b></td><td data-l="Lípido">Triglicéridos</td><td data-l="Ejemplo">Grasa bajo la piel de una ballena; grasa alrededor de los riñones</td></tr>
+      <tr><td><b>Impermeabilizar</b></td><td data-l="Lípido">Ceras</td><td data-l="Ejemplo">Superficie de las hojas</td></tr>
+      <tr><td><b>Regular</b></td><td data-l="Lípido">Esteroides</td><td data-l="Ejemplo">Hormonas sexuales</td></tr>
+    </tbody></table></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 3: ¿qué lípido es?</h2>
+    <p>Una sustancia no se disuelve en agua, es líquida a temperatura ambiente y, con sosa, produce jabón y glicerol. ¿Qué es y cómo son sus ácidos grasos?</p>
+    <div class="wex" id="w3"><ol class="wsteps">
+      <li>No se disuelve en agua: es un <b>lípido</b>.</li>
+      <li>Forma jabón: es <b>saponificable</b>. Descartamos a los esteroides.</li>
+      <li>Al romperse da glicerol y jabón: es un <b>triglicérido</b>. Una cera no tiene glicerol.</li>
+      <li>Es líquida: sus cadenas no se empacan bien, así que predominan los ácidos grasos <b>insaturados</b>. Es un <b>aceite</b>.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejercicios de lípidos</h2>
+    <div id="ex2"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Primero clasifica moléculas que encuentras todos los días. Después contesta el quiz y termina con el resumen.</p>
+    <h3>¿En qué grupo va cada una?</h3>
+    <div id="clas"></div>
+  </div></div>
+
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas sobre carbohidratos y lípidos.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box"><h3>Carbohidratos</h3><ul>
+        <li><b>Monosacáridos:</b> glucosa, fructosa, galactosa (6 carbonos) y ribosa (5 carbonos).</li>
+        <li><b>Disacáridos:</b> maltosa (glucosa + glucosa), lactosa (galactosa + glucosa), sacarosa (glucosa + fructosa).</li>
+        <li><b>Polisacáridos:</b> almidón y glucógeno guardan energía; celulosa y quitina dan estructura.</li>
+        <li><b>Enlace glucosídico:</b> une azúcares y libera agua.</li></ul></div>
+      <div class="box"><h3>Lípidos</h3><ul>
+        <li>No se disuelven en agua porque casi no son polares.</li>
+        <li><b>Saponificables:</b> triglicéridos, fosfolípidos y ceras. Tienen ácidos grasos.</li>
+        <li><b>No saponificables:</b> esteroides, como el colesterol. No tienen ácidos grasos.</li>
+        <li><b>Triglicérido</b> = glicerol + 3 ácidos grasos, con 3 enlaces éster.</li></ul></div>
+      <div class="box"><h3>Estrategia para identificar</h3><ol>
+        <li>¿Se disuelve en agua y es dulce? Piensa en mono o disacárido.</li>
+        <li>¿Es una cadena enorme de azúcares? Polisacárido: pregunta quién lo hace y para qué.</li>
+        <li>¿No se mezcla con agua? Lípido: pregunta si tiene ácidos grasos.</li></ol></div>
+      <div class="box"><h3>Errores comunes</h3><ul>
+        <li>Decir que la celulosa y el almidón son iguales porque ambos son de glucosa. El enlace es distinto.</li>
+        <li>Confundir glucosa (azúcar simple), glucógeno (polisacárido) y glicerol (parte de las grasas).</li>
+        <li>Creer que el colesterol tiene ácidos grasos. Es un esteroide: cuatro anillos.</li>
+        <li>Pensar que "insaturado" es sólido. Insaturado = doblado = líquido, en general.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/bio.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+A.capitulo('b2');
+
+const{txt,lin,flecha,agua,poli,haworth,GLU,elegir,fichas}=B;
+
+/* ---------- intro: el pan ---------- */
+{const draw=()=>{const t=+$('#pan').value,g=limpia($('#pan-s')),N=24;$('#pan-o').textContent=t+' s';
+   const corta=[[],[12],[6,12,18],[4,6,12,16,18],[2,4,6,10,12,16,18,22],[2,4,6,8,10,12,14,16,18,20,22],[2,4,6,8,10,12,14,16,18,20,22]][t/10];
+   const P=i=>{const r=Math.floor(i/8),c=i%8;return[70+(r%2?7-c:c)*60,70+r*85]};
+   for(let i=1;i<N;i++)if(!corta.includes(i)){const a=P(i-1),b=P(i);lin(g,...a,...b,'var(--ink)',5)}
+   for(let i=0;i<N;i++){const[x,y]=P(i);poli(g,x,y,22,6,{fill:t>=40?'var(--p2)':'var(--p1)'})}
+   txt(g,280,310,t===0?'Almidón: muchas glucosas unidas':t<40?'La cadena se va cortando':'Pedazos cortos, sobre todo maltosa',18,'var(--ink)',600);
+   $('#pan-m').textContent=t===0?'El almidón es una cadena larga y no sabe dulce.':t<40?'Tu saliva tiene una enzima, la amilasa, que corta la cadena.':'La maltosa sí sabe dulce. Hiciste hidrólisis en tu boca. (Esquema: los tiempos son ilustrativos.)'};
+ $('#pan').oninput=draw;draw()}
+
+/* ---------- monosacáridos ---------- */
+const MO={
+ glu:{n:'Glucosa',c:'var(--p1)',t:'pir',s:GLU,d:{'Fórmula':'C₆H₁₂O₆',Carbonos:'6 (hexosa)','Dónde está':'En tu sangre, en frutas y miel','Función':'Principal fuente de energía de las células'}},
+ fru:{n:'Fructosa',c:'var(--p3)',t:'fur',s:{1:['OH','CH₂OH'],2:['OH',''],3:['','OH'],4:['HOCH₂','']},num:{1:2,2:3,3:4,4:5},d:{'Fórmula':'C₆H₁₂O₆',Carbonos:'6 (hexosa), aunque su anillo tiene 5 lados','Dónde está':'En frutas y miel','Función':'Fuente de energía; es muy dulce'}},
+ gal:{n:'Galactosa',c:'var(--p2)',t:'pir',s:{...GLU,4:['OH','']},marca:{'4a':'var(--o)'},d:{'Fórmula':'C₆H₁₂O₆',Carbonos:'6 (hexosa)','Dónde está':'En la leche, como parte de la lactosa','Función':'Energía; el hígado la convierte en glucosa',Diferencia:'Solo cambia el OH del carbono 4: en la galactosa apunta hacia arriba y en la glucosa, hacia abajo'}},
+ rib:{n:'Ribosa',c:'var(--p4)',t:'fur',s:{1:['OH',''],2:['','OH'],3:['','OH'],4:['HOCH₂','']},d:{'Fórmula':'C₅H₁₀O₅',Carbonos:'5 (pentosa)','Dónde está':'En el ARN y en el ATP','Función':'Estructura: forma parte de los nucleótidos'}}};
+elegir('#mono-b',Object.entries(MO).map(([k,v])=>[k,v.n]),k=>{const m=MO[k],g=limpia($('#mono-s'));haworth(g,260,205,m.t,m.s,{col:m.c,num:m.num||true,sc:2,marca:{...(k==='glu'?{'4b':'var(--o)'}:{}),...m.marca}});$('#mono-n').textContent=m.n;$('#mono-n').style.color=m.c;$('#mono-d').innerHTML=fichas(m.d)});
+
+/* ---------- enlace glucosídico ---------- */
+A.animador('#an-glu',(g,i,nw)=>{const x1=i?190:150,x2=i?450:490,y=165,un=i>=3,a=x1+80,b=x2-80;
+  haworth(g,x1,y,'pir',{...GLU,1:['',un||i===2?'':'OH']},{num:true,marca:{'1b':'var(--o)'}});haworth(g,x2,y,'pir',{...GLU,4:['',un||i===2?'':'OH']},{num:true,col:'var(--p2)',marca:{'4b':'var(--o)'}});
+  if(i===2){lin(g,a,y,a,y+22,'var(--ink)',2.5);lin(g,b,y,b,y+22,'var(--ink)',2.5);txt(g,a,y+38,'OH',15,'var(--o)',600);txt(g,b+4,y+38,'O',15,'var(--o)',600);txt(g,b-18,y+38,'H',15,'var(--mut)',600);
+    for(const[cx,r]of[[a,19],[b-18,12]])S('circle',{cx,cy:y+33,r,fill:'none',stroke:'var(--p2)','stroke-width':2.5,'stroke-dasharray':'4 4',class:nw(2)},g)}
+  if(un){S('path',{d:`M${a} ${y}V${y+45}H${b}V${y}`,fill:'none',stroke:'var(--o)','stroke-width':4,'stroke-linejoin':'round'},g);S('circle',{cx:320,cy:y+45,r:14,fill:'var(--card)'},g);txt(g,320,y+52,'O',20,'var(--o)',600);
+    if(i===3){agua(g,320,48,0,.6,nw(3));txt(g,362,48,'+ H₂O',17,'var(--p2)',600,'start')}}
+  txt(g,320,305,['Glucosa y glucosa','Carbono 1 frente a carbono 4','Salen OH y H','Se libera agua','Maltosa, con un enlace glucosídico'][i],19,'var(--ink)',600)},4600);
+
+/* ---------- armar un disacárido ---------- */
+{const M={glu:['Glucosa',6,'var(--p1)'],gal:['Galactosa',6,'var(--p2)'],fru:['Fructosa',5,'var(--p3)']},D={'glu+glu':['Maltosa','Aparece cuando digieres el almidón.'],'gal+glu':['Lactosa','Es el azúcar de la leche.'],'fru+glu':['Sacarosa','Es el azúcar de mesa.']};
+ for(const s of['#di-a','#di-b'])$(s).innerHTML=Object.entries(M).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+ let u=false;
+ const draw=ev=>{const a=$('#di-a').value,b=$('#di-b').value,g=limpia($('#di-svg')),x1=u?190:140,x2=u?370:420,y=180,k=[a,b].sort().join('+'),d=D[k];
+   if(u){lin(g,x1+40,y,x2-40,y,'var(--ink)',5);S('circle',{cx:280,cy:y,r:17,fill:'var(--card)'},g);txt(g,280,y+8,'O',22,'var(--o)',600)}
+   for(const[x,m]of[[x1,M[a]],[x2,M[b]]]){poli(g,x,y,58,m[1],{fill:m[2]});txt(g,x,y+6,m[0],15,'var(--bg)',600)}
+   if(ev)agua(g,280,70,0,.6,RM?null:ev==='u'?'drop':'come');
+   if(ev)txt(g,350,82,ev==='u'?'sale H₂O':'entra H₂O',16,'var(--p2)',600);
+   txt(g,280,290,u?(d?d[0]:'Otro disacárido'):'Dos monosacáridos sueltos',20,'var(--ink)',600);
+   $('#di-u').disabled=u;$('#di-s').disabled=!u;
+   $('#di-m').textContent=!u?`${M[a][0]} y ${M[b][0].toLowerCase()}, listas para unirse.`:d?`Formaste ${d[0].toLowerCase()}. ${d[1]}`:'Es un disacárido posible, pero no es uno de los tres de tu temario. Prueba otra combinación.'};
+ $('#di-u').onclick=()=>{u=true;draw('u')};$('#di-s').onclick=()=>{u=false;draw('s')};$('#di-a').onchange=$('#di-b').onchange=()=>{u=false;draw()};draw()}
+
+/* ---------- polisacáridos ---------- */
+{const hx=(g,x,y,c='var(--p1)',r=13)=>poli(g,x,y,r,6,{fill:c});
+ const cad=(g,P,c)=>{for(let i=1;i<P.length;i++)lin(g,...P[i-1],...P[i],'var(--ink)',3);P.forEach(p=>hx(g,...p,c))};
+ const recta=(g,x,y,dx,dy,n,c)=>cad(g,Array.from({length:n},(_,i)=>[x+dx*i,y+dy*i]),c);
+ const PO={
+  alm:{n:'Almidón',d:{Pieza:'Glucosa',Forma:'Espiral sin ramas (amilosa) y cadenas con algunas ramas (amilopectina)','Quién lo hace':'Plantas: papa, maíz, arroz, frijol','Función':'Reserva de energía','¿Lo digieres?':'Sí'},f:g=>{cad(g,Array.from({length:22},(_,i)=>[50+i*21.5,105+38*Math.sin(i*.95)]));txt(g,280,38,'amilosa: en espiral',16,'var(--mut)');
+     const t=Array.from({length:17},(_,i)=>[60+i*27,315]);cad(g,[t[4],[188,285],[208,260],[228,235],[255,228]]);cad(g,[t[11],[378,285],[398,260],[418,235],[445,228]]);cad(g,t);txt(g,280,370,'amilopectina: con algunas ramas',16,'var(--mut)')}},
+  glg:{n:'Glucógeno',d:{Pieza:'Glucosa',Forma:'Muy ramificada','Quién lo hace':'Animales (hígado y músculos) y hongos','Función':'Reserva de energía que se usa rápido','¿Lo digieres?':'Sí'},f:g=>{const R=(x,y,a,n,niv)=>{const P=Array.from({length:n+1},(_,i)=>[x+Math.cos(a)*25*i,y+Math.sin(a)*25*i]);if(niv){const[p,q]=P[n];R(p,q,a-.55,n-1,niv-1);R(p,q,a+.55,n-1,niv-1)}cad(g,P)};for(let k=0;k<5;k++)R(280,195,k*2*Math.PI/5-Math.PI/2,3,1);hx(g,280,195,'var(--p3)',17);txt(g,280,388,'muchas puntas para soltar glucosa rápido (centro: una proteína)',16,'var(--mut)')}},
+  cel:{n:'Celulosa',d:{Pieza:'Glucosa',Forma:'Cadenas rectas, paralelas y unidas entre sí por puentes de hidrógeno','Quién lo hace':'Plantas: madera, algodón, papel','Función':'Estructura de la pared celular vegetal','¿Lo digieres?':'No; es fibra'},f:g=>{for(let r=0;r<4;r++)if(r<3)for(let i=0;i<16;i+=2)lin(g,60+i*29,75+r*80,60+i*29,155+r*80,'var(--p2)',2,{'stroke-dasharray':'5 7'});for(let r=0;r<4;r++)recta(g,60,75+r*80,29,0,16);txt(g,280,375,'líneas punteadas: puentes de hidrógeno',16,'var(--p2)')}},
+  qui:{n:'Quitina',d:{Pieza:'N-acetilglucosamina: una glucosa modificada que lleva nitrógeno',Forma:'Cadenas rectas y resistentes','Quién lo hace':'Insectos, crustáceos (como el camarón) y hongos','Función':'Estructura: esqueleto externo y pared celular de los hongos','¿Lo digieres?':'Casi nada; en general pasa como fibra'},f:g=>{for(let r=0;r<3;r++){const y=85+r*105;for(let i=0;i<12;i++){const x=70+i*38;lin(g,x,y,x,y+(i%2?-30:30),'var(--ink)',2.5);S('circle',{cx:x,cy:y+(i%2?-34:34),r:11,fill:'var(--p2)'},g);txt(g,x,y+(i%2?-29:39),'N',13,'var(--bg)',600)}recta(g,70,y,38,0,12,'var(--p3)')}txt(g,280,382,'cada pieza lleva un grupo con nitrógeno (N)',16,'var(--p2)')}}};
+ elegir('#po-b',Object.entries(PO).map(([k,v])=>[k,v.n]),k=>{const p=PO[k];p.f(limpia($('#po-s')));$('#po-n').textContent=p.n;$('#po-d').innerHTML=fichas(p.d)})}
+
+A.ejemplo('#w1');A.ejemplo('#w2');A.ejemplo('#w3');
+
+/* ---------- ejercicios de carbohidratos ---------- */
+const cadGlu=n=>({txt:`Se unen <b>${n} glucosas</b> (C₆H₁₂O₆) en una cadena sin ramas. ¿Cuántas moléculas de agua se liberan y cuántos átomos de oxígeno quedan en la cadena?`,campos:[{l:'Aguas:',a:n-1},{l:'Oxígenos:',a:6*n-(n-1)}],pista:'Hay un enlace menos que el número de glucosas. Cada agua que sale se lleva un oxígeno.',sol:[`Enlaces: ${n} − 1 = ${n-1}, así que salen <b>${n-1}</b> aguas.`,`Oxígenos al inicio: 6 · ${n} = ${6*n}.`,`Se van ${n-1}: ${6*n} − ${n-1} = <b>${6*n-(n-1)}</b>.`]});
+A.ejercicios('#ex1',[
+ {txt:'Una persona intolerante a la lactosa no puede separarla bien. ¿En qué dos monosacáridos debería separarse?',campos:[{l:'Piezas:',tipo:'sel',ops:['glucosa y glucosa','galactosa y glucosa','glucosa y fructosa'],a:1}],pista:'La lactosa es el azúcar de la leche. Una de sus piezas solo cambia en un OH respecto a la glucosa.',sol:['La lactosa es un disacárido.','Sus piezas son <b>galactosa y glucosa</b>.','La enzima que la separa es la lactasa, por hidrólisis.']},
+ {txt:'Se unen 3 glucosas (C₆H₁₂O₆) y forman un trisacárido. Escribe cuántos átomos tiene de cada elemento.',campos:[{l:'C:',a:18},{l:'H:',a:32},{l:'O:',a:16}],pista:'Suma los átomos de las tres glucosas y resta dos moléculas de agua.',sol:['Tres glucosas: C₁₈H₃₆O₁₈.','Dos enlaces liberan 2 H₂O: se van 4 H y 2 O.','Queda <b>C₁₈H₃₂O₁₆</b>.']},
+ cadGlu(10),
+ {txt:'Un corredor usa la reserva de carbohidratos de sus músculos durante una carrera. ¿Qué polisacárido gasta?',campos:[{l:'Es:',tipo:'sel',ops:['almidón','glucógeno','celulosa','quitina'],a:1}],pista:'Es la reserva de los animales, muy ramificada.',sol:['Buscamos un polisacárido de reserva: almidón o glucógeno.','El almidón es de plantas; en los músculos de los animales está el <b>glucógeno</b>.']}],()=>cadGlu(ri(4,60)));
+
+/* ---------- ácidos grasos ---------- */
+{const AG={
+  est:{n:'Ácido esteárico (saturado)',b:'Saturado',k:[],d:{'Fórmula':'C₁₈H₃₆O₂','Dobles enlaces':'Ninguno',Forma:'Recta','A temperatura ambiente':'Sólido','Dónde hay':'Manteca, grasa de la carne, manteca de cacao'}},
+  ole:{n:'Ácido oleico (monoinsaturado)',b:'Monoinsaturado',k:[9],d:{'Fórmula':'C₁₈H₃₄O₂','Dobles enlaces':'Uno',Forma:'Con un doblez','A temperatura ambiente':'Líquido','Dónde hay':'Aceite de oliva, aguacate'}},
+  lin:{n:'Ácido linoleico (poliinsaturado)',b:'Poliinsaturado',k:[9,12],d:{'Fórmula':'C₁₈H₃₂O₂','Dobles enlaces':'Dos',Forma:'Con dos dobleces','A temperatura ambiente':'Líquido','Dónde hay':'Aceites de maíz, girasol y soya'}}};
+ /* Dibuja la cadena en zigzag; en cada doble enlace (cis) la cadena se dobla */
+ const cadena=dob=>{let x=0,y=0,a=-30,giro=1;const P=[[0,0]];for(let c=1;c<18;c++){x+=Math.cos(a*Math.PI/180);y+=Math.sin(a*Math.PI/180);P.push([x,y]);const prox=c+1;if(dob.includes(prox-1))giro=-giro;a+=60*giro;giro=-giro}return P};
+ elegir('#ag-b',Object.entries(AG).map(([k,v])=>[k,v.b]),k=>{const v=AG[k],g=limpia($('#ag-s')),P=cadena(v.k),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),s=Math.min(400/w,230/h,28),ox=110+(400-w*s)/2-Math.min(...xs)*s,oy=150-(Math.max(...ys)+Math.min(...ys))/2*s,Q=P.map(([x,y])=>[ox+x*s,oy+y*s]);
+   for(let i=1;i<18;i++){const d=v.k.includes(i),[a,b]=[Q[i-1],Q[i]];lin(g,...a,...b,d?'var(--p3)':'var(--ink)',d?11:5);if(d)lin(g,...a,...b,'var(--card)',4)}
+   const[cx,cy]=Q[0];txt(g,cx-32,cy+8,'COOH',19,'var(--o)',600);
+   txt(g,280,318,v.k.length?`${v.k.length===1?'un doble enlace: un doblez':'dos dobles enlaces: dos dobleces'}`:'cadena recta, sin dobles enlaces',17,'var(--mut)');
+   $('#ag-n').textContent=v.n;$('#ag-d').innerHTML=fichas(v.d)})}
+
+/* ---------- piezas de lípidos ---------- */
+const cola=(g,x,y,n=14,c='var(--p1)',dx=22,at={})=>S('polyline',{points:Array.from({length:n},(_,i)=>`${x+i*dx},${y+(i%2?9:-9)}`).join(' '),fill:'none',stroke:c,'stroke-width':6,'stroke-linejoin':'round','stroke-linecap':'round',...at},g);
+const glicerol=(g,x,y,dy=80)=>{S('rect',{x:x-42,y:y-34,width:84,height:dy*2+68,rx:16,fill:'var(--p3)'},g);const t=txt(g,x,y+dy+6,'glicerol',16,'var(--bg)',600);t.setAttribute('transform',`rotate(-90 ${x} ${y+dy})`)};
+{let n=0;const draw=ev=>{const g=limpia($('#tg-svg')),y=85;glicerol(g,90,y,75);
+   for(let i=0;i<3;i++){const yy=y+i*75,on=i<n;if(on){lin(g,132,yy,172,yy,'var(--o)',6);S('circle',{cx:165,cy:yy,r:13,fill:'var(--o)'},g);txt(g,165,yy+6,'O',15,'var(--bg)',600);cola(g,190,yy,15,'var(--p1)',24,{class:ev==='u'&&i===n-1&&!RM?'nw':null})}else{lin(g,132,yy,152,yy,'var(--ink)',4);txt(g,172,yy+7,'OH',18,'var(--o)',600)}}
+   if(ev){const yy=y+(ev==='u'?n-1:n)*75;agua(g,250,Math.max(34,yy-34),0,.36,RM?null:ev==='u'?'drop':'come')}
+   txt(g,280,315,['Glicerol solo','Monoglicérido','Diglicérido','Triglicérido'][n],20,'var(--ink)',600);$('#tg-w').textContent=n;$('#tg-u').disabled=n===3;$('#tg-s').disabled=n===0;
+   $('#tg-m').textContent=['El glicerol tiene tres lugares libres.','Un ácido graso unido. Quedan dos lugares.','Dos ácidos grasos. Falta uno.','Completo: glicerol más tres ácidos grasos, con tres enlaces éster.'][n]};
+ $('#tg-u').onclick=()=>{if(n<3){n++;draw('u')}};$('#tg-s').onclick=()=>{if(n>0){n--;draw('s')}};draw()}
+
+/* ---------- fosfolípidos ---------- */
+const fosfo=(g,x,y,s=1,d=1,at={})=>{const h=S('g',at,g);for(const k of[-1,1])S('path',{d:`M${x+k*8*s} ${y}L${x+k*8*s} ${y+d*60*s}L${x+k*8*s+(k>0?10*s:0)} ${y+d*112*s}`,fill:'none',stroke:'var(--p1)','stroke-width':6*s,'stroke-linecap':'round','stroke-linejoin':'round'},h);S('circle',{cx:x,cy:y,r:19*s,fill:'var(--p2)'},h)};
+{const M=['La cabeza (azul) busca el agua; las colas (verdes) la evitan.','Se acomodan solos en dos capas: las cabezas tocan el agua de los dos lados y las colas se esconden en medio. Es la bicapa lipídica, la base de la membrana celular.'];
+ const draw=e=>{const g=limpia($('#fo-s'));if(!e){fosfo(g,190,95,2.1);lin(g,245,95,300,95,'var(--mut)',2);txt(g,308,90,'cabeza hidrofílica',17,'var(--p2)',600,'start');txt(g,308,112,'(con fosfato)',15,'var(--mut)',400,'start');lin(g,245,240,300,240,'var(--mut)',2);txt(g,308,236,'colas hidrofóbicas',17,'var(--p1)',600,'start');txt(g,308,258,'(dos ácidos grasos)',15,'var(--mut)',400,'start');txt(g,280,380,'una cola suele tener un doblez (insaturada)',15,'var(--mut)')}
+   else{S('rect',{x:0,y:0,width:560,height:82,fill:'color-mix(in srgb,var(--p2) 14%,transparent)'},g);S('rect',{x:0,y:318,width:560,height:82,fill:'color-mix(in srgb,var(--p2) 14%,transparent)'},g);for(let i=0;i<14;i++){const x=26+i*39;fosfo(g,x,92,.9,1,{class:RM?null:'nw'});fosfo(g,x,308,.9,-1,{class:RM?null:'nw'})}
+     txt(g,280,45,'agua (fuera de la célula)',17,'var(--p2)',600);txt(g,280,368,'agua (dentro de la célula)',17,'var(--p2)',600)}
+   $('#fo-m').textContent=M[e]};
+ $('#fo-b').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;$$('#fo-b .btn').forEach(x=>x.classList.toggle('on',x===b));draw(+b.dataset.e)};draw(0)}
+
+/* ---------- anillos de un esteroide ---------- */
+{const g=S('g',{transform:'translate(110 100)'},$('#es-s')),st={fill:'var(--p3)','fill-opacity':.18,stroke:'var(--p3)','stroke-width':4,'stroke-linejoin':'round'};for(const[x,y]of[[0,0],[52,0],[78,-45]])poli(g,x,y,30,6,st);S('polygon',{points:'104,-30 104,-60 132.5,-69.3 150.2,-45 132.5,-20.7',...st},g);txt(g,215,10,'4 anillos',16,'var(--mut)')}
+
+/* ---------- saponificación ---------- */
+A.animador('#an-sap',(g,i,nw)=>{const y=75,dy=70;
+  const na=(x,yy,c)=>{S('circle',{cx:x,cy:yy,r:17,fill:'var(--p2)',class:c},g);txt(g,x,yy+5,'Na⁺',13,'var(--bg)',600)};
+  if(i<3){glicerol(g,80,y,dy);for(let k=0;k<3;k++){const yy=y+k*dy;if(i<2)lin(g,122,yy,165,yy,'var(--o)',6);else{lin(g,122,yy,136,yy,'var(--o)',6);lin(g,156,yy,165,yy,'var(--o)',6);S('path',{d:`M139 ${yy-14}l14 28m0 -28l-14 28`,stroke:'var(--bad)','stroke-width':4,'stroke-linecap':'round',class:nw(2)},g)}cola(g,180,yy,i===0?18:13,'var(--p1)',21);if(i)txt(g,515,yy+7,'+ NaOH',19,'var(--p2)',600).setAttribute('class',nw(1)||'')}}
+  if(i===3){glicerol(g,80,y,dy);for(let k=0;k<3;k++){const yy=y+k*dy;lin(g,122,yy,136,yy,'var(--ink)',4);txt(g,156,yy+7,'OH',17,'var(--o)',600);na(222,yy,nw(3));txt(g,268,yy+6,'⁻OOC',16,'var(--o)',600);cola(g,298,yy,13,'var(--p1)',20)}txt(g,80,y+2*dy+62,'glicerol',15,'var(--mut)');txt(g,400,y+2*dy+62,'3 moléculas de jabón',17,'var(--p1)',600)}
+  if(i===4){S('circle',{cx:300,cy:160,r:42,fill:'var(--p3)'},g);txt(g,300,166,'grasa',17,'var(--bg)',600);for(let k=0;k<12;k++){const a=k*Math.PI/6,c=Math.cos(a),s=Math.sin(a);lin(g,300+c*46,160+s*46,300+c*92,160+s*92,'var(--p1)',6);S('circle',{cx:300+c*103,cy:160+s*103,r:14,fill:'var(--p2)'},g)}txt(g,90,90,'agua',18,'var(--p2)',600);txt(g,510,245,'agua',18,'var(--p2)',600)}
+  txt(g,300,340,['Triglicérido','Con tres moléculas de base','Se rompen los enlaces éster','Glicerol y jabón','Micela: el jabón encierra la grasa'][i],19,'var(--ink)',600)},4600);
+
+/* ---------- ejercicios de lípidos ---------- */
+const kcal=(g1,g2)=>({txt:`Un alimento tiene <b>${g1} g de grasa</b> y <b>${g2} g de carbohidratos</b>. Con 9 kcal por gramo de grasa y 4 kcal por gramo de carbohidrato, ¿cuánta energía aporta cada parte?`,campos:[{l:'Grasa:',a:9*g1,u:'kcal'},{l:'Carbohidratos:',a:4*g2,u:'kcal'}],pista:'Multiplica los gramos por las kilocalorías de cada gramo.',sol:[`Grasa: ${g1} · 9 = <b>${9*g1} kcal</b>.`,`Carbohidratos: ${g2} · 4 = <b>${4*g2} kcal</b>.`,'Los valores 9 y 4 son aproximados y son los que usan las etiquetas nutrimentales.']});
+A.ejercicios('#ex2',[
+ {txt:'Se forman 5 triglicéridos completos a partir de glicerol y ácidos grasos. ¿Cuántos ácidos grasos se usan y cuántas moléculas de agua salen?',campos:[{l:'Ácidos grasos:',a:15},{l:'Aguas:',a:15}],pista:'Cada triglicérido lleva tres ácidos grasos, y cada unión libera una molécula de agua.',sol:['Cada triglicérido: 3 ácidos grasos y 3 aguas.','Cinco triglicéridos: 5 · 3 = <b>15 ácidos grasos</b> y <b>15 aguas</b>.']},
+ {txt:'Un ácido graso tiene 18 carbonos y ningún doble enlace. ¿Cómo se clasifica y cómo está a temperatura ambiente?',campos:[{l:'Tipo:',tipo:'sel',ops:['saturado','insaturado'],a:0},{l:'Estado:',tipo:'sel',ops:['sólido','líquido'],a:0}],pista:'Sin dobles enlaces, la cadena es recta y se empaca bien.',sol:['Sin dobles enlaces: <b>saturado</b>.','Las cadenas rectas se acomodan juntas: <b>sólido</b>. Es el ácido esteárico.']},
+ {txt:'El colesterol se mezcla con sosa. ¿Se forma jabón?',campos:[{l:'Respuesta:',tipo:'sel',ops:['sí, porque es un lípido','no, porque no tiene ácidos grasos','no, porque es un carbohidrato'],a:1}],pista:'El jabón se forma a partir de los ácidos grasos. ¿Cómo es un esteroide por dentro?',sol:['El colesterol es un esteroide: cuatro anillos.','No tiene ácidos grasos, así que es <b>no saponificable</b>: no forma jabón.']},
+ kcal(10,10)],()=>kcal(ri(2,30),ri(5,60)));
+
+/* ---------- análisis ---------- */
+A.clasificar('#clas',[['Glucosa de la sangre','m','Es una sola pieza de 6 carbonos.'],['Aceite de oliva','l','Está hecho de triglicéridos con ácidos grasos insaturados.'],['Azúcar de mesa','d','Es sacarosa: glucosa más fructosa.'],['Fibra del papel','p','Es celulosa, una cadena recta de glucosas.'],['Lactosa de la leche','d','Es galactosa más glucosa.'],['Testosterona','l','Es una hormona esteroide, de cuatro anillos.'],['Almidón de la papa','p','Es la reserva de energía de las plantas.'],['Ribosa del ARN','m','Es una pentosa: una sola pieza de 5 carbonos.'],['Cera de las abejas','l','Es un ácido graso unido a un alcohol largo.'],['Caparazón del camarón','p','Contiene quitina, además de proteínas y minerales.'],['Fructosa de la miel','m','Es una sola pieza, isómero de la glucosa.'],['Membrana celular (bicapa)','l','Su base son los fosfolípidos.']],
+ [['m','Monosacárido','Es un monosacárido'],['d','Disacárido','Es un disacárido'],['p','Polisacárido','Es un polisacárido'],['l','Lípido','Es un lípido']]);
+
+A.quiz('b2',[
+ {q:'¿Cuál de estos es un monosacárido?',o:['Sacarosa','Galactosa','Glucógeno','Colesterol'],c:1,e:'La galactosa es una sola pieza. La sacarosa tiene dos, el glucógeno miles y el colesterol es un lípido.'},
+ {q:'La sacarosa está formada por…',o:['glucosa + glucosa','galactosa + glucosa','glucosa + fructosa','ribosa + glucosa'],c:2,e:'Glucosa más fructosa. Con dos glucosas tendrías maltosa, y con galactosa y glucosa, lactosa.'},
+ {q:'¿Qué sale cuando se forma un enlace glucosídico?',o:['Una molécula de agua','Oxígeno (O₂)','Dióxido de carbono','Un ácido graso'],c:0,e:'Es una condensación: un OH y una H se van como H₂O y un oxígeno queda de puente.'},
+ {q:'El almidón y la celulosa son de glucosa, pero solo digieres el almidón. ¿Por qué?',o:['La celulosa tiene nitrógeno','El tipo de enlace es distinto y no tenemos enzimas para el de la celulosa','La celulosa es un lípido','El almidón es un monosacárido'],c:1,e:'El almidón tiene enlaces alfa, que tus enzimas rompen. La celulosa tiene enlaces beta y pasa como fibra.'},
+ {q:'¿Dónde guardas glucógeno?',o:['En los huesos','En el hígado y los músculos','En la pared celular','En el cabello'],c:1,e:'El glucógeno es la reserva de carbohidratos de los animales. Se guarda sobre todo en el hígado y en los músculos.'},
+ {q:'¿Qué es un triglicérido?',o:['Tres glucosas unidas','Glicerol con tres ácidos grasos','Cuatro anillos de carbono','Glicerol con fosfato'],c:1,e:'Glicerol más tres ácidos grasos, unidos con tres enlaces éster.'},
+ {q:'Un aceite es líquido a temperatura ambiente porque sus ácidos grasos…',o:['son saturados y rectos','tienen dobles enlaces que doblan la cadena','no tienen carbono','están unidos a glucosa'],c:1,e:'Los dobles enlaces doblan la cadena. Las moléculas no se empacan bien y la sustancia queda líquida.'},
+ {q:'En la bicapa de fosfolípidos, las colas quedan…',o:['hacia el agua','en el centro, lejos del agua','fuera de la célula','unidas al ADN'],c:1,e:'Las colas son hidrofóbicas y se esconden en el centro. Las cabezas, hidrofílicas, tocan el agua.'},
+ {q:'¿Cuál es un lípido NO saponificable?',o:['Manteca de cerdo','Cera de abeja','Colesterol','Aceite de maíz'],c:2,e:'El colesterol es un esteroide y no tiene ácidos grasos. Los otros tres sí tienen y pueden formar jabón.'},
+ {q:'Un insecto tiene un esqueleto externo duro. ¿Qué polisacárido contiene?',o:['Quitina','Almidón','Glucógeno','Lactosa'],c:0,e:'La quitina da estructura a insectos, crustáceos y hongos. La lactosa ni siquiera es un polisacárido.'}]);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>B4. Célula animal y célula vegetal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.dato{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;margin:0}.dato dt{color:var(--mut);font-size:15px}.dato dd{margin:0}
+[data-o]{transition:opacity .25s}.toca [data-o]{cursor:pointer}
+.dos{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.dos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.org{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+</style>
+</head>
+<body class="bio">
+<main>
+<!-- ================= INTRODUCCIÓN ================= -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>Célula animal y célula vegetal</h1>
+      <p class="lead">Un perro corre detrás de la pelota y un árbol pasa cien años en el mismo lugar. Los dos están hechos de células eucariotas. ¿Qué tienen distinto por dentro?</p>
+      <p>Cambia de una a otra y busca qué aparece y qué desaparece.</p>
+      <div class="row" id="in-b"></div>
+      <p class="msg" id="in-m"></p>
+    </div>
+    <div class="fig"><svg id="in-s" viewBox="0 0 640 460" role="img" aria-label="Célula animal o vegetal"></svg></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <h2>Lo que ya sabes y vas a usar</h2>
+    <div class="cols3">
+      <div class="box"><h3>Eucariota</h3><p>Tiene núcleo y organelos con membrana. La animal y la vegetal lo son.</p></div>
+      <div class="box"><h3>Bicapa de fosfolípidos</h3><p>Cabezas hacia el agua, colas escondidas. Es la base de la membrana.</p></div>
+      <div class="box"><h3>Del ADN a la proteína</h3><p>El ARNm lleva la receta al ribosoma. Hoy verás a dónde va la proteína después.</p></div>
+    </div>
+  </div></div>
+  <div class="band tint"><div class="in">
+    <h2>Lo que vas a aprender hoy</h2>
+    <ul class="lista lead">
+      <li>Reconocer cada parte de la célula y decir para qué sirve.</li>
+      <li>Distinguir una célula animal de una vegetal en un dibujo.</li>
+      <li>Explicar cómo trabajan juntos los organelos.</li>
+    </ul>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Explora la célula</h2>
+    <p class="lead">Toca una parte del dibujo o su nombre. Piensa en la célula como una fábrica donde cada área tiene un trabajo.</p>
+    <div class="row" id="ex-t"></div>
+    <div class="grid2 sec" style="margin-top:16px">
+      <div class="fig toca"><svg id="ex-s" viewBox="0 0 640 460" role="img" aria-label="Célula con partes que se pueden tocar"></svg><p class="cap">Dibujo simplificado y sin escala: un ribosoma real es muchísimo más pequeño que una mitocondria.</p></div>
+      <div>
+        <div class="org" id="ex-b"></div>
+        <div class="box"><h3 id="ex-n"></h3><dl class="dato" id="ex-d"></dl></div>
+      </div>
+    </div>
+    <p class="fuente">Para profundizar: Alberts et al., <i>Molecular Biology of the Cell</i>, 6.ª ed., Fig. 12-1, p. 642.</p>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Animal y vegetal, frente a frente</h2>
+    <div class="row" id="co-b"></div>
+    <div class="dos" style="margin-top:14px">
+      <div class="fig"><svg id="co-a" viewBox="0 0 640 460" role="img" aria-label="Célula animal"></svg><p class="cap">Célula animal: forma variable, sin pared.</p></div>
+      <div class="fig"><svg id="co-v" viewBox="0 0 640 460" role="img" aria-label="Célula vegetal"></svg><p class="cap">Célula vegetal: forma más regular, con pared.</p></div>
+    </div>
+    <p class="msg" id="co-m" aria-live="polite"></p>
+    <div class="tbl"><table class="stack"><thead><tr><th>Característica</th><th>Célula animal</th><th>Célula vegetal</th></tr></thead><tbody>
+      <tr><td><b>Pared celular</b></td><td data-l="Animal">No</td><td data-l="Vegetal">Sí, de celulosa</td></tr>
+      <tr><td><b>Cloroplastos</b></td><td data-l="Animal">No</td><td data-l="Vegetal">Sí, en las partes verdes</td></tr>
+      <tr><td><b>Vacuola</b></td><td data-l="Animal">Pequeñas o ninguna</td><td data-l="Vegetal">Una grande en el centro, cuando es madura</td></tr>
+      <tr><td><b>Lisosomas</b></td><td data-l="Animal">Sí</td><td data-l="Vegetal">Su trabajo lo hace sobre todo la vacuola</td></tr>
+      <tr><td><b>Centriolos</b></td><td data-l="Animal">Sí</td><td data-l="Vegetal">No en la mayoría de las plantas</td></tr>
+      <tr><td><b>Reserva de energía</b></td><td data-l="Animal">Glucógeno</td><td data-l="Vegetal">Almidón</td></tr>
+      <tr><td><b>Cómo se alimenta</b></td><td data-l="Animal">Toma alimento de fuera (heterótrofa)</td><td data-l="Vegetal">Fabrica su alimento con luz (autótrofa)</td></tr>
+    </tbody></table></div>
+    <div class="tip cuidado"><p><b>Error muy común:</b> decir que las plantas tienen cloroplastos "en lugar de" mitocondrias. Las células vegetales tienen <b>las dos</b>. El cloroplasto fabrica azúcar y la mitocondria obtiene energía de ese azúcar.</p></div>
+  </div></div>
+
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h2>La membrana decide quién pasa</h2>
+      <p>La membrana plasmática es una bicapa de fosfolípidos con proteínas. Es <b>semipermeable</b>: deja pasar unas cosas y otras no.</p>
+      <div class="row" id="me-b"></div>
+      <h3 id="me-n" style="margin-top:20px"></h3>
+      <dl class="dato" id="me-d"></dl>
+      <p class="fuente">Para profundizar: Alberts et al., <i>Molecular Biology of the Cell</i>, 6.ª ed., Fig. 10-1, p. 565.</p>
+    </div>
+    <div class="fig"><svg id="me-s" viewBox="0 0 560 400" role="img" aria-label="Membrana con el tipo de transporte elegido"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in grid2">
+    <div>
+      <h2>Las centrales de energía</h2>
+      <p>Mitocondrias y cloroplastos se parecen: los dos tienen doble membrana y su propio ADN. Pero hacen trabajos contrarios que se completan.</p>
+      <div class="row" id="en-b"></div>
+      <h3 id="en-n" style="margin-top:20px"></h3>
+      <dl class="dato" id="en-d"></dl>
+      <div class="formula chica" id="en-e" style="font-size:clamp(17px,2vw,21px)"></div>
+      <p class="fuente">Para profundizar: Alberts et al., <i>Molecular Biology of the Cell</i>, 6.ª ed., Fig. 14-38, p. 783.</p>
+    </div>
+    <div class="fig"><svg id="en-s" viewBox="0 0 560 380" role="img" aria-label="Corte del organelo elegido"></svg></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Trabajo en equipo: el viaje de una proteína</h2>
+    <p>Una célula del páncreas fabrica insulina y la manda a la sangre. Así colaboran sus partes.</p>
+    <div class="anim" id="an" data-vb="0 0 640 420" data-l="Recorrido de una proteína desde el núcleo hasta el exterior"><ol class="steps">
+      <li><p><b>Núcleo:</b> se copia la receta del ADN a un ARNm, que sale por un poro.</p></li>
+      <li><p><b>Ribosomas:</b> leen el ARNm y arman la proteína. Estos están pegados al retículo rugoso, y la proteína entra en él.</p></li>
+      <li><p>El retículo la empaca en una bolsita de membrana, una <b>vesícula</b>, que viaja al Golgi.</p></li>
+      <li><p><b>Aparato de Golgi:</b> la modifica, la clasifica y la empaca con destino.</p></li>
+      <li><p><b>Membrana:</b> la vesícula se une a ella y la proteína sale de la célula. El <b>citoesqueleto</b> sirvió de riel y las <b>mitocondrias</b> pusieron la energía.</p></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 1: ¿animal o vegetal?</h2>
+    <p>En el microscopio ves células rectangulares, muy ordenadas, con un borde grueso y bolitas verdes. ¿De qué son?</p>
+    <div class="wex" id="w1"><ol class="wsteps">
+      <li>Borde grueso y forma regular: hay <b>pared celular</b>. Las animales no tienen.</li>
+      <li>Bolitas verdes: son <b>cloroplastos</b>, verdes por la clorofila.</li>
+      <li>Es una célula <b>vegetal</b>, de una parte verde, como una hoja.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 2: una célula sin cloroplastos</h2>
+    <p>Otra muestra tiene pared celular y una vacuola enorme, pero nada verde. Alguien dice que es animal. ¿Tiene razón?</p>
+    <div class="wex" id="w2"><ol class="wsteps">
+      <li>Tiene pared y vacuola grande: eso no es de una célula animal.</li>
+      <li>No todas las células vegetales tienen cloroplastos. Solo sirven donde llega la luz.</li>
+      <li>Puede ser de una <b>raíz</b> o de una <b>cebolla</b>, que crecen bajo tierra. Es <b>vegetal</b>.</li>
+      <li>Conclusión: la ausencia de cloroplastos no basta para decir que es animal. Busca la pared.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 3: la forma sigue al trabajo</h2>
+    <p>Las células del músculo del corazón tienen muchísimas mitocondrias. ¿Por qué?</p>
+    <div class="wex" id="w3"><ol class="wsteps">
+      <li>¿Qué hace esa célula? Se contrae sin descanso: gasta mucha energía.</li>
+      <li>¿Quién obtiene la energía? Las <b>mitocondrias</b>, en forma de ATP.</li>
+      <li>Más trabajo necesita más mitocondrias. La cantidad de cada organelo depende de lo que hace la célula.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejercicios</h2>
+    <p>Las células se miden en micrómetros (µm). Un milímetro tiene 1000 µm.</p>
+    <div id="ex"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Identifica organelos en el dibujo, como en un examen. Después contesta el quiz y termina con el resumen.</p>
+    <div id="juego"><h3>¿Qué parte está resaltada?</h3></div>
+  </div></div>
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas sobre la célula animal, la vegetal y sus partes.</p>
+  </div></div>
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="tbl"><table class="stack"><thead><tr><th>Parte</th><th>Qué hace</th><th>Dónde está</th></tr></thead><tbody id="re"></tbody></table></div>
+    <div class="sum sec">
+      <div class="box"><h3>Estrategia para identificar</h3><ol><li>¿Tiene pared? Si sí, no es animal.</li><li>¿Tiene cloroplastos o una vacuola enorme? Apunta a vegetal.</li><li>¿Forma irregular, sin pared y con lisosomas? Animal.</li></ol></div>
+      <div class="box"><h3>Errores comunes</h3><ul><li>Creer que las plantas no tienen mitocondrias.</li><li>Confundir pared con membrana. Las vegetales tienen las dos: la pared va por fuera.</li><li>Confundir retículo liso (lípidos) con rugoso (proteínas, con ribosomas).</li><li>Pensar que toda célula vegetal es verde.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/bio.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+A.capitulo('b4');
+
+const{txt,lin,flecha,elegir,fichas}=B;
+const cos=a=>Math.cos(a*Math.PI/180),sen=a=>Math.sin(a*Math.PI/180);
+const P1='var(--p1)',P2='var(--p2)',P3='var(--p3)',P4='var(--p4)',INK='var(--ink)',BG='var(--bg)',CARD='var(--card)',MUT='var(--mut)',OX='var(--o)';
+
+/* ---------- datos de cada parte ----------  en: a = animal, v = vegetal, d = las dos */
+const ORG={
+ mem:{n:'Membrana plasmática',en:'d',h:'Rodea a la célula y controla qué entra y qué sale',c:'Bicapa de fosfolípidos con proteínas',f:'La entrada con vigilancia'},
+ nuc:{n:'Núcleo',en:'d',h:'Guarda el ADN y dirige el trabajo de la célula',c:'Doble membrana con poros. Dentro está el nucléolo, donde se arman partes de los ribosomas',f:'La dirección, con todas las recetas'},
+ rel:{n:'Retículo endoplasmático liso',en:'d',h:'Fabrica lípidos, guarda calcio y ayuda a neutralizar sustancias tóxicas',c:'Red de tubos de membrana, sin ribosomas',f:'El taller de lípidos'},
+ rer:{n:'Retículo endoplasmático rugoso',en:'d',h:'Recibe y pliega proteínas recién hechas',c:'Sacos de membrana con ribosomas pegados. No está en la lista de tu temario, pero ayuda a distinguirlo del liso',f:'La línea de armado de proteínas'},
+ rib:{n:'Ribosomas',en:'d',h:'Fabrican proteínas leyendo el ARNm',c:'ARNr y proteínas. No tienen membrana. Están libres o pegados al retículo rugoso',f:'Las máquinas que arman'},
+ gol:{n:'Aparato de Golgi',en:'d',h:'Modifica, clasifica y empaca proteínas y lípidos para enviarlos',c:'Sacos aplanados y apilados, con vesículas alrededor',f:'Paquetería'},
+ lis:{n:'Lisosomas',en:'a',h:'Digieren restos, partes viejas y partículas que entran a la célula',c:'Bolsitas con enzimas digestivas y un interior ácido',f:'El centro de reciclaje'},
+ mit:{n:'Mitocondrias',en:'d',h:'Hacen la respiración celular y producen la mayor parte del ATP',c:'Doble membrana; la interna está plegada en crestas. Tienen su propio ADN',f:'La planta de energía'},
+ clo:{n:'Cloroplastos',en:'v',h:'Hacen la fotosíntesis: fabrican azúcar con luz, agua y CO₂',c:'Doble membrana y sacos apilados (tilacoides) con clorofila. Tienen su propio ADN',f:'La cocina con paneles solares'},
+ cit:{n:'Citoplasma',en:'d',h:'Es donde están los organelos y donde ocurren muchas reacciones',c:'Todo lo que hay entre la membrana y el núcleo: un líquido gelatinoso (citosol) más los organelos',f:'El piso de la fábrica'},
+ esq:{n:'Citoesqueleto',en:'d',h:'Da forma, sostiene, mueve a la célula y transporta cosas dentro de ella',c:'Red de filamentos de proteína: microfilamentos, filamentos intermedios y microtúbulos',f:'Las vigas y los rieles'},
+ par:{n:'Pared celular',en:'v',h:'Da forma rígida y protege. Va por fuera de la membrana',c:'Sobre todo celulosa',f:'La barda de concreto'},
+ vac:{n:'Vacuola central',en:'v',h:'Guarda agua y sustancias, y mantiene firme a la planta',c:'Una bolsa de membrana que puede ocupar casi toda la célula',f:'El tanque de agua'}};
+const EN={a:'Célula animal',v:'Célula vegetal',d:'En las dos'};
+
+/* ---------- dibujo de las partes ---------- */
+const mito=(g,x,y,r=0,s=1)=>{const h=S('g',{transform:`translate(${x} ${y}) rotate(${r}) scale(${s})`},g);S('ellipse',{cx:0,cy:0,rx:40,ry:20,fill:CARD},h);S('ellipse',{cx:0,cy:0,rx:40,ry:20,fill:OX,'fill-opacity':.25,stroke:OX,'stroke-width':4},h);S('path',{d:'M-26 -6V10M-13 12V-9M0 -14V8M13 12V-9M26 -6V9',stroke:OX,'stroke-width':4,'stroke-linecap':'round',fill:'none'},h)};
+const cloro=(g,x,y,r=0,s=1)=>{const h=S('g',{transform:`translate(${x} ${y}) rotate(${r}) scale(${s})`},g);S('ellipse',{cx:0,cy:0,rx:42,ry:22,fill:CARD},h);S('ellipse',{cx:0,cy:0,rx:42,ry:22,fill:P1,'fill-opacity':.35,stroke:P1,'stroke-width':4},h);for(const k of[-22,0,22])for(const j of[-7,0,7])lin(h,k-7,j,k+7,j,P1,4.5)};
+const golgi=(g,x,y,s=1)=>{const h=S('g',{transform:`translate(${x} ${y}) scale(${s})`},g);for(let k=0;k<4;k++)S('path',{d:`M${-44+k*4} ${-24+k*15}q${44-k*4} 22 ${88-k*8} 0`,fill:'none',stroke:P3,'stroke-width':9,'stroke-linecap':'round'},h);for(const[a,b]of[[-50,12],[54,2],[46,34]])S('circle',{cx:a,cy:b,r:6,fill:P3},h)};
+const reL=(g,x,y,s=1)=>{const h=S('g',{transform:`translate(${x} ${y}) scale(${s})`},g);S('path',{d:'M-56 -16q14 -24 28 0t28 0t28 0t28 0M-48 14q14 -20 26 0t26 0t26 0t26 0M-28 -16v28M28 -14v26',fill:'none',stroke:P2,'stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'},h)};
+const puntos=(g,L,r=4)=>L.forEach(([x,y])=>S('circle',{cx:x,cy:y,r,fill:INK},g));
+/* retículo rugoso: arcos alrededor del núcleo con ribosomas pegados */
+const reR=(g,x,y,r,a0,a1)=>{for(const q of[r+16,r+32]){const p=a=>[x+q*Math.cos(a*Math.PI/180),y+q*Math.sin(a*Math.PI/180)],[a,b]=p(a0),[c,d]=p(a1);S('path',{d:`M${a} ${b}A${q} ${q} 0 0 1 ${c} ${d}`,fill:'none',stroke:P2,'stroke-width':7,'stroke-linecap':'round',opacity:.75},g);for(let k=a0+4;k<a1;k+=15){const[e,f]=[x+(q+6)*Math.cos(k*Math.PI/180),y+(q+6)*Math.sin(k*Math.PI/180)];S('circle',{cx:e,cy:f,r:3.6,fill:INK},g)}}};
+const nucleo=(g,x,y,r)=>{S('circle',{cx:x,cy:y,r,fill:CARD},g);S('circle',{cx:x,cy:y,r,fill:P4,'fill-opacity':.16,stroke:P4,'stroke-width':6,'stroke-dasharray':`${r*.6} 7`},g);S('circle',{cx:x,cy:y,r:r-9,fill:'none',stroke:P4,'stroke-width':2.5},g);S('circle',{cx:x+r*.22,cy:y+r*.2,r:r*.26,fill:P4},g);S('path',{d:`M${x-r*.6} ${y-r*.25}q${r*.15} ${-r*.3} ${r*.3} 0t${r*.3} 0t${r*.3} 0`,fill:'none',stroke:P4,'stroke-width':4,'stroke-linecap':'round'},g)};
+
+/* Célula completa. tipo: 'a' o 'v'; ver: lista de claves resaltadas (null = todas) */
+function celula(g,tipo,ver){const G1=(k,f)=>{const h=S('g',{'data-o':k,opacity:!ver||ver.includes(k)?1:.16},g);f(h);return h};
+ if(tipo==='a'){const d='M320 22C470 10 610 90 612 225S500 440 330 440S28 380 26 235S160 34 320 22Z';
+  G1('cit',h=>S('path',{d,fill:P2,'fill-opacity':ver&&ver.includes('cit')?.28:.09},h));G1('mem',h=>S('path',{d,fill:'none',stroke:P2,'stroke-width':ver&&ver.includes('mem')?14:9},h));
+  G1('esq',h=>{for(const p of[[70,170,250,418],[60,310,575,130],[330,40,515,395],[190,60,85,320],[130,90,590,260],[230,420,600,250]])lin(h,...p,MUT,ver&&ver.includes('esq')?5:2.5)});
+  G1('rer',h=>reR(h,280,215,72,100,200));G1('nuc',h=>nucleo(h,280,215,72));G1('rel',h=>reL(h,445,120));G1('gol',h=>golgi(h,450,255));G1('lis',h=>{for(const[x,y,r]of[[345,355,18],[105,245,16],[530,330,17]]){S('circle',{cx:x,cy:y,r,fill:CARD},h);S('circle',{cx:x,cy:y,r,fill:P3,'fill-opacity':.35,stroke:P3,'stroke-width':4},h);puntos(h,[[x-5,y-3],[x+5,y+2],[x-1,y+7]],2.6)}});
+  G1('mit',h=>{mito(h,150,130,-30);mito(h,150,345,30);mito(h,425,375,-12);mito(h,555,200,70)});G1('rib',h=>puntos(h,[[245,90],[270,105],[350,80],[365,175],[385,200],[360,310],[95,190],[120,285],[250,385],[290,400],[500,170],[520,260],[470,330],[560,290],[215,95],[390,320]],ver&&ver.includes('rib')?6:4));return}
+ G1('par',h=>S('rect',{x:14,y:14,width:612,height:432,rx:30,fill:'none',stroke:P1,'stroke-width':ver&&ver.includes('par')?20:15},h));G1('cit',h=>S('rect',{x:30,y:30,width:580,height:400,rx:20,fill:P2,'fill-opacity':ver&&ver.includes('cit')?.28:.09},h));G1('mem',h=>S('rect',{x:30,y:30,width:580,height:400,rx:20,fill:'none',stroke:P2,'stroke-width':ver&&ver.includes('mem')?11:6},h));
+ G1('esq',h=>{for(const p of[[45,150,220,420],[50,260,300,45],[400,40,600,270],[360,420,595,190],[200,45,590,90],[60,395,580,415]])lin(h,...p,MUT,ver&&ver.includes('esq')?5:2.5)});
+ const dv='M240 112C330 84 460 92 488 150S505 330 450 352S262 372 232 318S178 132 240 112Z';G1('vac',h=>{S('path',{d:dv,fill:CARD},h);S('path',{d:dv,fill:P2,'fill-opacity':.24,stroke:P2,'stroke-width':4},h)});
+ G1('rer',h=>reR(h,108,325,50,-75,20));G1('nuc',h=>nucleo(h,108,325,50));G1('rel',h=>reL(h,540,390,.85));G1('gol',h=>golgi(h,550,215,.8));
+ G1('clo',h=>{cloro(h,105,95,-20);cloro(h,360,62,4);cloro(h,552,112,60);cloro(h,552,308,85);cloro(h,265,396,-4)});G1('mit',h=>{mito(h,100,205,15,.85);mito(h,395,398,0,.85)});G1('rib',h=>puntos(h,[[180,90],[200,70],[260,70],[455,70],[480,90],[170,150],[60,255],[185,400],[200,385],[330,390],[460,385],[500,280],[510,160],[60,155],[170,240],[450,405]],ver&&ver.includes('rib')?6:4))}
+
+/* ---------- intro ---------- */
+elegir('#in-b',[['a','Célula animal'],['v','Célula vegetal']],k=>{celula(limpia($('#in-s')),k);$('#in-m').textContent=k==='a'?'Sin barda alrededor: puede cambiar de forma.':'Aparecen un borde verde grueso, piezas verdes y una bolsa enorme en el centro.'});
+
+/* ---------- explorador ---------- */
+{let t='a',o='nuc';const hay=k=>ORG[k].en==='d'||ORG[k].en===t;
+ const draw=()=>{celula(limpia($('#ex-s')),t,o?[o]:null);$('#ex-b').innerHTML=Object.keys(ORG).filter(hay).map(k=>`<button class="btn${k===o?' on':''}" data-k="${k}" type="button">${ORG[k].n}</button>`).join('');const q=ORG[o];$('#ex-n').textContent=q.n;$('#ex-d').innerHTML=fichas({'Qué hace':q.h,'Cómo es':q.c,'En la fábrica':q.f,'Dónde está':EN[q.en]})};
+ elegir('#ex-t',[['a','Célula animal'],['v','Célula vegetal']],k=>{t=k;if(!hay(o))o='nuc';draw()});
+ $('#ex-b').onclick=e=>{const b=e.target.closest('[data-k]');if(b){o=b.dataset.k;draw()}};$('#ex-s').addEventListener('click',e=>{const h=e.target.closest('[data-o]');if(h){o=h.dataset.o;draw()}})}
+
+/* ---------- comparador ---------- */
+{const de=x=>Object.keys(ORG).filter(k=>ORG[k].en===x),nom=L=>L.map(k=>ORG[k].n.toLowerCase()).join(', ');
+ const M={t:[null,'Dos células eucariotas completas. Elige qué quieres resaltar.'],d:[de('d'),`Las dos tienen: ${nom(de('d'))}.`],a:[de('a'),'Típico de la animal: los lisosomas. También los centriolos, que no están dibujados.'],v:[de('v'),`Solo en la vegetal: ${nom(de('v'))}.`]};
+ elegir('#co-b',[['t','Ver todo'],['d','Lo que comparten'],['a','Típico de la animal'],['v','Típico de la vegetal']],k=>{celula(limpia($('#co-a')),'a',M[k][0]);celula(limpia($('#co-v')),'v',M[k][0]);$('#co-m').textContent=M[k][1]})}
+
+/* ---------- membrana ---------- */
+{const base=(g,hueco)=>{S('rect',{x:0,y:0,width:560,height:135,fill:P2,'fill-opacity':.1},g);S('rect',{x:0,y:265,width:560,height:135,fill:P1,'fill-opacity':.08},g);txt(g,14,26,'fuera de la célula',15,MUT,500,'start');txt(g,14,388,'dentro de la célula',15,MUT,500,'start');
+   for(let x=18;x<560;x+=28){if(hueco&&Math.abs(x-280)<52)continue;for(const[y,d]of[[145,1],[255,-1]]){lin(g,x-4,y,x-4,y+d*46,P1,3.5);lin(g,x+4,y,x+4,y+d*46,P1,3.5);S('circle',{cx:x,cy:y,r:11,fill:P2},g)}}
+   if(hueco){S('rect',{x:236,y:126,width:30,height:148,rx:14,fill:P3},g);S('rect',{x:294,y:126,width:30,height:148,rx:14,fill:P3},g);lin(g,324,215,366,215,MUT,2);S('rect',{x:366,y:196,width:150,height:36,rx:8,fill:CARD,stroke:'var(--line)'},g);txt(g,441,220,'proteína de paso',15,P3,600)}};
+ const par=(g,L,c)=>L.forEach(([x,y])=>S('circle',{cx:x,cy:y,r:9,fill:c},g));
+ const T3={s:['Difusión simple',{'Qué pasa':'Moléculas pequeñas cruzan directo la bicapa',Dirección:'De donde hay más a donde hay menos','¿Gasta energía?':'No',Ejemplos:'Oxígeno (O₂) y dióxido de carbono (CO₂)'},g=>{base(g);par(g,[[90,60],[160,90],[210,50],[300,85],[360,45],[420,95],[480,60],[250,105],[180,330],[390,345]],OX);flecha(g,280,120,280,310,INK,5)}],
+  f:['Difusión facilitada',{'Qué pasa':'Cruzan por una proteína, porque solas no pueden',Dirección:'De donde hay más a donde hay menos','¿Gasta energía?':'No',Ejemplos:'Glucosa en muchas células, iones como el Na⁺'},g=>{base(g,1);par(g,[[90,60],[160,95],[220,50],[330,85],[380,45],[430,95],[490,60],[200,335],[360,350]],P4);flecha(g,280,70,280,325,INK,5)}],
+  a:['Transporte activo',{'Qué pasa':'Una proteína bombea las moléculas',Dirección:'De donde hay menos a donde hay más','¿Gasta energía?':'Sí, ATP',Ejemplos:'La bomba de sodio y potasio de las neuronas'},g=>{base(g,1);par(g,[[90,60],[160,95],[220,50],[330,85],[380,45],[430,95],[490,60],[200,335],[360,350]],P4);flecha(g,280,335,280,70,'var(--bad)',5);S('rect',{x:150,y:290,width:76,height:34,rx:17,fill:'var(--bad)'},g);txt(g,188,313,'ATP',17,BG,600)}]};
+ elegir('#me-b',Object.entries(T3).map(([k,v])=>[k,v[0]]),k=>{T3[k][2](limpia($('#me-s')));$('#me-n').textContent=T3[k][0];$('#me-d').innerHTML=fichas(T3[k][1])})}
+
+/* ---------- mitocondria y cloroplasto ---------- */
+{const et=(g,x,y,x2,y2,t,an='middle')=>{lin(g,x,y,x2,y2,MUT,2);txt(g,x2+(an==='start'?6:an==='end'?-6:0),y2+(an==='middle'?(y2<y?-8:20):5),t,16,INK,500,an)};
+ const O={mit:['Mitocondria',{Proceso:'Respiración celular',Usa:'Glucosa (que antes se parte en el citoplasma) y oxígeno',Produce:'CO₂, agua y energía en forma de ATP',Dónde:'En casi todas las células eucariotas'},'C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energía',g=>{S('ellipse',{cx:280,cy:190,rx:210,ry:112,fill:OX,'fill-opacity':.12,stroke:OX,'stroke-width':7},g);
+    S('path',{d:'M96 190C96 130 150 100 168 100V220Q176 232 184 220V94Q210 90 230 89V180Q238 192 246 180V88Q290 86 314 88V230Q322 242 330 230V91Q360 94 380 100V190Q388 202 396 190V106C440 120 464 150 464 190S440 258 412 270V240Q404 228 396 240V277Q360 290 300 291V250Q292 238 284 250V292Q240 292 218 289V262Q210 250 202 262V285C130 270 96 245 96 190Z',fill:OX,'fill-opacity':.2,stroke:OX,'stroke-width':5,'stroke-linejoin':'round'},g);
+    et(g,120,117,90,44,'membrana externa');et(g,322,160,330,40,'crestas');et(g,440,200,470,330,'matriz');et(g,180,277,150,332,'membrana interna')}],
+  clo:['Cloroplasto',{Proceso:'Fotosíntesis',Usa:'Luz, agua y CO₂',Produce:'Azúcar y oxígeno',Dónde:'En las partes verdes de plantas y en algas'},'6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂',g=>{S('ellipse',{cx:280,cy:190,rx:215,ry:115,fill:P1,'fill-opacity':.14,stroke:P1,'stroke-width':7},g);S('ellipse',{cx:280,cy:190,rx:200,ry:101,fill:'none',stroke:P1,'stroke-width':4},g);
+    for(const[x,y,n]of[[160,190,5],[245,150,4],[255,245,4],[340,190,6],[420,185,4]]){for(let k=0;k<n;k++)S('rect',{x:x-28,y:y-n*7+k*14,width:56,height:11,rx:5.5,fill:P1},g)}lin(g,188,190,227,160,P1,4);lin(g,273,160,312,180,P1,4);lin(g,283,240,312,200,P1,4);lin(g,368,190,392,188,P1,4);
+    et(g,110,120,90,44,'doble membrana');et(g,340,150,350,40,'tilacoides apilados');et(g,390,250,440,334,'estroma')}]};
+ elegir('#en-b',Object.entries(O).map(([k,v])=>[k,v[0]]),k=>{const v=O[k];v[3](limpia($('#en-s')));$('#en-n').textContent=v[0];$('#en-d').innerHTML=fichas(v[1]);$('#en-e').textContent=v[2]})}
+
+/* ---------- viaje de una proteína ---------- */
+A.animador('#an',(g,i,nw)=>{const op=k=>k?1:.28,G1=(o,f)=>{const h=S('g',{opacity:op(o)},g);f(h)},prot=(x,y,c)=>S('path',{d:`M${x-10} ${y+6}q-6 -14 6 -14t8 8t8 -6t-2 14`,fill:'none',stroke:P4,'stroke-width':5,'stroke-linecap':'round',class:c},g),ves=(x,y,c)=>{const h=S('g',{class:c},g);S('circle',{cx:x,cy:y,r:22,fill:CARD,stroke:P3,'stroke-width':5},h)};
+  S('rect',{x:0,y:0,width:560,height:420,fill:P2,'fill-opacity':.07},g);G1(i===4,h=>{lin(h,560,0,560,150,P2,12);lin(h,560,240,560,420,P2,12);if(i<4)lin(h,560,150,560,240,P2,12)});txt(g,600,30,'fuera',16,MUT,500);
+  G1(i===0,h=>nucleo(h,95,200,70));txt(g,95,298,'núcleo',16,i===0?P4:MUT,600);G1(i===1||i===2,h=>{/* saco del retículo rugoso: banda curva con ribosomas por fuera */const p=(r,a)=>`${95+r*cos(a)} ${200+r*sen(a)}`;S('path',{d:`M${p(86,-52)}A86 86 0 0 1 ${p(86,52)}L${p(134,46)}A134 134 0 0 0 ${p(134,-46)}Z`,fill:CARD,stroke:P2,'stroke-width':6,'stroke-linejoin':'round'},h);for(let a=-40;a<=40;a+=10)S('circle',{cx:95+140*cos(a),cy:200+140*sen(a),r:6,fill:INK},h)});txt(g,235,338,'retículo rugoso',16,i===1||i===2?P2:MUT,600);G1(i===3,h=>golgi(h,400,195,1.15));txt(g,400,285,'Golgi',16,i===3?P3:MUT,600);G1(i===4,h=>mito(h,330,370));G1(i===4,h=>lin(h,425,370,548,200,MUT,5));
+  if(i===0){S('path',{d:'M150 120q14 -14 24 0t24 0t24 0t24 0',fill:'none',stroke:OX,'stroke-width':6,'stroke-linecap':'round',class:nw(0)},g);txt(g,225,95,'ARNm',17,OX,600)}
+  if(i===1){S('path',{d:'M250 130q12 14 0 28t0 28t0 28t0 28t0 28',fill:'none',stroke:OX,'stroke-width':5,'stroke-linecap':'round'},g);txt(g,290,135,'ARNm',16,OX,600);prot(205,203,nw(1));lin(g,214,212,262,246,MUT,2);txt(g,326,262,'proteína nueva',16,P4,600)}
+  if(i===2){ves(285,195,nw(2));prot(285,196);flecha(g,314,195,340,195,INK,4);txt(g,285,155,'vesícula',16,P3,600)}
+  if(i===3){prot(400,190);ves(508,195,nw(3));prot(508,196);txt(g,430,135,'modifica y empaca',16,P3,600)}
+  if(i===4){S('path',{d:'M560 150C520 160 520 230 560 240',fill:'none',stroke:P3,'stroke-width':7,class:nw(4)},g);prot(605,180,nw(4));prot(598,215,nw(4));flecha(g,555,195,584,195,INK,4)}
+  txt(g,290,40,['1. Copiar la receta','2. Armar la proteína','3. Mandarla al Golgi','4. Modificar y empacar','5. Sacarla de la célula'][i],20,INK,600)},5000);
+
+A.ejemplo('#w1');A.ejemplo('#w2');A.ejemplo('#w3');
+
+/* ---------- ejercicios ---------- */
+const CL=Object.keys(ORG),opc=k=>{const r=[k,...shuffle(CL.filter(x=>x!==k&&x!=='rer')).slice(0,3)];return shuffle(r)};
+const eFun=k=>{const o=opc(k);return{txt:`¿Qué parte de la célula hace esto? <b>${ORG[k].h}.</b>`,campos:[{l:'Es:',tipo:'sel',ops:o.map(x=>ORG[x].n),a:o.indexOf(k)}],pista:'En la fábrica sería: '+ORG[k].f.charAt(0).toLowerCase()+ORG[k].f.slice(1)+'.',sol:[`Es: <b>${ORG[k].n}</b>.`,`Cómo es: ${ORG[k].c.charAt(0).toLowerCase()+ORG[k].c.slice(1)}.`]}};
+const eDon=k=>({txt:`¿En qué célula encuentras <b>${ORG[k].n.toLowerCase()}</b>?`,campos:[{l:'En:',tipo:'sel',ops:['sobre todo en la animal','solo en la vegetal','en las dos'],a:['a','v','d'].indexOf(ORG[k].en)}],pista:'Revisa el comparador de las dos células.',sol:[ORG[k].en==='d'?`${ORG[k].n}: <b>en las dos</b>.`:ORG[k].en==='a'?`${ORG[k].n}: <b>típicos de la animal</b>. En las plantas, ese trabajo lo hace sobre todo la vacuola.`:`${ORG[k].n}: <b>solo en la vegetal</b>, si comparas estas dos células.`]});
+const eUm=n=>({txt:`Una célula mide <b>${nf(n/1000,3)} mm</b> de largo. ¿Cuántos micrómetros son?`,campos:[{l:'Mide:',a:n,u:'µm'}],pista:'1 mm = 1000 µm. Multiplica.',sol:[`${nf(n/1000,3)} · 1000 = <b>${n} µm</b>.`]});
+const eFila=(n,mm)=>({txt:`Pones en fila células de <b>${n} µm</b> cada una. ¿Cuántas caben en ${mm} mm?`,campos:[{l:'Células:',a:mm*1000/n}],pista:'Primero pasa los milímetros a micrómetros. Luego divide.',sol:[`${mm} mm = ${mm*1000} µm.`,`${mm*1000} / ${n} = <b>${mm*1000/n}</b> células.`]});
+A.ejercicios('#ex',[eFun('gol'),eDon('mit'),eUm(20),eFila(25,1),
+ {txt:'Un glóbulo blanco atrapa una bacteria y la destruye con enzimas. ¿Qué organelo hace la digestión?',campos:[{l:'Es:',tipo:'sel',ops:['ribosomas','lisosomas','cloroplastos','aparato de Golgi'],a:1}],pista:'Son bolsitas con enzimas digestivas.',sol:['Las enzimas digestivas están en los <b>lisosomas</b>.','Se unen a la bolsa donde quedó la bacteria y la digieren.']},
+ {txt:'Ordena el camino de una proteína que sale de la célula.',campos:[{l:'Camino:',tipo:'sel',ops:['Golgi, ribosoma, membrana, núcleo','núcleo, ribosoma, Golgi, membrana','membrana, Golgi, ribosoma, núcleo'],a:1}],pista:'Empieza donde está la receta y termina en la salida.',sol:['Núcleo (receta), ribosoma del retículo rugoso (armado), Golgi (empaque) y membrana (salida).']}],
+ ()=>pick([()=>eFun(pick(CL.filter(k=>k!=='rer'))),()=>eDon(pick(CL)),()=>eUm(ri(1,12)*10+pick([0,5])),()=>eFila(pick([10,20,25,40,50]),ri(1,5))])());
+
+/* ---------- juego ---------- */
+A.juego('#juego',()=>{const t=pick(['a','v']),k=pick(CL.filter(x=>x!=='rer'&&(ORG[x].en==='d'||ORG[x].en===t))),o=opc(k);return{txt:`Es una célula ${t==='a'?'animal':'vegetal'}. ¿Qué es lo resaltado?`,draw:g=>celula(g,t,[k]),tras:g=>{celula(g,t,[k])},ops:o.map(x=>ORG[x].n),c:o.indexOf(k),why:`${ORG[k].n}. ${ORG[k].h}.`}},{vb:'0 0 640 460',otro:'Otro organelo',l:'Célula con una parte resaltada'});
+
+/* ---------- resumen ---------- */
+$('#re').innerHTML=CL.map(k=>`<tr><td><b>${ORG[k].n}</b></td><td data-l="Qué hace">${ORG[k].h}</td><td data-l="Dónde">${EN[ORG[k].en]}</td></tr>`).join('');
+
+A.quiz('b4',[
+ {q:'¿Qué tiene una célula vegetal que no tiene una animal?',o:['Núcleo y ribosomas','Pared celular y cloroplastos','Mitocondrias y membrana','Citoplasma y Golgi'],c:1,e:'Pared, cloroplastos y una gran vacuola central. Lo demás lo comparten.'},
+ {q:'¿Las células vegetales tienen mitocondrias?',o:['No, tienen cloroplastos en su lugar','Sí, además de cloroplastos','Solo de noche','Solo en las raíces'],c:1,e:'Necesitan obtener energía del azúcar, igual que las animales.'},
+ {q:'¿Qué organelo guarda el ADN y dirige a la célula?',o:['Aparato de Golgi','Lisosoma','Núcleo','Ribosoma'],c:2,e:'El núcleo. Mitocondrias y cloroplastos tienen un poco de ADN propio, pero la mayoría está en el núcleo.'},
+ {q:'¿Dónde se fabrican las proteínas?',o:['En los ribosomas','En los lisosomas','En la vacuola','En el retículo liso'],c:0,e:'Los ribosomas leen el ARNm. El retículo liso fabrica lípidos.'},
+ {q:'Una célula del hígado neutraliza muchas sustancias tóxicas. ¿Qué organelo tendrá muy desarrollado?',o:['Cloroplastos','Retículo endoplasmático liso','Pared celular','Núcleo'],c:1,e:'Ayudar a neutralizar sustancias tóxicas es una función del retículo liso.'},
+ {q:'¿Qué hace el aparato de Golgi?',o:['Produce ATP','Modifica, clasifica y empaca proteínas y lípidos','Copia el ADN','Digiere restos'],c:1,e:'Funciona como la paquetería de la célula.'},
+ {q:'¿Qué da forma a la célula y sirve de riel para mover vesículas?',o:['El citoesqueleto','El citosol','El nucléolo','La clorofila'],c:0,e:'Es una red de filamentos de proteína.'},
+ {q:'El oxígeno entra a la célula por difusión simple. ¿Qué significa?',o:['Gasta ATP','Va de donde hay más a donde hay menos, sin gastar energía','Necesita una bomba','Va de donde hay menos a donde hay más'],c:1,e:'Es una molécula pequeña y no polar: cruza directo la bicapa.'},
+ {q:'¿Qué par se parece en que tiene doble membrana y ADN propio?',o:['Ribosomas y lisosomas','Mitocondrias y cloroplastos','Golgi y vacuola','Membrana y pared'],c:1,e:'Las dos centrales de energía comparten esas características.'},
+ {q:'Ves una célula con pared, una vacuola enorme y sin cloroplastos. ¿Qué puede ser?',o:['Una célula animal','Una célula de la raíz de una planta','Un glóbulo rojo','Una neurona'],c:1,e:'La pared descarta a las animales. Bajo tierra no hay luz, así que no hacen falta cloroplastos.'}]);
+}
+</script>
+</body>
+</html>

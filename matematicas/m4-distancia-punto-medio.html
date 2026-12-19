@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>M4. Distancia entre dos puntos y punto medio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.ops2{font-size:19px;font-weight:500}
+</style>
+</head>
+<body class="mat">
+<main>
+<!-- ================= INTRODUCCIÓN ================= -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2 even">
+    <div>
+      <h1>Distancia entre dos puntos y punto medio</h1>
+      <p class="lead">La farmacia está a 4 cuadras hacia el este y 3 hacia el norte de tu casa. Caminando por las calles son 7 cuadras. ¿Y si un dron va en línea recta?</p>
+      <p>Arrastra la farmacia a otra esquina y compara los dos caminos.</p>
+      <div class="ro" id="ci-ro"></div>
+      <p class="msg" id="ci-m"></p>
+    </div>
+    <div class="fig plano"><svg id="ci-s" viewBox="0 0 520 440" role="img" aria-label="Mapa de calles con casa y farmacia"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in grid2 even">
+    <div>
+      <h2>Recuerda: el plano cartesiano</h2>
+      <p>Cada punto se escribe como <b>(x, y)</b>. Primero te mueves en horizontal (<b class="cdx">x</b>) y después en vertical (<b class="cdy">y</b>). Derecha y arriba son positivos; izquierda y abajo, negativos.</p>
+      <p>Arrastra el punto y lee sus coordenadas.</p>
+      <p class="msg" id="pl-m"></p>
+      <div class="tip"><p><b>Otra cosa que ya sabes:</b> el teorema de Pitágoras, c² = a² + b². Hoy es la herramienta principal.</p></div>
+    </div>
+    <div class="fig plano"><svg id="pl-s" viewBox="0 0 520 520" role="img" aria-label="Plano cartesiano con un punto arrastrable"></svg></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Lo que vas a aprender hoy</h2>
+    <div class="cols3">
+      <div class="box"><h3>Distancia</h3><p>Cuánto mide el segmento que une dos puntos, sin regla.</p></div>
+      <div class="box"><h3>Punto medio</h3><p>Qué punto queda justo a la mitad.</p></div>
+      <div class="box"><h3>Figuras</h3><p>Cómo sacar el perímetro de un triángulo y decir de qué tipo es, solo con sus vértices.</p></div>
+    </div>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar: distancia</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Distancia entre dos puntos</h2>
+    <div class="formula">d = √<span class="raiz">(<span class="cdx">x₂ − x₁</span>)² + (<span class="cdy">y₂ − y₁</span>)²</span></div>
+    <p class="lead">Entre dos puntos siempre puedes dibujar un triángulo rectángulo. Un cateto es lo que avanzas en <b class="cdx">horizontal</b>, el otro es lo que subes o bajas en <b class="cdy">vertical</b>, y la distancia es la hipotenusa.</p>
+    <div class="grid2 even sec">
+      <div>
+        <h3>Compruébalo tú</h3>
+        <p>Arrastra A y B. El triángulo y la cuenta cambian contigo.</p>
+        <div class="calc" id="di-c"></div>
+        <div class="tip"><p><b>¿Importa el orden?</b> No. Si restas al revés, la diferencia cambia de signo, pero al elevarla al cuadrado queda igual.</p></div>
+      </div>
+      <div class="fig plano"><svg id="di-s" viewBox="0 0 560 560" role="img" aria-label="Dos puntos arrastrables y su distancia"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>¿De dónde sale la fórmula?</h2>
+    <div class="anim" id="an" data-vb="0 0 600 420" data-l="Deducción de la fórmula de distancia"><ol class="steps">
+      <li><p>Tenemos dos puntos cualesquiera, A(x₁, y₁) y B(x₂, y₂). Queremos la distancia d.</p></li>
+      <li><p>Desde A trazamos una línea <b class="cdx">horizontal</b> y desde B una <b class="cdy">vertical</b>. Se cruzan en 90°.</p></li>
+      <li><p>El cateto horizontal mide lo que cambió x.</p><div class="eq cdx">x₂ − x₁</div></li>
+      <li><p>El cateto vertical mide lo que cambió y.</p><div class="eq cdy">y₂ − y₁</div></li>
+      <li><p>Es un triángulo rectángulo y d es su hipotenusa: aplicamos Pitágoras.</p><div class="eq">d² = (x₂ − x₁)² + (y₂ − y₁)²</div></li>
+      <li><p>Sacamos raíz cuadrada. Solo la positiva, porque una distancia no puede ser negativa.</p><div class="eq">d = √<span class="raiz">(x₂ − x₁)² + (y₂ − y₁)²</span></div></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 1: distancia exacta</h2>
+    <p>Calcula la distancia entre A(−2, 1) y B(4, 9).</p>
+    <div class="wex" id="w1" data-vb="0 0 520 440" data-l="Puntos A y B del ejemplo 1"><ol class="wsteps">
+      <li>Identifica: x₁ = −2, y₁ = 1, x₂ = 4, y₂ = 9.</li>
+      <li>Horizontal: x₂ − x₁ = 4 − (−2) = 4 + 2 = <b>6</b>. Restar un negativo es sumar.</li>
+      <li>Vertical: y₂ − y₁ = 9 − 1 = <b>8</b>.</li>
+      <li>d = √(6² + 8²) = √(36 + 64) = √100 = <b>10</b>.</li>
+      <li>Revisa: la hipotenusa (10) es mayor que cada cateto y menor que su suma (14). Tiene sentido.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 2: cuando la raíz no es exacta</h2>
+    <p>Calcula la distancia entre C(−3, 4) y D(2, −1).</p>
+    <div class="wex" id="w2" data-vb="0 0 520 440" data-l="Puntos C y D del ejemplo 2"><ol class="wsteps">
+      <li>Horizontal: 2 − (−3) = <b>5</b>.</li>
+      <li>Vertical: −1 − 4 = <b>−5</b>. El signo solo dice que bajas.</li>
+      <li>Al cuadrado los dos son positivos: 5² = 25 y (−5)² = 25.</li>
+      <li>d = √(25 + 25) = √50 ≈ <b>7.07</b>. La respuesta exacta es √50 (o 5√2); 7.07 es la aproximación.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Punto medio</h2>
+    <div class="formula">M = ( <span class="fr"><span>x₁ + x₂</span><span>2</span></span> , <span class="fr"><span>y₁ + y₂</span><span>2</span></span> )</div>
+    <p class="lead">El punto medio es el promedio: promedias las x y promedias las y. Igual que cuando sacas el promedio de dos calificaciones, quedas justo en medio.</p>
+    <div class="grid2 even sec">
+      <div>
+        <h3>Míralo en vivo</h3>
+        <p>Arrastra A y B. El punto M siempre queda a la misma distancia de los dos.</p>
+        <div class="calc" id="pm-c"></div>
+        <div class="tip cuidado"><p><b>No confundas:</b> en la distancia <b>restas</b>; en el punto medio <b>sumas</b> y divides entre 2. La distancia es un número; el punto medio es un punto.</p></div>
+      </div>
+      <div class="fig plano"><svg id="pm-s" viewBox="0 0 560 560" role="img" aria-label="Segmento con su punto medio"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 3: punto medio y el extremo que falta</h2>
+    <p>a) Encuentra el punto medio de A(−4, 5) y B(6, −1). b) M(5, 1) es el punto medio de un segmento que empieza en P(2, 3). ¿Dónde termina?</p>
+    <div class="wex" id="w3" data-vb="0 0 520 440" data-l="Puntos del ejemplo 3"><ol class="wsteps">
+      <li>a) Promedio de las x: (−4 + 6) / 2 = 2 / 2 = <b>1</b>.</li>
+      <li>Promedio de las y: (5 + (−1)) / 2 = 4 / 2 = <b>2</b>. El punto medio es <b>(1, 2)</b>.</li>
+      <li>b) De P a M avanzas 5 − 2 = 3 en x y 1 − 3 = −2 en y.</li>
+      <li>Repite el mismo paso desde M: x = 5 + 3 = <b>8</b>, y = 1 − 2 = <b>−1</b>. El otro extremo es <b>Q(8, −1)</b>.</li>
+      <li>Revisa: ((2 + 8) / 2, (3 − 1) / 2) = (5, 1). Coincide con M.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Triángulos en el plano</h2>
+    <div class="grid2 even">
+      <div>
+        <p>Con tres distancias ya sabes todo del triángulo: su perímetro (la suma de los lados) y su tipo.</p>
+        <ul class="lista">
+          <li><b>Por sus lados:</b> equilátero (tres iguales), isósceles (dos iguales) o escaleno (ninguno igual).</li>
+          <li><b>¿Es rectángulo?</b> Revisa si el cuadrado del lado mayor es igual a la suma de los cuadrados de los otros dos.</li>
+        </ul>
+        <p>Arrastra los vértices y busca uno isósceles y uno rectángulo.</p>
+        <div class="calc" id="tr-c"></div>
+        <p class="msg" id="tr-m"></p>
+        <p class="small mut">Con vértices en las esquinas de la cuadrícula es imposible formar un equilátero perfecto. Por más que busques, no sale.</p>
+      </div>
+      <div class="fig plano"><svg id="tr-s" viewBox="0 0 560 560" role="img" aria-label="Triángulo arrastrable en el plano"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 4: perímetro y tipo de triángulo</h2>
+    <p>Los vértices son P(1, 2), Q(7, 5) y R(4, −4). Calcula el perímetro y di qué tipo de triángulo es.</p>
+    <div class="wex" id="w4" data-vb="0 0 520 480" data-l="Triángulo PQR"><ol class="wsteps">
+      <li>PQ = √((7 − 1)² + (5 − 2)²) = √(36 + 9) = √45 ≈ <b>6.71</b>.</li>
+      <li>PR = √((4 − 1)² + (−4 − 2)²) = √(9 + 36) = √45 ≈ <b>6.71</b>.</li>
+      <li>QR = √((4 − 7)² + (−4 − 5)²) = √(9 + 81) = √90 ≈ <b>9.49</b>.</li>
+      <li>Perímetro: √45 + √45 + √90 ≈ <b>22.90</b>.</li>
+      <li>Dos lados iguales: es <b>isósceles</b>.</li>
+      <li>¿Es rectángulo? 45 + 45 = 90, igual al cuadrado del lado mayor. Sí: <b>isósceles y rectángulo</b>, con el ángulo de 90° en P.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejercicios</h2>
+    <p>Redondea a dos decimales. Se acepta una diferencia de ±0.5 % por redondeo.</p>
+    <div id="ex"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Usa la distancia y el punto medio para encontrar cinco tesoros. Después contesta el quiz y termina con el resumen.</p>
+    <div class="box grid2 even">
+      <div>
+        <h3>Mapa del tesoro</h3>
+        <p class="mut" id="te-n"></p>
+        <p class="qq" id="te-p"></p>
+        <p>Toca el mapa en el punto donde crees que está. Puedes hacer cuentas en tu cuaderno.</p>
+        <p class="fb" id="te-fb" aria-live="polite"></p>
+        <div class="row"><button class="btn pri" id="te-sig" type="button" hidden>Siguiente tesoro</button><button class="btn" id="te-pis" type="button">Pista</button></div>
+      </div>
+      <div class="fig plano"><svg id="te-s" class="tap" viewBox="0 0 560 560" role="img" aria-label="Mapa con cuadrícula para tocar"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas. Ten a la mano tu calculadora.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box"><h3>Distancia</h3><div class="formula chica">d = √<span class="raiz">(x₂ − x₁)² + (y₂ − y₁)²</span></div><p>Es Pitágoras: la distancia es la hipotenusa. El resultado es un número positivo.</p></div>
+      <div class="box"><h3>Punto medio</h3><div class="formula chica">M = ( <span class="fr"><span>x₁ + x₂</span><span>2</span></span> , <span class="fr"><span>y₁ + y₂</span><span>2</span></span> )</div><p>Es un promedio. El resultado es un punto.</p></div>
+      <div class="box"><h3>Estrategia</h3><ol>
+        <li>Dibuja los puntos, aunque sea un bosquejo.</li>
+        <li>Escribe quién es x₁, y₁, x₂ y y₂.</li>
+        <li>Sustituye con paréntesis los números negativos.</li>
+        <li>Para el tipo de triángulo, compara los cuadrados de los lados antes de sacar raíz: así no redondeas.</li></ol></div>
+      <div class="box"><h3>Errores comunes</h3><ul>
+        <li>Escribir 4 − 2 cuando es 4 − (−2) = 6.</li>
+        <li>Creer que (−5)² = −25. Es 25.</li>
+        <li>Sacar raíz por partes: √(36 + 64) no es 6 + 8.</li>
+        <li>Restar en el punto medio, o sumar en la distancia.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/geometria.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+const{V,add,sub,mul,len,unit,mid,pts,sn,cs,tn,COL,K3,SD,ENDS}=G;
+A.capitulo('m4');
+
+const{plano,planoDrag,PT,par}=G;
+const CA='var(--ca)',CB='var(--cb)',CC='var(--cc)',DX='var(--dx)',DY='var(--dy)',TI='var(--ink)';
+const raiz=n=>{const r=Math.sqrt(n);return Number.isInteger(r)?`√${n} = <b>${r}</b>`:`√${n} ≈ <b>${f(r)}</b>`};
+const raizT=n=>Number.isInteger(Math.sqrt(n))?String(Math.sqrt(n)):`≈ ${f(Math.sqrt(n))}`;
+const d2=(p,q)=>(q.x-p.x)**2+(q.y-p.y)**2;
+/* Triángulo rectángulo auxiliar entre dos puntos */
+function catetos(L,a,b,et=true){const E=V(b.x,a.y),dx=b.x-a.x,dy=b.y-a.y;if(!dx||!dy)return;L.seg(a,E,`stroke:${DX};stroke-dasharray:9 7`);L.seg(E,b,`stroke:${DY};stroke-dasharray:9 7`);
+  G.rmark(L.g,L.p(E.x,E.y),L.p(a.x,a.y),L.p(b.x,b.y),12);
+  if(et){L.txt((a.x+b.x)/2,a.y,nf(Math.abs(dx)),{col:DX,dy:dy>0?24:-12,cls:'sl'});L.txt(b.x,(a.y+b.y)/2,nf(Math.abs(dy)),{col:DY,dx:dx>0?20:-20,dy:6,cls:'sl'})}}
+
+/* ---------- intro: calles ---------- */
+{const P={F:V(4,3)},cf={x0:-1,x1:9,y0:-1,y1:7.46},svg=$('#ci-s'),draw=()=>{const g=limpia(svg),L=plano(g,{...cf,num:false}),{F}=P;
+   for(let x=0;x<9;x++)for(let y=0;y<7;y++){const q=L.p(x+.12,y+.88);S('rect',{x:q.x,y:q.y,width:L.s*.76,height:L.s*.76,rx:5,style:'fill:var(--soft)'},g)}
+   L.seg(V(0,0),V(F.x,0),`stroke:${DX};stroke-width:6`);L.seg(V(F.x,0),F,`stroke:${DY};stroke-width:6`);L.seg(V(0,0),F,'stroke:var(--t);stroke-width:5;stroke-dasharray:4 9');
+   L.punto(0,0,{col:TI,txt:'Casa',dy:30,r:10});L.punto(F.x,F.y,{key:'F',col:'var(--t)',txt:'Farmacia'});
+   const r=Math.hypot(F.x,F.y);$('#ci-ro').innerHTML=`<div><small>Este</small><b class="cdx">${F.x}</b></div><div><small>Norte</small><b class="cdy">${F.y}</b></div><div><small>Por calles</small><b>${F.x+F.y}</b></div>`;
+   $('#ci-m').textContent=`En línea recta: √(${F.x}² + ${F.y}²) = ${nf(r)} cuadras.`};
+ planoDrag(svg,P,cf,draw,{vale:n=>n.F.x>0&&n.F.y>0});draw()}
+
+/* ---------- intro: plano ---------- */
+{const P={P:V(3,4)},cf={x0:-7,x1:7,y0:-7,y1:7},svg=$('#pl-s'),draw=()=>{const g=limpia(svg),L=plano(g,cf),{x,y}=P.P;
+   for(const[a,b,t]of[[4.5,6.2,'I'],[-4.5,6.2,'II'],[-4.5,-6.4,'III'],[4.5,-6.4,'IV']])L.txt(a,b,t,{cls:'vl',col:'var(--mut)',st:'opacity:.5'});
+   L.seg(V(0,0),V(x,0),`stroke:${DX};stroke-width:6`);L.seg(V(x,0),V(x,y),`stroke:${DY};stroke-width:6`);L.punto(x,y,{key:'P',txt:PT('P',x,y)});
+   $('#pl-m').textContent=`${PT('P',x,y)}. `+(x&&y?`Está en el cuadrante ${x>0?(y>0?'I':'IV'):(y>0?'II':'III')}.`:x||y?`Está sobre el eje ${x?'x':'y'}.`:'Es el origen.')};
+ planoDrag(svg,P,cf,draw);draw()}
+
+/* ---------- distancia ---------- */
+{const P={A:V(-4,-2),B:V(4,4)},cf={x0:-8,x1:8,y0:-8,y1:8},svg=$('#di-s'),draw=()=>{const g=limpia(svg),L=plano(g,cf),{A:a,B:b}=P;catetos(L,a,b);L.seg(a,b);
+   L.punto(a.x,a.y,{key:'A',col:CA,txt:PT('A',a.x,a.y),dx:b.x<a.x?-36:36,dy:b.y<a.y?-18:32});L.punto(b.x,b.y,{key:'B',col:CB,txt:PT('B',b.x,b.y),dx:b.x<a.x?36:-36,dy:b.y<a.y?32:-18});
+   const X=b.x-a.x,Y=b.y-a.y,s=d2(a,b);
+   $('#di-c').innerHTML=`<span class="cdx">x₂ − x₁ = ${nf(b.x)} − ${par(a.x)} = ${nf(X)}</span><br><span class="cdy">y₂ − y₁ = ${nf(b.y)} − ${par(a.y)} = ${nf(Y)}</span><br>d = √(${par(X)}² + ${par(Y)}²) = √(${X*X} + ${Y*Y})<br>d = ${raiz(s)}`};
+ planoDrag(svg,P,cf,draw,{vale:n=>d2(n.A,n.B)>0});draw()}
+
+/* ---------- deducción ---------- */
+A.animador('#an',(g,i,nw)=>{const a=V(155,320),b=V(440,90),e=V(440,320);
+  S('line',{x1:40,y1:375,x2:570,y2:375,style:'stroke:var(--mut);stroke-width:1.5'},g);S('line',{x1:60,y1:400,x2:60,y2:25,style:'stroke:var(--mut);stroke-width:1.5'},g);
+  if(i>=2){for(const[x,t]of[[a.x,'x₁'],[b.x,'x₂']]){S('line',{x1:x,y1:e.y,x2:x,y2:375,style:'stroke:var(--mut);stroke-dasharray:3 5'},g);T(g,x,396,t,{class:'al',style:`fill:${DX}`})}}
+  if(i>=3){for(const[p,t]of[[a,'y₁'],[b,'y₂']]){S('line',{x1:60,y1:p.y,x2:p.x,y2:p.y,style:'stroke:var(--mut);stroke-dasharray:3 5'},g);T(g,40,p.y+5,t,{class:'al',style:`fill:${DY}`})}}
+  if(i>=4)S('polygon',{points:pts(a,b,e),class:'tfill '+(nw(4)||'')},g);
+  if(i>=1){S('line',{x1:a.x,y1:a.y,x2:e.x,y2:e.y,pathLength:1,class:'draw '+(nw(1)||''),style:`stroke:${DX};stroke-width:5`},g);S('line',{x1:b.x,y1:b.y,x2:e.x,y2:e.y,pathLength:1,class:'draw '+(nw(1)||''),style:`stroke:${DY};stroke-width:5`},g);G.rmark(g,e,a,b,17)}
+  if(i>=2)T(g,285,346,'x₂ − x₁',{class:'sl '+(nw(2)||''),style:`fill:${DX}`});if(i>=3)T(g,492,212,'y₂ − y₁',{class:'sl '+(nw(3)||''),style:`fill:${DY}`});
+  S('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,'stroke-linecap':'round',style:`stroke:var(--pri);stroke-width:${i>=4?7:5}`},g);T(g,262,185,'d',{class:'vl',style:'fill:var(--pri)'});
+  for(const[p,t,c,x,y]of[[a,'A(x₁, y₁)',CA,-10,-18],[b,'B(x₂, y₂)',CB,0,-20]]){S('circle',{cx:p.x,cy:p.y,r:9,class:'dt',style:`fill:${c}`},g);T(g,p.x+x-(t[0]==='A'?34:0),p.y+y,t,{class:'sl',style:`fill:${c}`})}});
+
+/* ---------- punto medio ---------- */
+{const P={A:V(-6,-3),B:V(4,5)},cf={x0:-8,x1:8,y0:-8,y1:8},svg=$('#pm-s'),draw=()=>{const g=limpia(svg),L=plano(g,cf),{A:a,B:b}=P,m=mid(a,b),h=Math.sqrt(d2(a,b))/2;L.seg(a,m,`stroke:${CA}`);L.seg(m,b,`stroke:${CB}`);
+   L.seg(V(m.x,0),m,`stroke:${DX};stroke-width:2;stroke-dasharray:4 6`);L.seg(V(0,m.y),m,`stroke:${DY};stroke-width:2;stroke-dasharray:4 6`);
+   L.punto(a.x,a.y,{key:'A',col:CA,txt:PT('A',a.x,a.y),dx:b.x<a.x?-36:36,dy:b.y<a.y?-18:32});L.punto(b.x,b.y,{key:'B',col:CB,txt:PT('B',b.x,b.y),dx:b.x<a.x?36:-36,dy:b.y<a.y?32:-18});L.punto(m.x,m.y,{col:CC,r:9,txt:`M(${nf(m.x,1)}, ${nf(m.y,1)})`,dy:(b.y-a.y)*(b.x-a.x)>0?-16:28});
+   $('#pm-c').innerHTML=`x: (${nf(a.x)} + ${par(b.x)}) / 2 = ${nf(a.x+b.x)} / 2 = <b>${nf(m.x,1)}</b><br>y: (${nf(a.y)} + ${par(b.y)}) / 2 = ${nf(a.y+b.y)} / 2 = <b>${nf(m.y,1)}</b><br><span class="cc">M(${nf(m.x,1)}, ${nf(m.y,1)})</span><br>De A a M: ${f(h)}. De M a B: ${f(h)}.`};
+ planoDrag(svg,P,cf,draw,{vale:n=>d2(n.A,n.B)>0});draw()}
+
+/* ---------- triángulo en el plano ---------- */
+/* Tipo de triángulo a partir de los cuadrados de sus lados (exacto, sin redondeo) */
+function tipo(s){const[a,b,c]=[...s].sort((x,y)=>x-y),l=a===c?'equilátero':a===b||b===c?'isósceles':'escaleno',k=a+b-c;return{l,r:k===0,ang:k===0?'rectángulo':k>0?'acutángulo':'obtusángulo'}}
+{const P={A:V(-5,-3),B:V(5,-3),C:V(1,4)},cf={x0:-8,x1:8,y0:-8,y1:8},svg=$('#tr-s'),area=n=>Math.abs((n.B.x-n.A.x)*(n.C.y-n.A.y)-(n.C.x-n.A.x)*(n.B.y-n.A.y));
+ const draw=()=>{const g=limpia(svg),L=plano(g,cf),{A:a,B:b,C:c}=P,ce=mul(add(add(a,b),c),1/3);L.poli([a,b,c]);const s=[d2(b,c),d2(a,c),d2(a,b)],cl=[CA,CB,CC];
+   [[b,c],[a,c],[a,b]].forEach(([p,q],i)=>L.seg(p,q,`stroke:${cl[i]}`));
+   [['A',a,CA],['B',b,CB],['C',c,CC]].forEach(([k,p,co])=>L.punto(p.x,p.y,{key:k,col:co,txt:PT(k,p.x,p.y),dy:p.y<ce.y?32:-18}));
+   const t=tipo(s),pe=s.reduce((x,y)=>x+Math.sqrt(y),0);
+   $('#tr-c').innerHTML=`<span class="ca">BC = ${raiz(s[0])}</span><br><span class="cb">AC = ${raiz(s[1])}</span><br><span class="cc">AB = ${raiz(s[2])}</span><br>Perímetro ≈ <b>${f(pe)}</b>`;
+   const m=$('#tr-m');m.className='msg'+(t.r||t.l!=='escaleno'?' ok':'');m.textContent=`Por sus lados es ${t.l}; por sus ángulos, ${t.ang}.`};
+ planoDrag(svg,P,cf,draw,{vale:n=>area(n)>0});draw()}
+
+/* ---------- ejemplos ---------- */
+A.ejemplo('#w1',(g,k)=>{const L=plano(g,{x0:-6,x1:8,y0:-1.5,y1:10.35}),a=V(-2,1),b=V(4,9);if(k>=2)L.seg(a,V(4,1),`stroke:${DX};stroke-dasharray:9 7`);if(k>=2)L.txt(1,1,'6',{col:DX,dy:24,cls:'sl'});if(k>=3){L.seg(V(4,1),b,`stroke:${DY};stroke-dasharray:9 7`);L.txt(4,5,'8',{col:DY,dx:18,dy:6,cls:'sl'})}L.seg(a,b);if(k>=4)L.txt(1,5,'d = 10',{col:'var(--pri)',dx:-40,cls:'sl'});L.punto(-2,1,{col:CA,txt:'A(−2, 1)',dy:30});L.punto(4,9,{col:CB,txt:'B(4, 9)'})});
+A.ejemplo('#w2',(g,k)=>{const L=plano(g,{x0:-6.5,x1:6.5,y0:-4,y1:7}),a=V(-3,4),b=V(2,-1);L.seg(a,V(2,4),`stroke:${DX};stroke-dasharray:9 7`);L.txt(-.5,4,'5',{col:DX,dy:-10,cls:'sl'});if(k>=2){L.seg(V(2,4),b,`stroke:${DY};stroke-dasharray:9 7`);L.txt(2,1.5,'−5',{col:DY,dx:22,dy:6,cls:'sl'})}L.seg(a,b);if(k>=4)L.txt(-.5,1.5,'d ≈ 7.07',{col:'var(--pri)',dx:-48,dy:16,cls:'sl'});L.punto(-3,4,{col:CA,txt:'C(−3, 4)'});L.punto(2,-1,{col:CB,txt:'D(2, −1)',dy:30})});
+A.ejemplo('#w3',(g,k)=>{const L=plano(g,{x0:-6,x1:10,y0:-5,y1:8.5});if(k<3){L.seg(V(-4,5),V(6,-1));L.punto(-4,5,{col:CA,txt:'A(−4, 5)'});L.punto(6,-1,{col:CB,txt:'B(6, −1)',dy:30});if(k>=2)L.punto(1,2,{col:CC,r:9,txt:'M(1, 2)'})}
+  else{L.seg(V(2,3),V(5,1),`stroke:${CA}`);if(k>=4)L.seg(V(5,1),V(8,-1),`stroke:${CB}`);L.punto(2,3,{col:CA,txt:'P(2, 3)'});L.punto(5,1,{col:CC,r:9,txt:'M(5, 1)'});if(k>=4)L.punto(8,-1,{col:CB,txt:'Q(8, −1)',dy:30})}});
+A.ejemplo('#w4',(g,k)=>{const L=plano(g,{x0:-3,x1:10,y0:-5.5,y1:6.5}),p=V(1,2),q=V(7,5),r=V(4,-4);L.poli([p,q,r]);L.seg(p,q,`stroke:${CC}`);L.seg(p,r,`stroke:${CB}`);L.seg(q,r,`stroke:${CA}`);L.txt(4,3.5,'√45',{col:CC,dx:-16,dy:-10,cls:'sl'});if(k>=2)L.txt(2.5,-1,'√45',{col:CB,dx:-28,dy:8,cls:'sl'});if(k>=3)L.txt(5.5,.5,'√90',{col:CA,dx:30,dy:8,cls:'sl'});if(k>=6)G.rmark(g,L.p(1,2),L.p(7,5),L.p(4,-4),16);
+  L.punto(1,2,{col:CA,txt:'P(1, 2)'});L.punto(7,5,{col:CB,txt:'Q(7, 5)'});L.punto(4,-4,{col:CC,txt:'R(4, −4)',dy:30})});
+
+/* ---------- ejercicios ---------- */
+const figP=(ps,o={})=>g=>{const xs=ps.map(p=>p[1]),ys=ps.map(p=>p[2]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,w=Math.max((Math.max(...xs)-Math.min(...xs))/2+2.5,((Math.max(...ys)-Math.min(...ys))/2+2)*440/320,5),h=w*320/440;
+  const L=plano(g,{x0:cx-w,x1:cx+w,y0:cy-h,y1:cy+h,et:w>9?4:2}),V2=ps.filter(p=>!p[3]).map(p=>V(p[1],p[2]));if(V2.length>1)V2.forEach((p,i)=>{if(i||V2.length>2)L.seg(V2.at(i-1),p)});ps.forEach((p,i)=>L.punto(p[1],p[2],{col:[CA,CB,CC][i],txt:PT(...p),dy:p[2]<cy?26:-14}))};
+const exD=(a,b)=>{const X=b[0]-a[0],Y=b[1]-a[1],s=X*X+Y*Y;return{txt:`Calcula la distancia entre ${PT('A',...a)} y ${PT('B',...b)}.`,vb:'0 0 440 320',draw:figP([['A',...a],['B',...b]]),campos:[{l:'d =',a:Math.sqrt(s)}],pista:'Resta las x y resta las y. Cuida los signos: restar un negativo es sumar.',mal:'Revisa los signos al restar y que sumaste antes de sacar la raíz.',sol:[`Horizontal: ${nf(b[0])} − ${par(a[0])} = ${nf(X)}.`,`Vertical: ${nf(b[1])} − ${par(a[1])} = ${nf(Y)}.`,`d = √(${X*X} + ${Y*Y}) = √${s}.`,`<b>d ${raizT(s).startsWith('≈')?'':'= '}${raizT(s)}</b>.`]}};
+const exM=(a,b)=>({txt:`Encuentra el punto medio de ${PT('A',...a)} y ${PT('B',...b)}.`,vb:'0 0 440 320',draw:figP([['A',...a],['B',...b]]),campos:[{l:'x =',a:(a[0]+b[0])/2},{l:'y =',a:(a[1]+b[1])/2}],pista:'Es un promedio: suma las x y divide entre 2; luego haz lo mismo con las y.',sol:[`x = (${nf(a[0])} + ${par(b[0])}) / 2 = ${nf(a[0]+b[0])} / 2 = <b>${nf((a[0]+b[0])/2,1)}</b>.`,`y = (${nf(a[1])} + ${par(b[1])}) / 2 = ${nf(a[1]+b[1])} / 2 = <b>${nf((a[1]+b[1])/2,1)}</b>.`]});
+const exE=(p,m)=>{const q=[2*m[0]-p[0],2*m[1]-p[1]];return{txt:`${PT('M',...m)} es el punto medio de un segmento que empieza en ${PT('P',...p)}. Encuentra el otro extremo, Q.`,vb:'0 0 440 320',draw:figP([['P',...p],['M',...m]]),campos:[{l:'x =',a:q[0]},{l:'y =',a:q[1]}],pista:'Mira cuánto avanzas de P a M y repite ese mismo paso desde M.',sol:[`De P a M: x cambia ${nf(m[0]-p[0])} y y cambia ${nf(m[1]-p[1])}.`,`x = ${nf(m[0])} + ${par(m[0]-p[0])} = <b>${nf(q[0])}</b>.`,`y = ${nf(m[1])} + ${par(m[1]-p[1])} = <b>${nf(q[1])}</b>.`]}};
+const exT=(a,b,c)=>{const[A1,B1,C1]=[a,b,c].map(p=>V(...p)),s=[d2(A1,B1),d2(B1,C1),d2(A1,C1)],t=tipo(s),o=['equilátero','isósceles','escaleno'];return{txt:`Los vértices son ${PT('A',...a)}, ${PT('B',...b)} y ${PT('C',...c)}. Calcula el perímetro y clasifica el triángulo.`,vb:'0 0 440 320',draw:figP([['A',...a],['B',...b],['C',...c]]),campos:[{l:'Perímetro:',a:s.reduce((x,y)=>x+Math.sqrt(y),0)},{l:'Es',tipo:'sel',ops:o,a:o.indexOf(t.l)},{l:'¿Es rectángulo?',tipo:'sel',ops:['sí','no'],a:t.r?0:1}],pista:'Calcula las tres distancias. Para saber si es rectángulo, compara los cuadrados: el mayor contra la suma de los otros dos.',
+  sol:[`AB = √${s[0]} ${raizT(s[0]).replace(/^(\d)/,'= $1')}; BC = √${s[1]} ${raizT(s[1]).replace(/^(\d)/,'= $1')}; AC = √${s[2]} ${raizT(s[2]).replace(/^(\d)/,'= $1')}.`,`Perímetro ≈ <b>${f(s.reduce((x,y)=>x+Math.sqrt(y),0))}</b>.`,`Por sus lados es <b>${t.l}</b>.`,(()=>{const z=[...s].sort((x,y)=>x-y);return`Cuadrados: ${z[0]} + ${z[1]} = ${z[0]+z[1]}, y el mayor es ${z[2]}. ${t.r?'Son iguales: <b>sí es rectángulo</b>.':'No son iguales: <b>no es rectángulo</b>.'}`})()]}};
+const rp=()=>[ri(-8,8),ri(-6,6)];
+const azar=()=>{for(;;){const a=rp(),b=rp(),c=rp();if(a[0]===b[0]||a[1]===b[1])continue;const t=ri(0,3);if(t===0)return exD(a,b);if(t===1)return exM(a,b);if(t===2)return exE(a,b);if((b[0]-a[0])*(c[1]-a[1])!==(c[0]-a[0])*(b[1]-a[1]))return exT(a,b,c)}};
+A.ejercicios('#ex',[exD([1,2],[4,6]),exD([-3,5],[6,-2]),exM([-7,3],[1,8]),exE([-1,-4],[2,1]),exT([0,0],[6,0],[3,5]),exT([-2,1],[2,4],[5,0])],azar);
+
+/* ---------- mapa del tesoro ---------- */
+{const R=[
+  {p:'Está justo a la mitad entre la Palmera y la Cueva.',m:[['Palmera',-6,2],['Cueva',2,-4]],t:[-2,-1],h:'Promedia las x: (−6 + 2) / 2. Luego las y: (2 + (−4)) / 2.'},
+  {p:'Está a distancia 5 del Faro, en el cuadrante I, y su x es 3.',m:[['Faro',0,0]],t:[3,4],h:'Pitágoras con cateto 3 e hipotenusa 5: ¿cuánto mide el otro?'},
+  {p:'El Barco está a la mitad entre el Puerto y el tesoro.',m:[['Puerto',1,3],['Barco',4,-2]],t:[7,-7],h:'Del Puerto al Barco avanzas 3 en x y −5 en y. Repite el paso.'},
+  {p:'Está sobre el eje x, a la misma distancia del Molino y de la Torre.',m:[['Molino',-2,4],['Torre',6,4]],t:[2,0],h:'Molino y Torre están a la misma altura. El punto que equidista tiene la x de en medio.'},
+  {p:'Es el cuarto vértice del cuadrado que forman la Roca, el Pozo y el Puente.',m:[['Roca',-3,-2],['Pozo',1,-2],['Puente',1,2]],t:[-3,2],h:'Cada lado mide 4 y todos los ángulos son de 90°.'}];
+ let i=0,ok=0,int=0,hecho=false;const svg=$('#te-s'),cf={x0:-8,x1:8,y0:-8,y1:8};let L;
+ const draw=q=>{const g=limpia(svg);L=plano(g,cf);S('rect',{x:0,y:0,width:560,height:560,style:'fill:transparent'},g);R[i].m.forEach(([n,x,y],k)=>L.punto(x,y,{col:[CA,CB,CC][k],txt:PT(n+' ',x,y),dy:y<0?30:-16}));
+   if(q){const b=hecho;L.punto(q.x,q.y,{col:b?'var(--ok)':'var(--bad)',r:10,txt:(b?'Tesoro ':'')+`(${nf(q.x)}, ${nf(q.y)})`,dy:-18})}};
+ const ver=()=>{hecho=false;int=0;$('#te-n').textContent=`Tesoro ${i+1} de ${R.length}. Encontrados al primer intento: ${ok}`;$('#te-p').textContent=R[i].p;$('#te-fb').textContent='';$('#te-sig').hidden=true;draw()};
+ svg.addEventListener('click',e=>{if(hecho)return;const q=L.inv(G.punto(svg,e)),n=V(Math.round(q.x),Math.round(q.y)),fb=$('#te-fb');hecho=n.x===R[i].t[0]&&n.y===R[i].t[1];if(hecho&&!int)ok++;int++;draw(n);fb.className='fb '+(hecho?'ok':'no');
+   fb.textContent=hecho?`Lo encontraste en (${nf(n.x)}, ${nf(n.y)}).`:`En (${nf(n.x)}, ${nf(n.y)}) no está. Intenta otra vez.`;if(hecho){const b=$('#te-sig');b.hidden=false;b.textContent=i===R.length-1?'Empezar de nuevo':'Siguiente tesoro';$('#te-n').textContent=`Tesoro ${i+1} de ${R.length}. Encontrados al primer intento: ${ok}`}});
+ $('#te-sig').onclick=()=>{i=(i+1)%R.length;if(!i)ok=0;ver()};$('#te-pis').onclick=()=>{if(hecho)return;$('#te-fb').className='fb';$('#te-fb').textContent='Pista: '+R[i].h};svg._R=R;ver()}
+
+A.quiz('m4',[
+ {q:'¿De qué teorema sale la fórmula de la distancia?',o:['Del teorema de Pitágoras','De la ley de senos','De la suma de ángulos de un triángulo','Del teorema de Tales'],c:0,e:'La distancia es la hipotenusa de un triángulo rectángulo cuyos catetos son x₂ − x₁ y y₂ − y₁.'},
+ {q:'¿Cuál es la distancia entre (1, 1) y (4, 5)?',o:['7','5','25','3.5'],c:1,e:'√(3² + 4²) = √25 = 5. El 7 sale si sumas los catetos sin usar Pitágoras, y el 25 si olvidas la raíz.'},
+ {q:'¿Cuánto es x₂ − x₁ si A(−3, 2) y B(5, 4)?',o:['2','8','−8','−2'],c:1,e:'5 − (−3) = 5 + 3 = 8. Si te salió 2, olvidaste que restar un negativo es sumar.'},
+ {q:'¿Cuál es el punto medio de (2, −6) y (8, 4)?',o:['(5, −1)','(3, 5)','(10, −2)','(5, −5)'],c:0,e:'((2 + 8) / 2, (−6 + 4) / 2) = (5, −1). El (10, −2) sale si olvidas dividir entre 2.'},
+ {q:'La distancia entre (−2, 3) y (4, −1) es…',o:['√20 ≈ 4.47','√52 ≈ 7.21','√10 ≈ 3.16','10'],c:1,e:'Horizontal: 6; vertical: −4. √(36 + 16) = √52 ≈ 7.21.'},
+ {q:'M(3, 2) es el punto medio de A(1, 5) y B. ¿Dónde está B?',o:['(2, 3.5)','(5, −1)','(4, 7)','(5, 8)'],c:1,e:'De A a M avanzas +2 en x y −3 en y. Repites desde M: (3 + 2, 2 − 3) = (5, −1).'},
+ {q:'Un triángulo tiene lados √20, √20 y √40. ¿Qué tipo es?',o:['Equilátero','Isósceles y rectángulo','Escaleno','Isósceles, pero no rectángulo'],c:1,e:'Dos lados son iguales, y 20 + 20 = 40: se cumple Pitágoras.'},
+ {q:'¿Cuál es el perímetro del triángulo (0, 0), (3, 0) y (0, 4)?',o:['7','12','25','6'],c:1,e:'Los lados miden 3, 4 y √(9 + 16) = 5. Perímetro: 3 + 4 + 5 = 12.'},
+ {q:'Si cambias el orden de los puntos en la fórmula de distancia, el resultado…',o:['cambia de signo','queda igual','se duplica','ya no se puede calcular'],c:1,e:'La resta cambia de signo, pero al elevarla al cuadrado da lo mismo.'},
+ {q:'¿Qué punto está a la misma distancia de (0, 0) y de (6, 0)?',o:['(2, 4)','(3, 4)','(6, 4)','(0, 4)'],c:1,e:'De (3, 4) a (0, 0): √(9 + 16) = 5. A (6, 0): √(9 + 16) = 5. Su x está justo en medio.'}]);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>M7. Formas de la ecuación de la recta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.tres{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.tres{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tres .formula{font-size:clamp(20px,2.4vw,26px)}
+.conv input[type=number]{width:5.2em}
+</style>
+</head>
+<body class="mat">
+<main>
+<!-- ================= INTRODUCCIÓN ================= -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>Formas de la ecuación de la recta</h1>
+      <p class="lead">Un taxi cobra 10 pesos al subir y 5 pesos por kilómetro. ¿Cuánto pagas por 6 km? ¿Y qué tiene que ver eso con una recta?</p>
+      <p>Mueve los kilómetros y mira la gráfica.</p>
+      <label for="tx">Kilómetros: <output id="tx-o"></output></label>
+      <input type="range" id="tx" min="0" max="10" step="1" value="3">
+      <p class="msg" id="tx-m"></p>
+      <p class="small mut">Las tarifas son inventadas para el ejemplo.</p>
+    </div>
+    <div class="fig"><svg id="tx-s" viewBox="0 0 560 420" role="img" aria-label="Gráfica del costo de un taxi"></svg></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <h2>Lo que ya sabes y vas a usar</h2>
+    <div class="cols3">
+      <div class="box"><h3>Punto-pendiente</h3><p>y − y₁ = m(x − x₁): se escribe con un punto y la pendiente.</p></div>
+      <div class="box"><h3>Despejar</h3><p>Lo que suma pasa restando, lo que multiplica pasa dividiendo.</p></div>
+      <div class="box"><h3>Quitar fracciones</h3><p>Multiplica <b>toda</b> la ecuación por el denominador.</p></div>
+    </div>
+  </div></div>
+  <div class="band tint"><div class="in">
+    <h2>Una recta, tres disfraces</h2>
+    <p class="lead">La misma recta se puede escribir de tres formas. Hoy vas a pasar de una a otra sin perderte.</p>
+    <div class="tres">
+      <div class="box"><h3>Punto-pendiente</h3><div class="formula">y − y₁ = <span class="cm">m</span>(x − x₁)</div><p>Para <b>construirla</b> con un punto y la pendiente.</p></div>
+      <div class="box"><h3>Ordinaria</h3><div class="formula">y = <span class="cm">m</span>x + <span class="cn">b</span></div><p>Para <b>leer</b> la pendiente y graficar.</p></div>
+      <div class="box"><h3>General</h3><div class="formula">Ax + By + C = 0</div><p>Todo de un lado, sin fracciones e igualado a cero.</p></div>
+    </div>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Forma ordinaria</h2>
+    <div class="formula">y = <span class="cm">m</span>x + <span class="cn">b</span></div>
+    <p class="lead"><b class="cm">m</b> es la pendiente: qué tan inclinada está. <b class="cn">b</b> es la ordenada al origen: la altura a la que la recta corta al eje y, en el punto (0, b).</p>
+    <div class="grid2 even sec">
+      <div>
+        <h3>Mueve m y b</h3>
+        <div class="sliders">
+          <div><label for="or-m">Pendiente <span class="cm">m</span>: <output id="or-mo"></output></label><input type="range" id="or-m" min="-8" max="8" step="1" value="4"></div>
+          <div><label for="or-b">Ordenada <span class="cn">b</span>: <output id="or-bo"></output></label><input type="range" id="or-b" min="-6" max="6" step="1" value="-1"></div>
+        </div>
+        <div class="formula chica" id="or-e"></div>
+        <p class="msg" id="or-t"></p>
+      </div>
+      <div class="fig plano"><svg id="or-s" viewBox="0 0 540 540" role="img" aria-label="Recta con pendiente y ordenada ajustables"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>De punto-pendiente a general, paso a paso</h2>
+    <div class="anim" id="an" data-vb="0 0 560 480" data-l="Transformación de la ecuación de punto-pendiente a general"><ol class="steps">
+      <li><p>Empezamos con la recta que pasa por (−1, 2) con pendiente 3/4.</p><div class="eq">y − 2 = 3/4 (x + 1)</div></li>
+      <li><p>Multiplicamos <b>todo</b> por 4 para quitar la fracción.</p><div class="eq">4(y − 2) = 3(x + 1)</div></li>
+      <li><p>Quitamos los paréntesis.</p><div class="eq">4y − 8 = 3x + 3</div></li>
+      <li><p>Pasamos todo al lado de las x, para que x quede positiva.</p><div class="eq">0 = 3x − 4y + 3 + 8</div></li>
+      <li><p>Juntamos los números. Es la forma general. La recta nunca se movió: solo cambió la forma de escribirla.</p><div class="eq">3x − 4y + 11 = 0</div></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Forma general</h2>
+    <div class="formula">Ax + By + C = 0</div>
+    <div class="cols2">
+      <div class="box"><h3>Cómo se escribe bien</h3><ul class="lista"><li>Todo de un lado y cero del otro.</li><li>Sin fracciones: A, B y C enteros.</li><li>De preferencia, A positiva y sin factor común. 4x − 6y + 2 = 0 se simplifica a 2x − 3y + 1 = 0.</li></ul></div>
+      <div class="box"><h3>Cómo leer la pendiente</h3><p>Despeja y, o usa estos atajos (si B no es 0):</p><div class="formula chica"><span class="cm">m</span> = −<span class="fr"><span>A</span><span>B</span></span> &nbsp; <span class="cn">b</span> = −<span class="fr"><span>C</span><span>B</span></span></div></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Convertidor con pasos</h2>
+    <div class="grid2 even">
+      <div class="conv">
+        <p>Escribe los datos que tengas y mira las otras formas, con el procedimiento.</p>
+        <div class="row" id="cv-b"><button class="btn on" data-f="0" type="button">Tengo punto y pendiente</button><button class="btn" data-f="1" type="button">Tengo y = mx + b</button><button class="btn" data-f="2" type="button">Tengo Ax + By + C = 0</button></div>
+        <div class="row ex-in" id="cv-i"></div>
+        <div id="cv-r" aria-live="polite"></div>
+      </div>
+      <div class="fig plano"><svg id="cv-s" viewBox="0 0 540 540" role="img" aria-label="Recta del convertidor"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Recta por dos puntos</h2>
+    <div class="grid2 even">
+      <div>
+        <p class="lead">Si solo tienes dos puntos, primero calcula la pendiente y después usa cualquiera de los dos en punto-pendiente.</p>
+        <p>Arrastra A y B y sigue el procedimiento.</p>
+        <div class="calc" id="dp-c"></div>
+      </div>
+      <div class="fig plano"><svg id="dp-s" viewBox="0 0 540 540" role="img" aria-label="Recta por dos puntos arrastrables"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 1: de ordinaria a general</h2>
+    <p>Escribe y = −2/3 x + 4 en forma general.</p>
+    <div class="wex" id="w1" data-vb="0 0 520 440" data-l="Recta del ejemplo 1"><ol class="wsteps">
+      <li>Multiplica todo por 3: 3y = −2x + 12. El 4 también se multiplica.</li>
+      <li>Pasa todo a un lado: 2x + 3y − 12 = 0.</li>
+      <li>Resultado: <b>2x + 3y − 12 = 0</b>.</li>
+      <li>Revisa con el punto (0, 4): 2(0) + 3(4) − 12 = 0. Correcto.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 2: de general a ordinaria</h2>
+    <p>Encuentra la pendiente y la ordenada de 5x − 2y + 6 = 0.</p>
+    <div class="wex" id="w2" data-vb="0 0 520 440" data-l="Recta del ejemplo 2"><ol class="wsteps">
+      <li>Deja sola a la y: −2y = −5x − 6.</li>
+      <li>Divide <b>todo</b> entre −2: y = 5/2 x + 3.</li>
+      <li>Pendiente <b>m = 5/2</b> y ordenada <b>b = 3</b>.</li>
+      <li>Con el atajo: m = −A/B = −5/(−2) = 5/2. Coincide.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 3: de dos puntos a la forma general</h2>
+    <p>Encuentra la ecuación general de la recta que pasa por A(−2, 3) y B(4, −1).</p>
+    <div class="wex" id="w3" data-vb="0 0 520 440" data-l="Recta del ejemplo 3"><ol class="wsteps">
+      <li>Pendiente: m = (−1 − 3) / (4 − (−2)) = −4 / 6 = <b>−2/3</b>.</li>
+      <li>Punto-pendiente con A: y − 3 = −2/3 (x + 2).</li>
+      <li>Multiplica por 3: 3y − 9 = −2x − 4.</li>
+      <li>Todo a un lado: 2x + 3y − 9 + 4 = 0, o sea <b>2x + 3y − 5 = 0</b>.</li>
+      <li>Revisa con B: 2(4) + 3(−1) − 5 = 8 − 3 − 5 = 0. Correcto.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejercicios</h2>
+    <p>Puedes escribir fracciones. En la forma general, usa enteros sin factor común y con A positiva.</p>
+    <div id="ex"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Empareja cada ecuación con su disfraz. Después contesta el quiz y termina con el resumen.</p>
+    <h3>¿Cuáles son la misma recta?</h3>
+    <div id="rel"></div>
+  </div></div>
+
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas. Ten papel para despejar.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="tbl"><table class="stack"><thead><tr><th>Forma</th><th>Ecuación</th><th>Cuándo conviene</th></tr></thead><tbody>
+      <tr><td><b>Punto-pendiente</b></td><td data-l="Ecuación">y − y₁ = m(x − x₁)</td><td data-l="Cuándo">Tienes un punto y la pendiente, o dos puntos</td></tr>
+      <tr><td><b>Ordinaria</b></td><td data-l="Ecuación">y = mx + b</td><td data-l="Cuándo">Quieres leer m y b, graficar o comparar rectas</td></tr>
+      <tr><td><b>General</b></td><td data-l="Ecuación">Ax + By + C = 0</td><td data-l="Cuándo">Te la piden así, o quieres las intersecciones rápido</td></tr>
+    </tbody></table></div>
+    <div class="sum sec">
+      <div class="box"><h3>Estrategia</h3><ol><li>Consigue la pendiente.</li><li>Escribe punto-pendiente.</li><li>Despeja y para tener la ordinaria.</li><li>Quita fracciones y pasa todo a un lado para tener la general.</li><li>Comprueba sustituyendo un punto.</li></ol></div>
+      <div class="box"><h3>Errores comunes</h3><ul><li>Multiplicar solo la fracción y olvidar los demás términos.</li><li>Pasar un término al otro lado sin cambiar su signo.</li><li>Leer m directamente de la general: en 2x + 3y − 5 = 0 la pendiente no es 2, es −2/3.</li><li>Creer que b es donde la recta corta al eje x. Es el corte con el eje y.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/geometria.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+const{V,add,sub,mul,len,unit,mid,pts,sn,cs,tn,COL,K3,SD,ENDS}=G;
+A.capitulo('m7');
+
+const{plano,planoDrag,PT,par,fr,frT,frH,ordT,ordH,genN,genT,ppT,ppH,rectaDe}=G;
+const CA='var(--ca)',CB='var(--cb)',DX='var(--dx)',DY='var(--dy)',M_='var(--m)',N_='var(--n)';
+const P_=m=>m.n<0?`(${frT(m)})`:frT(m);
+const PL={x0:-7,x1:7,y0:-7,y1:7};
+
+/* ---------- intro: taxi ---------- */
+{const draw=()=>{const k=+$('#tx').value,g=limpia($('#tx-s')),p=(x,y)=>V(70+x*45,360-y*5),li=(a,b,st)=>S('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,'stroke-linecap':'round',style:st},g);
+   for(let x=0;x<=10;x+=2){li(p(x,0),p(x,64),'stroke:var(--line)');T(g,p(x,0).x,382,x,{class:'txm'})}for(let y=0;y<=60;y+=10){li(p(0,y),p(10.5,y),'stroke:var(--line)');T(g,48,p(0,y).y+5,y,{class:'txm'})}
+   T(g,300,410,'kilómetros (x)',{class:'txm'});T(g,70,26,'pesos (y)',{class:'txm'});li(p(0,0),p(10.6,0),'stroke:var(--mut);stroke-width:2');li(p(0,0),p(0,64),'stroke:var(--mut);stroke-width:2');
+   li(p(0,10),p(10.6,63),`stroke:${M_};stroke-width:5`);const y=10+5*k;li(p(k,0),p(k,y),'stroke:var(--ink);stroke-width:2;stroke-dasharray:5 6');const a=p(0,10),b=p(k,y);S('circle',{cx:a.x,cy:a.y,r:9,class:'dt',style:`fill:${N_}`},g);T(g,a.x+16,a.y+24,'b = 10',{class:'sl',style:`fill:${N_};text-anchor:start`});S('circle',{cx:b.x,cy:b.y,r:10,class:'dt',style:`fill:${M_}`},g);T(g,b.x-12,b.y-16,`${y} pesos`,{class:'sl',style:`fill:${M_};text-anchor:${k<2?'start':'end'}`});
+   $('#tx-o').textContent=k;$('#tx-m').textContent=`y = 5 · ${k} + 10 = ${y} pesos. Pagas 10 de inicio (b) y 5 por cada kilómetro (m).`};
+ $('#tx').oninput=draw;draw()}
+
+/* ---------- forma ordinaria ---------- */
+{const draw=()=>{const m=fr(+$('#or-m').value,2),b=+$('#or-b').value,g=limpia($('#or-s')),L=plano(g,PL);L.recta(V(0,b),V(m.d,b+m.n),`stroke:${M_};stroke-width:5`);
+   if(m.n){const s=Math.abs(b+m.n)>6.6?-1:1,e=V(s*m.d,b),q=V(e.x,b+s*m.n);L.seg(V(0,b),e,`stroke:${DX};stroke-dasharray:8 6`);L.seg(e,q,`stroke:${DY};stroke-dasharray:8 6`)}
+   L.punto(0,b,{col:N_,r:9,txt:`(0, ${nf(b)})`,dx:m.n<0?44:-44});$('#or-mo').textContent=frT(m);$('#or-bo').textContent=nf(b);$('#or-e').innerHTML=ordH(m,fr(b));
+   $('#or-t').textContent=`Empieza en (0, ${nf(b)}). `+(m.n?`Desde ahí, avanza ${m.d} y ${m.n>0?'sube':'baja'} ${Math.abs(m.n)}.`:'No sube ni baja: es horizontal.')};
+ $('#or-m').oninput=$('#or-b').oninput=draw;draw()}
+
+/* ---------- animación: punto-pendiente a general ---------- */
+A.animador('#an',(g,i,nw)=>{const L=plano(g,{x0:-7,x1:7,y0:-4,y1:8});L.recta(V(-1,2),V(3,5),`stroke:${M_};stroke-width:5`);L.punto(-1,2,{col:CA,txt:'(−1, 2)',dx:48,dy:22});if(i===0){L.seg(V(-1,2),V(3,2),`stroke:${DX};stroke-dasharray:8 6`);L.seg(V(3,2),V(3,5),`stroke:${DY};stroke-dasharray:8 6`);L.txt(1,2,'4',{col:DX,dy:-8,cls:'sl'});L.txt(3,3.5,'3',{col:DY,dx:16,dy:6,cls:'sl'})}
+  L.txt(1.5,-2.6,['y − 2 = 3/4 (x + 1)','4(y − 2) = 3(x + 1)','4y − 8 = 3x + 3','0 = 3x − 4y + 3 + 8','3x − 4y + 11 = 0'][i],{cls:'vl '+(nw(i)||'')})});
+
+/* ---------- pasos de conversión (se reutilizan en el convertidor y los ejercicios) ---------- */
+const coefx=(k,v)=>Math.abs(k)===1?(k<0?'−':'')+v:nf(k)+v,sig=k=>k<0?` − ${nf(-k)}`:` + ${nf(k)}`;
+function ordAgen(m,b){const d=m.d*b.d/G.mcd(m.d,b.d),A=m.n*d/m.d,B=b.n*d/b.d,r=genN(A,-d,B),o=[];if(d>1)o.push(`Multiplica todo por ${d} para quitar fracciones: ${d}y = ${A?coefx(A,'x'):''}${B?(A?sig(B):nf(B)):A?'':'0'}.`);o.push(`Pasa todo a un lado: <b>${genT(...r)}</b>.`);return{r,o}}
+function genAord(a,b,c){const m=fr(-a,b),n=fr(-c,b);return{m,b:n,o:[`Deja sola a la y: ${coefx(b,'y')} = ${a?coefx(-a,'x'):''}${c?(a?sig(-c):nf(-c)):a?'':'0'}.`,...(b===1?[]:[`Divide todo entre ${par(b)}.`]),`Queda <b>${ordT(m,n)}</b>.`]}}
+
+/* ---------- convertidor ---------- */
+{const F=[[['x₁',-1],['y₁',2],['m','3/4']],[['m','-2/3'],['b',4]],[['A',5],['B',-2],['C',6]]];let f0=0;
+ /* lee enteros, decimales o fracciones como fracción exacta */
+ const lee=s=>{s=String(s).trim().replace(/[−–]/g,'-').replace(',','.');const q=s.match(/^(-?\d+)\/(-?\d+)$/);if(q)return+q[2]?fr(+q[1],+q[2]):null;if(!/^-?\d+(\.\d{1,3})?$/.test(s))return null;const e=(s.split('.')[1]||'').length;return fr(Math.round(+s*10**e),10**e)};
+ const draw=()=>{const v=$$('#cv-i input').map(i=>lee(i.value)),g=limpia($('#cv-s')),L=plano(g,{x0:-9,x1:9,y0:-9,y1:9}),R=$('#cv-r'),mal=t=>R.innerHTML=`<p class="msg">${t}</p>`;
+   if(v.includes(null))return mal('Escribe un número en cada espacio. También puedes usar fracciones, como 3/4.');
+   if(v.some(q=>Math.abs(q.n)>1e4||q.d>1e3))return mal('Usa números más pequeños.');
+   let m,b,pasos=[],pp='',pto=()=>{};
+   if(f0===0){const[x,y,k]=v,s=fr(y.n*k.d*x.d-k.n*x.n*y.d,y.d*k.d*x.d);m=k;b=s;const t=(l,q)=>q.n===0?l:`${l} ${q.n<0?'+':'−'} ${frT(fr(Math.abs(q.n),q.d))}`,km=fr(-k.n*x.n,k.d*x.d);pp=`${t('y',y)} = ${frT(k)}(${t('x',x)})`;pasos=[`Sustituye en punto-pendiente: ${pp}.`,`Multiplica: ${P_(k)} · ${P_(fr(-x.n,x.d))} = ${frT(km)}.`,`Despeja y: b = ${frT(km)} + ${P_(y)} = ${frT(b)}, así que <b>${ordT(m,b)}</b>.`,...ordAgen(m,b).o];pto=()=>L.punto(x.n/x.d,y.n/y.d,{col:CA,txt:`(${frT(x)}, ${frT(y)})`,dx:x.n>0?-40:-44})}
+   else if(f0===1){[m,b]=v;pasos=ordAgen(m,b).o}
+   else{const D=v.reduce((a,q)=>a*q.d/G.mcd(a,q.d),1),[a,c,e]=v.map(q=>q.n*D/q.d);if(!a&&!c)return mal('Si A y B son cero, no hay recta.');
+     if(!c){const h=fr(-e,a);L.recta(V(h.n/h.d,0),V(h.n/h.d,1),`stroke:${M_}`);R.innerHTML=`<div class="calc">Con B = 0 la recta es <b>vertical</b>: x = ${frT(h)}.<br>No tiene pendiente ni forma ordinaria.</div>`;return}
+     const r=genAord(a,c,e);m=r.m;b=r.b;pasos=[...(D>1?[`Multiplica todo por ${D} para quitar fracciones: ${genT(a,c,e)}.`]:[]),...r.o]}
+   L.recta(V(0,b.n/b.d),V(1,(b.n/b.d)+(m.n/m.d)),`stroke:${M_}`);L.punto(0,b.n/b.d,{col:N_,r:7});pto();
+   const ge=ordAgen(m,b).r;R.innerHTML=`<div class="calc">Punto-pendiente${f0?' (con el punto (0, b))':''}: <b>${f0?`y${b.n?(b.n<0?' + ':' − ')+frT(fr(Math.abs(b.n),b.d)):''} = ${frT(m)}x`:pp}</b><br>Ordinaria: <b>${ordH(m,b)}</b><br>General: <b>${genT(...ge)}</b></div><ol class="lista">${pasos.map(p=>`<li>${p}</li>`).join('')}</ol>`};
+ const campos=()=>{$('#cv-i').innerHTML=F[f0].map(([l,x],i)=>`<label>${l} = <input type="text" inputmode="text" size="5" value="${x}" aria-label="${l}"></label>`).join('');$$('#cv-i input').forEach(i=>i.oninput=draw);draw()};
+ $('#cv-b').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;f0=+b.dataset.f;$$('#cv-b .btn').forEach(x=>x.classList.toggle('on',x===b));campos()};campos()}
+
+/* ---------- recta por dos puntos ---------- */
+{const P={A:V(-3,-2),B:V(3,2)},svg=$('#dp-s'),draw=()=>{const g=limpia(svg),L=plano(g,PL),{A:a,B:b}=P;L.recta(a,b,`stroke:${M_}`);L.punto(a.x,a.y,{key:'A',col:CA,txt:PT('A',a.x,a.y),dx:b.x<a.x?-36:36,dy:b.y<a.y?-18:32});L.punto(b.x,b.y,{key:'B',col:CB,txt:PT('B',b.x,b.y),dx:b.x<a.x?36:-36,dy:b.y<a.y?32:-18});
+   if(a.x===b.x){$('#dp-c').innerHTML=`Los dos puntos tienen x = ${nf(a.x)}.<br>La recta es vertical: <b>x = ${nf(a.x)}</b>.<br>General: <b>${genT(...genN(1,0,-a.x))}</b>`;return}
+   const m=fr(b.y-a.y,b.x-a.x),r=rectaDe(a.x,a.y,m);L.punto(0,r.b.n/r.b.d,{col:N_,r:6});$('#dp-c').innerHTML=`m = (${nf(b.y)} − ${par(a.y)}) / (${nf(b.x)} − ${par(a.x)}) = <b class="cm">${frT(m)}</b><br>Con A: ${ppT(a.x,a.y,m)}<br>Ordinaria: <b>${ordH(r.m,r.b)}</b><br>General: <b>${genT(...r.g)}</b>`};
+ planoDrag(svg,P,PL,draw,{vale:n=>n.A.x!==n.B.x||n.A.y!==n.B.y});draw()}
+
+/* ---------- ejemplos ---------- */
+A.ejemplo('#w1',(g,k)=>{const L=plano(g,{x0:-4,x1:9,y0:-3,y1:8});L.recta(V(0,4),V(3,2),`stroke:${M_}`);L.punto(0,4,{col:N_,txt:'(0, 4)',dx:40,dy:-14});L.txt(5.6,4.2,k>=2?'2x + 3y − 12 = 0':'y = −2/3 x + 4',{col:M_,cls:'sl'})});
+A.ejemplo('#w2',(g,k)=>{const L=plano(g,{x0:-7,x1:6,y0:-3,y1:8});L.recta(V(0,3),V(2,8),`stroke:${M_}`);if(k>=3)L.punto(0,3,{col:N_,txt:'(0, 3)',dx:44,dy:8});L.txt(3.2,1.4,k>=2?'y = 5/2 x + 3':'5x − 2y + 6 = 0',{col:M_,cls:'sl'})});
+A.ejemplo('#w3',(g,k)=>{const L=plano(g,{x0:-6,x1:7,y0:-4,y1:7});L.recta(V(-2,3),V(4,-1),`stroke:${M_}`);L.punto(-2,3,{col:CA,txt:'A(−2, 3)',dx:34});L.punto(4,-1,{col:CB,txt:'B(4, −1)',dx:-34,dy:28});if(k>=4)L.txt(3.6,4,'2x + 3y − 5 = 0',{col:M_,cls:'sl'})});
+
+/* ---------- ejercicios ---------- */
+const cM=m=>({l:'m =',a:m.n/m.d,r:frT(m)}),cB=b=>({l:'b =',a:b.n/b.d,r:frT(b)}),cG=r=>['A','B','C'].map((l,i)=>({l:l+' =',a:r[i]}));
+const VB='0 0 440 320',CF={x0:-11,x1:11,y0:-8,y1:8,et:4};
+const eOG=(m,b)=>{const c=ordAgen(m,b);return{txt:`Escribe ${ordT(m,b)} en forma general Ax + By + C = 0.`,campos:cG(c.r),pista:'Multiplica todo por el denominador (si hay) y pasa todo a un lado, con la x positiva.',mal:'Revisa los signos. A debe ser positiva y los tres números, enteros sin factor común.',sol:c.o}};
+const eGO=(a,b,c)=>{const r=genAord(a,b,c);return{txt:`Encuentra la pendiente y la ordenada al origen de ${genT(a,b,c)}.`,campos:[cM(r.m),cB(r.b)],pista:'Despeja y. Lo que cambia de lado cambia de signo, y al final divide todo.',sol:r.o}};
+const ePG=(x,y,m)=>{const r=rectaDe(x,y,m);return{txt:`Encuentra la forma general de la recta que pasa por ${PT('P',x,y)} con pendiente ${frT(m)}.`,campos:cG(r.g),pista:'Empieza con y − y₁ = m(x − x₁), quita la fracción y pasa todo a un lado.',mal:'Revisa los signos. A debe ser positiva y los tres números, enteros sin factor común.',sol:[`Punto-pendiente: ${ppT(x,y,m)}.`,`Despeja y: ${ordT(r.m,r.b)}.`,...ordAgen(r.m,r.b).o]}};
+const e2P=(a,b)=>{const m=fr(b[1]-a[1],b[0]-a[0]),r=rectaDe(...a,m);return{txt:`Encuentra la ecuación y = mx + b de la recta que pasa por ${PT('A',...a)} y ${PT('B',...b)}.`,vb:VB,draw:g=>{const L=plano(g,CF);L.recta(V(...a),V(...b),`stroke:${M_};stroke-width:3`);const iz=a[0]<b[0],up=a[1]<b[1];L.punto(...a,{col:CA,txt:PT('A',...a),dx:iz?24:-24,dy:up?26:-14});L.punto(...b,{col:CB,txt:PT('B',...b),dx:iz?-24:24,dy:up?-14:26})},campos:[cM(r.m),cB(r.b)],pista:'Primero la pendiente. Luego sustituye uno de los puntos.',sol:[`m = (${nf(b[1])} − ${par(a[1])}) / (${nf(b[0])} − ${par(a[0])}) = <b>${frT(m)}</b>.`,`Punto-pendiente: ${ppT(...a,m)}.`,`Despeja y: <b>${ordT(r.m,r.b)}</b>.`]}};
+const rm=()=>fr(pick([-1,1])*ri(1,5),ri(1,4)),nz=(a,b)=>{let v;do v=ri(a,b);while(!v);return v};
+const azar=()=>pick([()=>eOG(rm(),fr(nz(-6,6))),()=>{for(;;){const r=genN(ri(1,6),nz(-5,5),nz(-9,9));return eGO(...r)}},()=>ePG(ri(-5,5),ri(-5,5),rm()),()=>{for(;;){const a=[ri(-8,8),ri(-6,6)],b=[ri(-8,8),ri(-6,6)];if(a[0]!==b[0]&&a[1]!==b[1])return e2P(a,b)}}])();
+A.ejercicios('#ex',[eOG(fr(2),fr(-5)),eOG(fr(3,4),fr(-2)),eGO(3,1,-7),eGO(4,-3,9),ePG(2,-1,fr(-5,2)),e2P([-3,-1],[6,5])],azar);
+
+/* ---------- emparejar ---------- */
+{const E=[[2,-1,-3],[1,2,-8],[3,-2,4],[1,1,-5],[2,3,-6],[4,-1,0]].map(r=>{const o=genAord(...r);return[genT(...r),ordT(o.m,o.b)]});A.relacionar('#rel',E,{ph:'Elige su forma ordinaria'})}
+
+A.quiz('m7',[
+ {q:'En y = −3x + 7, ¿cuáles son la pendiente y la ordenada al origen?',o:['m = 7, b = −3','m = −3, b = 7','m = 3, b = 7','m = −3, b = −7'],c:1,e:'m multiplica a la x y b es el número solo.'},
+ {q:'¿Dónde corta al eje y la recta y = 2x − 5?',o:['(0, −5)','(−5, 0)','(0, 2)','(5, 0)'],c:0,e:'En el eje y, x = 0. Entonces y = −5.'},
+ {q:'¿Cuál es la forma general de y = 4x + 1?',o:['4x + y + 1 = 0','4x − y + 1 = 0','4x − y − 1 = 0','x − 4y + 1 = 0'],c:1,e:'Pasas la y restando: 0 = 4x − y + 1.'},
+ {q:'¿Cuál es la pendiente de 2x + 5y − 10 = 0?',o:['2','−2/5','5/2','2/5'],c:1,e:'5y = −2x + 10, y = −2/5 x + 2. También: m = −A/B = −2/5.'},
+ {q:'Para quitar la fracción de y = 2/3 x − 4, multiplicas por 3. ¿Qué queda?',o:['3y = 2x − 4','3y = 2x − 12','y = 2x − 12','3y = 6x − 12'],c:1,e:'Se multiplican todos los términos: 3 · 4 = 12.'},
+ {q:'¿Cuál es la forma general de la recta por (1, 2) con m = 3?',o:['3x − y − 1 = 0','3x − y + 1 = 0','3x + y − 5 = 0','x − 3y + 5 = 0'],c:0,e:'y − 2 = 3(x − 1), y = 3x − 1, entonces 3x − y − 1 = 0. Con (1, 2): 3 − 2 − 1 = 0.'},
+ {q:'¿Cuál punto está en la recta 2x − y + 3 = 0?',o:['(1, 1)','(1, 5)','(0, −3)','(2, 1)'],c:1,e:'2(1) − 5 + 3 = 0. En los demás no da cero.'},
+ {q:'¿Cómo se simplifica 6x − 9y + 12 = 0?',o:['2x − 3y + 4 = 0','3x − 3y + 4 = 0','2x − 9y + 12 = 0','Ya no se puede'],c:0,e:'Los tres números se dividen entre 3.'},
+ {q:'¿Cuál recta pasa por (0, 2) y (4, 0)?',o:['y = 2x + 2','y = −1/2 x + 2','y = −2x + 2','y = 1/2 x + 2'],c:1,e:'m = (0 − 2) / (4 − 0) = −1/2 y b = 2.'},
+ {q:'¿Cuál ecuación NO se puede escribir como y = mx + b?',o:['2x + y = 0','y − 4 = 0','x − 3 = 0','x + y − 1 = 0'],c:2,e:'x = 3 es una recta vertical: no tiene pendiente y no hay y que despejar.'}]);
+}
+</script>
+</body>
+</html>

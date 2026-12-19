@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>M2. Ley de senos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.ro div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.ro small{display:block;color:var(--mut);font-size:13px}.ro b{font-size:22px;font-weight:600}
+.type{font-weight:500;margin:8px 0 14px}
+.try{margin:0;padding-left:1.2em}.try li{margin:.3em 0}
+.pair{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cases{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1150px){.cases{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.case{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.case svg{width:130px;height:auto;display:block}.case h4{margin:0;font-size:20px}.case p{margin:.1em 0;font-size:15px}
+.law{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:500;color:var(--bg);background:var(--pri)}.law.c{background:var(--cc)}
+.rule{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.rule{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rat{display:grid;gap:8px;margin:12px 0}
+.rat .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.rat .bar{grid-column:1/-1;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.rat .bar i{display:block;height:100%;border-radius:6px}
+.rat b{font-size:20px}
+.big{font-size:clamp(22px,3vw,30px);font-weight:600}
+.cl{margin:0;padding-left:1.2em}.cl li{margin:.25em 0}
+</style>
+</head>
+<body class="mat">
+<main>
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>Ley de senos</h1>
+      <p class="lead">¿Cómo sabes a qué distancia está un barco sin salir de la playa? Con SOH CAH TOA solo puedes resolver triángulos que tienen un ángulo de 90°. La ley de senos (hoy) y la ley de cosenos (siguiente clase) sirven para cualquier triángulo. Antes de las fórmulas, juega con uno: arrastra los puntos A, B y C.</p>
+      <div class="ro" id="h-ro"></div>
+      <p class="type" id="h-type"></p>
+      <div class="row" id="h-pre">
+        <button class="btn" data-p="agudo" type="button">Acutángulo</button>
+        <button class="btn" data-p="obtuso" type="button">Obtusángulo</button>
+        <button class="btn" data-p="recto" type="button">Rectángulo</button>
+      </div>
+      <h3 class="sec" style="margin-top:22px">Prueba esto</h3>
+      <ol class="try">
+        <li>Haz el ángulo A muy grande. ¿Qué le pasa al lado a?</li>
+        <li>Intenta que la suma de los ángulos no dé 180°. ¿Puedes?</li>
+        <li>Busca un triángulo con un ángulo de exactamente 90°.</li>
+      </ol>
+    </div>
+    <div class="fig"><svg id="hero" class="drag" viewBox="0 0 600 440" role="img" aria-label="Triángulo con vértices que se pueden arrastrar"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Lo que ya sabes no alcanza</h2>
+    <div class="pair">
+      <div>
+        <div class="fig"><svg id="i-rect" viewBox="0 0 420 290" role="img" aria-label="Triángulo rectángulo con hipotenusa y catetos"></svg></div>
+        <p style="margin-top:12px">En un <b>triángulo rectángulo</b> hay hipotenusa y catetos. Por eso funcionan sen = opuesto / hipotenusa, cos = adyacente / hipotenusa y tan = opuesto / adyacente.</p>
+      </div>
+      <div>
+        <div class="fig"><svg id="i-obl" viewBox="0 0 420 290" role="img" aria-label="Triángulo oblicuángulo sin hipotenusa"></svg></div>
+        <p style="margin-top:12px">Un <b>triángulo oblicuángulo</b> no tiene ningún ángulo de 90°. Sin ángulo recto no hay hipotenusa, y esas razones no se pueden aplicar directamente. Puede ser <b>acutángulo</b> (sus tres ángulos miden menos de 90°) u <b>obtusángulo</b> (uno mide más de 90°).</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in grid2 even">
+    <div>
+      <h2>Cómo se nombra un triángulo</h2>
+      <p>Los vértices y sus ángulos llevan mayúscula: A, B, C. Cada lado lleva la <b>minúscula del ángulo que tiene enfrente</b>: el lado a está frente al ángulo A, el lado b frente a B y el lado c frente a C.</p>
+      <p>Un lado y su ángulo opuesto forman un <b>par</b>. En toda esta clase cada par tiene su color: <b class="ca">a y A</b>, <b class="cb">b y B</b>, <b class="cc">c y C</b>.</p>
+      <div class="row" id="n-btn">
+        <button class="btn" data-f="A" type="button">Par a y A</button>
+        <button class="btn" data-f="B" type="button">Par b y B</button>
+        <button class="btn" data-f="C" type="button">Par c y C</button>
+        <button class="btn" data-f="" type="button">Todos</button>
+      </div>
+      <div class="tip" style="margin-top:18px"><p><b>Regla para revisar tus resultados:</b> el lado más largo siempre está frente al ángulo más grande, y el más corto frente al más pequeño.</p></div>
+    </div>
+    <div class="fig"><svg id="n-fig" viewBox="0 0 520 360" role="img" aria-label="Triángulo con sus pares lado-ángulo"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Qué ley usar según tus datos</h2>
+    <p>Resolver un triángulo es encontrar sus tres lados y sus tres ángulos. Siempre necesitas tres datos, y al menos uno debe ser un lado. En los nombres de cada caso, L significa lado y A significa ángulo, en el orden en que aparecen alrededor del triángulo. Lo que conoces está marcado en color; lo punteado es lo que falta.</p>
+    <div class="cases" id="cases">
+      <div class="case"><svg viewBox="0 0 200 150" data-k="a,b,C"></svg><div><h4>LAL</h4><p>Dos lados y el ángulo que forman entre ellos.</p><span class="law c">Ley de cosenos</span></div></div>
+      <div class="case"><svg viewBox="0 0 200 150" data-k="a,b,c"></svg><div><h4>LLL</h4><p>Los tres lados.</p><span class="law c">Ley de cosenos</span></div></div>
+      <div class="case"><svg viewBox="0 0 200 150" data-k="A,B,c"></svg><div><h4>ALA</h4><p>Dos ángulos y el lado que está entre ellos.</p><span class="law">Ley de senos</span></div></div>
+      <div class="case"><svg viewBox="0 0 200 150" data-k="A,B,a"></svg><div><h4>LAA</h4><p>Dos ángulos y un lado que no está entre ellos.</p><span class="law">Ley de senos</span></div></div>
+      <div class="case"><svg viewBox="0 0 200 150" data-k="a,b,A"></svg><div><h4>LLA</h4><p>Dos lados y un ángulo que no está entre ellos. Cuidado: es el caso ambiguo.</p><span class="law">Ley de senos</span></div></div>
+    </div>
+    <div class="rule sec" style="margin-top:28px">
+      <div class="tip"><p><b>¿Conoces dos ángulos, o un lado con su ángulo opuesto?</b> Tienes (o puedes sacar) un par completo: usa la <b>ley de senos</b>.</p></div>
+      <div class="tip" style="border-color:var(--cc)"><p><b>¿Conoces los tres lados, o dos lados y el ángulo entre ellos?</b> No hay ningún par completo: usa la <b>ley de cosenos</b>.</p></div>
+    </div>
+    <div class="tip sec" style="margin-top:20px;border-color:var(--cb)"><p><b>Antes de calcular:</b> pon tu calculadora en modo grados (DEG; normalmente aparece una D en la pantalla). En modo RAD, sen 30 da −0.988 en lugar de 0.5.</p></div>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar: ley de senos</a></div>
+  </div></div>
+</section>
+
+<!-- ============ DESARROLLO ============ -->
+<section id="desarrollo" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Ley de senos</h2>
+    <div class="formula" aria-label="a sobre seno de A igual a b sobre seno de B igual a c sobre seno de C">
+      <span class="fr ca"><span>a</span><span>sen A</span></span>=<span class="fr cb"><span>b</span><span>sen B</span></span>=<span class="fr cc"><span>c</span><span>sen C</span></span>
+    </div>
+    <p class="lead">En cualquier triángulo, si divides un lado entre el seno del ángulo que tiene enfrente, siempre obtienes el mismo número. Basta con conocer un par completo (un lado y su ángulo opuesto) para encontrar todo lo demás.</p>
+    <div class="grid2 sec" style="margin-top:28px">
+      <div>
+        <h3>Compruébalo tú</h3>
+        <p>Mueve los vértices. Los lados y los ángulos cambian, pero las tres divisiones dan siempre el mismo resultado: las tres barras se mueven juntas.</p>
+        <div class="rat" id="s-rat"></div>
+        <label class="ck"><input type="checkbox" id="s-circ"> Mostrar la circunferencia que pasa por los tres vértices</label>
+        <p class="mut" style="font-size:15px">Dato curioso: ese número común es el diámetro de esa circunferencia (2R). No lo necesitas para el examen.</p>
+      </div>
+      <div class="fig"><svg id="s-lab" class="drag" viewBox="0 0 600 440" role="img" aria-label="Triángulo arrastrable con razones de la ley de senos"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>¿De dónde sale la fórmula?</h2>
+    <p>La idea es convertir el triángulo oblicuángulo en dos triángulos rectángulos, donde SOH CAH TOA sí funciona. Avanza paso a paso o dale a reproducir.</p>
+    <div class="anim" id="ds" data-vb="0 0 600 400" data-l="Deducción de la ley de senos">
+      <ol class="steps">
+        <li><p>Empezamos con un triángulo cualquiera, sin ángulo recto. Así como está, SOH CAH TOA no se puede usar.</p></li>
+        <li><p>Trazamos la <b>altura h</b> desde C hasta el lado c. La altura cae a 90° y parte el triángulo en dos triángulos rectángulos.</p></li>
+        <li><p>En el triángulo de la izquierda, h es el cateto opuesto a A y b es la hipotenusa.</p><div class="eq">sen A = <span class="fr"><span>h</span><span>b</span></span> → h = b · sen A</div></li>
+        <li><p>En el triángulo de la derecha, h es el cateto opuesto a B y a es la hipotenusa.</p><div class="eq">sen B = <span class="fr"><span>h</span><span>a</span></span> → h = a · sen B</div></li>
+        <li><p>Las dos expresiones calculan la misma altura, así que son iguales.</p><div class="eq">b · sen A = a · sen B</div></li>
+        <li><p>Dividimos ambos lados entre sen A · sen B.</p><div class="eq"><span class="fr"><span>a</span><span>sen A</span></span> = <span class="fr"><span>b</span><span>sen B</span></span></div></li>
+        <li><p>Con la altura desde otro vértice, el mismo razonamiento incluye a c. Así nace la ley de senos.</p><div class="eq"><span class="fr"><span>a</span><span>sen A</span></span> = <span class="fr"><span>b</span><span>sen B</span></span> = <span class="fr"><span>c</span><span>sen C</span></span></div></li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 1: dos ángulos y el lado entre ellos (ALA)</h2>
+    <p>En el triángulo ABC, A = 40°, B = 60° y c = 10. Encuentra C, a y b.</p>
+    <div class="wex" id="w1" data-vb="0 0 520 340" data-l="Triángulo del ejemplo 1">
+      <ol class="wsteps">
+          <li>Anota los datos en el dibujo. Conocemos A = 40°, B = 60° y c = 10. Faltan C, a y b.</li>
+          <li>Tercer ángulo: C = 180° − 40° − 60° = <b>80°</b>. Ahora sí hay un par completo: c = 10 con C = 80°.</li>
+          <li>Lado a: <span class="fr"><span>a</span><span>sen 40°</span></span> = <span class="fr"><span>10</span><span>sen 80°</span></span>, así que a = 10 · 0.6428 / 0.9848 = <b>6.53</b>.</li>
+          <li>Lado b: b = 10 · sen 60° / sen 80° = 10 · 0.8660 / 0.9848 = <b>8.79</b>.</li>
+          <li>Revisa: el lado mayor (c = 10) está frente al ángulo mayor (C = 80°) y el menor (a = 6.53) frente al menor (A = 40°). El resultado tiene sentido.</li>
+        </ol>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 2: un problema real</h2>
+    <p>Dos puestos de guardacostas, P y Q, están a 800 m uno del otro sobre la costa. Ven un barco S. Desde P, el ángulo entre la costa y el barco es de 52°; desde Q, de 61°. ¿A qué distancia está el barco del puesto P?</p>
+    <div class="wex" id="w2" data-vb="0 0 520 340" data-l="Barco visto desde dos puestos en la costa">
+      <ol class="wsteps">
+          <li>Modelo: triángulo PQS con P = 52°, Q = 61° y PQ = 800 m. Buscamos PS, que está frente al ángulo Q.</li>
+          <li>Ángulo en el barco: S = 180° − 52° − 61° = <b>67°</b>. Par completo: PQ = 800 m frente a S = 67°.</li>
+          <li><span class="fr"><span>PS</span><span>sen 61°</span></span> = <span class="fr"><span>800</span><span>sen 67°</span></span>, así que PS = 800 · 0.8746 / 0.9205 = <b>760.12 m</b>.</li>
+          <li>Respuesta: el barco está a unos 760 m del puesto P.</li>
+        </ol>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Cuidado: el caso ambiguo (LLA)</h2>
+    <p>Cuando conoces dos lados y un ángulo que no está entre ellos, puede haber dos triángulos, uno o ninguno. Imagina el lado a como un brazo que gira desde C: puede tocar la base en dos puntos, en uno o quedarse corto. Mueve los controles o anima el brazo.</p>
+    <div class="grid2">
+      <div>
+        <div class="sliders">
+          <div><label for="am-A">Ángulo A: <output id="am-Ao"></output></label><input type="range" id="am-A" min="20" max="70" step="1" value="30"></div>
+          <div><label for="am-b">Lado b: <output id="am-bo"></output></label><input type="range" id="am-b" min="4" max="12" step="0.5" value="10"></div>
+          <div><label for="am-a">Lado a: <output id="am-ao"></output></label><input type="range" id="am-a" min="1" max="14" step="0.1" value="6"></div>
+        </div>
+        <p class="msg" id="am-msg"></p>
+        <p id="am-det"></p>
+        <div class="row"><button class="btn pri" id="am-go" type="button">Animar el brazo a</button></div>
+        <h3 class="sec" style="margin-top:24px">Las cuatro posibilidades (h = b · sen A)</h3>
+        <ul class="cl">
+          <li>a &lt; h: <b>ninguno</b>, el brazo no llega a la base.</li>
+          <li>a = h: <b>uno</b>, y es rectángulo.</li>
+          <li>h &lt; a &lt; b: <b>dos</b> triángulos.</li>
+          <li>a ≥ b: <b>uno</b>.</li>
+        </ul>
+        <div class="tip" style="margin-top:14px"><p>La calculadora solo te da el ángulo agudo con sen⁻¹. Si hay dos triángulos, el otro ángulo es 180° menos ese valor.</p></div>
+      </div>
+      <div class="fig"><svg id="am-svg" viewBox="0 0 640 340" role="img" aria-label="Caso ambiguo de la ley de senos"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejercicios de ley de senos</h2>
+    <p>Redondea a dos decimales. Se acepta una diferencia de ±0.5 % por redondeo. Si te atoras, pide una pista antes de ver la solución.</p>
+    <div id="ex"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</section>
+
+<!-- ============ ANÁLISIS ============ -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Primero decides cuántos triángulos existen con los datos que te dan, luego contestas el quiz final y al final queda un resumen para estudiar.</p>
+    <div id="juego"><h3>¿Cuántos triángulos hay?</h3><p>Calcula la altura h = b · sen A y compárala con el lado a. La barra de la derecha muestra el largo de a, a la misma escala.</p></div>
+  </div></div>
+
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas sobre la ley de senos. Ten a la mano tu calculadora en modo DEG.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box">
+        <h3>Ley de senos</h3>
+        <div class="formula chica"><span class="fr ca"><span>a</span><span>sen A</span></span>=<span class="fr cb"><span>b</span><span>sen B</span></span>=<span class="fr cc"><span>c</span><span>sen C</span></span></div>
+        <p>Cuándo: ALA, LAA y LLA. Necesitas un par completo. En LLA revisa si hay dos triángulos.</p>
+      </div>
+      <div class="box">
+        <h3>Caso ambiguo (LLA)</h3>
+        <ul>
+          <li>Primero calcula h = b · sen A.</li>
+          <li>a &lt; h: ningún triángulo. a = h: uno, rectángulo.</li>
+          <li>h &lt; a &lt; b: dos triángulos. a ≥ b: uno.</li>
+          <li>El segundo ángulo es 180° menos el que da la calculadora.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Estrategia en cinco pasos</h3>
+        <ol>
+          <li>Dibuja el triángulo y nombra lados y ángulos.</li>
+          <li>Marca los datos e identifica el caso: LAL, LLL, ALA, LAA o LLA.</li>
+          <li>Busca un par completo. Si conoces dos ángulos, saca el tercero.</li>
+          <li>Sustituye, despeja y calcula sin redondear antes de tiempo.</li>
+          <li>Verifica: los ángulos suman 180° y el lado mayor está frente al ángulo mayor.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3>Errores comunes</h3>
+        <ul>
+          <li>Tener la calculadora en RAD en lugar de DEG.</li>
+          <li>Olvidar que en el caso LLA puede haber un segundo ángulo: 180° menos el que da la calculadora.</li>
+          <li>Usar la ley de senos sin tener un par completo.</li>
+          <li>Emparejar un lado con un ángulo que no está enfrente.</li>
+          <li>Redondear a un decimal en los pasos intermedios.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/geometria.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+const{V,add,sub,mul,len,unit,mid,pts,sn,cs,tn,COL,K3,SD,ENDS}=G;
+A.capitulo('m2');
+
+const{mapP,measure,solve,drawTri,handles,dragLab,rightAt,rmark,arc,fit,figT,acosD,asinD}=G;
+/* ---------- héroe ---------- */
+const U=40;
+const PRE={agudo:{A:V(90,370),B:V(520,370),C:V(250,90)},obtuso:{A:V(60,370),B:V(540,370),C:V(170,250)},recto:{A:V(110,370),B:V(500,370),C:V(110,110)}};
+const hero={svg:$('#hero'),P:{...PRE.agudo}};
+function drawHero(){const{svg,P}=hero;svg.innerHTML='';const g=S('g',{},svg),m=measure(P);
+  drawTri(g,P,{off:30,side:{a:'a = '+f(m.a/U),b:'b = '+f(m.b/U),c:'c = '+f(m.c/U)},ang:{A:f(m.A,1)+'°',B:f(m.B,1)+'°',C:f(m.C,1)+'°'}});
+  rightAt(g,P,m);handles(g,P);
+  $('#h-ro').innerHTML=[['a',m.a/U,'ca'],['b',m.b/U,'cb'],['c',m.c/U,'cc']].map(([k,v,c])=>`<div><small>Lado ${k}</small><b class="${c}">${f(v)}</b></div>`).join('')+[['A',m.A,'ca'],['B',m.B,'cb'],['C',m.C,'cc']].map(([k,v,c])=>`<div><small>Ángulo ${k}</small><b class="${c}">${f(v,1)}°</b></div>`).join('');
+  const mx=Math.max(m.A,m.B,m.C);
+  $('#h-type').textContent=`A + B + C = ${f(m.A+m.B+m.C,0)}°. `+(Math.abs(mx-90)<.5?'Es rectángulo: tiene un ángulo de 90°.':mx>90?'Es oblicuángulo obtusángulo: un ángulo mide más de 90°.':'Es oblicuángulo acutángulo: sus tres ángulos miden menos de 90°.')}
+dragLab(hero.svg,hero.P,drawHero);
+$('#h-pre').onclick=e=>{const b=e.target.closest('[data-p]');if(b){Object.assign(hero.P,PRE[b.dataset.p]);drawHero()}};
+drawHero();
+
+/* ---------- intro: rectángulo vs oblicuángulo ---------- */
+{const g=S('g',{},$('#i-rect')),P={A:V(70,215),B:V(330,215),C:V(330,45)};
+  drawTri(g,P,{side:{a:'opuesto',b:'hipotenusa',c:'adyacente'},off:30,ang:{}});rmark(g,P.B,P.A,P.C,18);
+  T(g,210,282,'catetos e hipotenusa respecto al ángulo A',{class:'txm'});
+  const h=S('g',{},$('#i-obl')),Q={A:V(60,225),B:V(360,225),C:V(150,50)};
+  drawTri(h,Q,{});T(h,210,282,'ningún ángulo de 90°: ¿cuál sería la hipotenusa?',{class:'txm'})}
+
+/* ---------- intro: notación ---------- */
+let nFocus='';
+function drawN(){const svg=$('#n-fig');svg.innerHTML='';const g=S('g',{},svg),P={A:V(70,300),B:V(460,300),C:V(200,70)};
+  drawTri(g,P,{focus:nFocus||null,side:{a:'lado a',b:'lado b',c:'lado c'},ang:{A:'A',B:'B',C:'C'},names:{A:'',B:'',C:''},ad:20});
+  if(nFocus){const K=nFocus,s=K.toLowerCase(),[u,v]=ENDS[s],mm=mid(P[u],P[v]);S('line',{x1:P[K].x,y1:P[K].y,x2:mm.x,y2:mm.y,style:`stroke:${COL[K]};stroke-width:2;stroke-dasharray:4 6`},g);
+    T(g,260,345,`El lado ${s} está frente al ángulo ${K}`,{class:'tx',style:`fill:${COL[K]}`})}}
+$('#n-btn').onclick=e=>{const b=e.target.closest('[data-f]');if(b){nFocus=b.dataset.f;drawN()}};drawN();
+
+G.casos('#cases');
+
+/* ---------- senos: laboratorio ---------- */
+const sl={svg:$('#s-lab'),P:{A:V(80,370),B:V(520,370),C:V(230,100)}};
+function circ(P){const{A,B,C}=P,D=2*(A.x*(B.y-C.y)+B.x*(C.y-A.y)+C.x*(A.y-B.y)),a2=A.x**2+A.y**2,b2=B.x**2+B.y**2,c2=C.x**2+C.y**2;
+  const o=V((a2*(B.y-C.y)+b2*(C.y-A.y)+c2*(A.y-B.y))/D,(a2*(C.x-B.x)+b2*(A.x-C.x)+c2*(B.x-A.x))/D);return{o,r:len(sub(A,o))}}
+function drawS(){const{svg,P}=sl;svg.innerHTML='';const g=S('g',{},svg),m=measure(P);
+  if($('#s-circ').checked){const{o,r}=circ(P);S('circle',{cx:o.x,cy:o.y,r,style:'fill:none;stroke:var(--pri);stroke-width:2;stroke-dasharray:6 6'},g);
+    S('line',{x1:o.x-r,y1:o.y,x2:o.x+r,y2:o.y,style:'stroke:var(--pri);stroke-width:2'},g);S('circle',{cx:o.x,cy:o.y,r:4,style:'fill:var(--pri)'},g);T(g,o.x,o.y-10,'2R = '+f(2*r/U),{class:'al',style:'fill:var(--pri)'})}
+  drawTri(g,P,{off:30,side:{a:'a = '+f(m.a/U),b:'b = '+f(m.b/U),c:'c = '+f(m.c/U)},ang:{A:f(m.A,1)+'°',B:f(m.B,1)+'°',C:f(m.C,1)+'°'}});
+  rightAt(g,P,m);handles(g,P);
+  $('#s-rat').innerHTML=[['a','A','ca'],['b','B','cb'],['c','C','cc']].map(([s,K,c])=>{const k=m[s]/U/sn(m[K]);return`<div class="r"><span><span class="${c}">${s} / sen ${K}</span> = ${f(m[s]/U)} / ${f(sn(m[K]),3)}</span><b class="${c}">${f(k)}</b><div class="bar"><i style="width:${Math.min(100,k/22*100)}%;background:${COL[K]}"></i></div></div>`}).join('')}
+dragLab(sl.svg,sl.P,drawS);$('#s-circ').onchange=drawS;drawS();
+
+/* ---------- deducción ---------- */
+A.animador('#ds',(g,i,nw)=>{const P={A:V(70,330),B:V(530,330),C:V(230,80)},H=V(230,330);
+  if(i>=2)S('polygon',{points:pts(P.A,H,P.C),class:nw(2),style:'fill:var(--ca);fill-opacity:.16'},g);
+  if(i>=3)S('polygon',{points:pts(H,P.B,P.C),class:nw(3),style:'fill:var(--cb);fill-opacity:.16'},g);
+  drawTri(g,P,{noFill:i>=2,side:{a:'a',b:'b',c:'c'},known:i===2?['b','A','c']:i===3?['a','B','c']:null,q:['a','b','c','A','B','C']});
+  if(i>=1){S('line',{x1:230,y1:80,x2:230,y2:330,pathLength:1,class:'draw '+(nw(1)||''),style:'stroke:var(--ink);stroke-width:3.5'},g);rmark(g,H,P.A,P.C,16);T(g,248,220,'h',{class:'vl',style:'fill:var(--ink)'});T(g,230,362,'H',{class:'txm'})}
+  if(i===2)T(g,300,385,'sen A = h / b',{class:'tx',style:'fill:var(--ca)'});
+  if(i===3)T(g,300,385,'sen B = h / a',{class:'tx',style:'fill:var(--cb)'});
+  if(i===4||i===5)T(g,300,385,i===4?'b · sen A = h = a · sen B':'a / sen A = b / sen B',{class:'tx',style:'fill:var(--ink)'});
+  if(i>=6){const d=sub(P.C,P.B),t=((P.A.x-P.B.x)*d.x+(P.A.y-P.B.y)*d.y)/(d.x**2+d.y**2),F=add(P.B,mul(d,t));
+    S('line',{x1:P.A.x,y1:P.A.y,x2:F.x,y2:F.y,pathLength:1,class:'draw nw',style:'stroke:var(--mut);stroke-width:3'},g);rmark(g,F,P.B,P.A,14);T(g,(P.A.x+F.x)/2+18,(P.A.y+F.y)/2+20,'otra altura',{class:'txm'})}});
+
+/* ---------- ejemplos resueltos ---------- */
+{const t=solve({A:40,B:60,c:10});A.ejemplo('#w1',(g,k)=>figT(g,t,{c:'10',A:'40°',B:'60°',C:k>=2?'80°':null,a:k>=3?'6.53':null,b:k>=4?'8.79':null},{q:['a','b','C']}))}
+{const t=solve({A:52,B:61,c:800});A.ejemplo('#w2',(g,k)=>figT(g,t,{c:'800 m',A:'52°',B:'61°',C:k>=2?'67°':null,b:k>=3?'760.12 m':null},{q:['b'],names:{A:'P',B:'Q',C:'S'},
+  under:(g,P)=>{S('rect',{x:0,y:0,width:520,height:P.A.y,style:'fill:var(--ca);opacity:.1'},g);S('line',{x1:0,y1:P.A.y,x2:520,y2:P.A.y,style:'stroke:var(--mut);stroke-width:2'},g);T(g,470,P.A.y+30,'costa',{class:'txm'});T(g,60,40,'mar',{class:'txm'})},
+  over:(g,P)=>{const x=P.C.x,y=P.C.y-6;S('path',{d:`M${x-22} ${y-10}L${x+22} ${y-10}L${x+14} ${y+2}L${x-14} ${y+2}Z`,style:'fill:var(--ink)'},g);S('path',{d:`M${x} ${y-12}L${x} ${y-40}L${x+16} ${y-16}Z`,style:'fill:var(--mut)'},g)}}))}
+
+/* ---------- caso ambiguo ---------- */
+function drawAmb(){const A0=+$('#am-A').value,b=+$('#am-b').value,a=+$('#am-a').value;$('#am-Ao').textContent=A0+'°';$('#am-bo').textContent=nf(b);$('#am-ao').textContent=f(a,1);
+  const svg=$('#am-svg');svg.innerHTML='';const g=S('g',{},svg),s=24,O=V(36,300),toS=p=>V(O.x+p.x*s,O.y-p.y*s),Cm=V(b*cs(A0),b*sn(A0)),h=b*sn(A0),C=toS(Cm);
+  S('line',{x1:O.x,y1:O.y,x2:630,y2:O.y,style:'stroke:var(--mut);stroke-width:2'},g);
+  S('circle',{cx:C.x,cy:C.y,r:a*s,style:'fill:none;stroke:var(--ca);stroke-width:2;stroke-dasharray:5 7;opacity:.8'},g);
+  const F=toS(V(Cm.x,0));S('line',{x1:C.x,y1:C.y,x2:F.x,y2:F.y,style:'stroke:var(--mut);stroke-width:2;stroke-dasharray:4 5'},g);rmark(g,F,O,C,10);T(g,F.x-18,(C.y+F.y)/2,'h',{class:'al',style:'fill:var(--mut)'});
+  const d=a*a-h*h,xs=[];if(d>=-1e-9){const r=Math.sqrt(Math.max(0,d));for(const x of r<.02?[Cm.x]:[Cm.x+r,Cm.x-r])if(x>.05)xs.push(x)}
+  xs.forEach((x,j)=>{const B=toS(V(x,0)),st=j?'stroke-dasharray:9 6;opacity:.9':'';
+    if(j===0)S('polygon',{points:pts(O,B,C),class:'tfill'},g);
+    S('line',{x1:C.x,y1:C.y,x2:B.x,y2:B.y,'stroke-linecap':'round',style:`stroke:var(--ca);stroke-width:5;${st}`},g);
+    S('circle',{cx:B.x,cy:B.y,r:7,style:'fill:var(--cb)'},g);T(g,B.x,B.y+30,xs.length>1?(j?'B₂':'B₁'):'B',{class:'vl',style:'fill:var(--cb)'})});
+  if(xs.length){const far=toS(V(Math.max(...xs),0));S('line',{x1:O.x,y1:O.y,x2:far.x,y2:far.y,style:'stroke:var(--cc);stroke-width:5;stroke-linecap:round'},g)}
+  S('line',{x1:O.x,y1:O.y,x2:C.x,y2:C.y,'stroke-linecap':'round',style:'stroke:var(--cb);stroke-width:5'},g);
+  arc(g,O,V(O.x+10,O.y),C,34,COL.A,false);T(g,O.x+58,O.y-10,A0+'°',{class:'al',style:'fill:var(--ca)'});
+  T(g,O.x-4,O.y+30,'A',{class:'vl',style:'fill:var(--ca)'});T(g,C.x,C.y-16,'C',{class:'vl',style:'fill:var(--cc)'});
+  const mb=mid(O,C);T(g,mb.x-22,mb.y-8,'b',{class:'sl',style:'fill:var(--cb)'});T(g,C.x+a*s*.5+14,C.y+8,'a',{class:'sl',style:'fill:var(--ca)'});
+  let msg,det=`h = b · sen A = ${nf(b)} · sen ${A0}° = ${f(h)}.`;
+  if(a<h-.05)msg='Ningún triángulo: a es más corto que la altura h y el brazo no llega a la base.';
+  else if(Math.abs(a-h)<=.05)msg='Un triángulo, rectángulo en B: a es igual a la altura h.';
+  else if(a<b){const B1=asinD(b*sn(A0)/a);msg='Dos triángulos: el brazo toca la base en B₁ y en B₂.';det+=` sen B = b · sen A / a = ${f(b*sn(A0)/a,4)}. B₁ = ${f(B1)}° (lo que da la calculadora) y B₂ = 180° − ${f(B1)}° = ${f(180-B1)}°.`}
+  else{const B1=asinD(b*sn(A0)/a);msg='Un triángulo: como a ≥ b, el otro corte cae detrás de A.';det+=` B = ${f(B1)}°.`}
+  $('#am-msg').textContent=msg;$('#am-det').textContent=det}
+['am-A','am-b','am-a'].forEach(id=>$('#'+id).oninput=drawAmb);drawAmb();
+$('#am-go').onclick=()=>{const el=$('#am-a');if(RM){el.value=6;drawAmb();return}const t0=performance.now(),D=7000;
+  const st=n=>{const p=Math.min(1,(n-t0)/D);el.value=(1.5+12*(p<.5?p*2:2-p*2)).toFixed(1);drawAmb();if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+
+/* ---------- ejercicios ---------- */
+A.ejercicios('#ex',[{given:{A:45,B:70,a:12},ask:'b'},{given:{A:38,C:100,b:15},ask:'a'},{given:{B:27,C:118,c:20},ask:'b'},{given:{A:55,a:14,b:10},ask:'B'},
+  {given:{A:48,B:71,c:30},ask:'b',unit:'m',names:{A:'Ana',B:'Beto',C:'Dron'},ctx:'Ana y Beto están a 30 m uno del otro y miran un dron que vuela entre los dos. Ana lo ve con un ángulo de 48° respecto al suelo y Beto con uno de 71°. ¿A qué distancia está el dron de Ana? (En el dibujo es el lado b.)'}].map(G.exTri),()=>G.randTri('s'));
+
+/* ---------- juego: ¿cuántos triángulos hay? ---------- */
+A.juego('#juego',()=>{const c=ri(0,2),A0=pick([30,35,40,45,50,55]),b=ri(8,14),h=b*sn(A0);
+  const a=Math.round(10*(c===0?h*(.6+.28*Math.random()):c===1?b*(1.05+.2*Math.random()):h+(b-h)*(.25+.5*Math.random())))/10;
+  return{txt:`Datos: A = ${A0}°, b = ${b} y a = ${f(a,1)}. ¿Cuántos triángulos cumplen?`,ops:['Ninguno','Uno','Dos'],c,
+    why:`h = ${b} · sen ${A0}° = ${f(h)}. `+(c===0?`Como a = ${f(a,1)} es menor que h, el lado a no llega a la base.`:c===1?`Como a = ${f(a,1)} es mayor o igual que b = ${b}, solo hay un triángulo.`:`Como ${f(h)} &lt; ${f(a,1)} &lt; ${b} (h &lt; a &lt; b), el lado a toca la base en dos puntos.`),
+    draw:g=>{const s=17,O=V(50,290),C=V(O.x+b*cs(A0)*s,O.y-h*s),F=V(C.x,O.y);
+      S('line',{x1:O.x,y1:O.y,x2:430,y2:O.y,style:'stroke:var(--cc);stroke-width:4;stroke-dasharray:8 7'},g);
+      S('line',{x1:C.x,y1:C.y,x2:F.x,y2:F.y,style:'stroke:var(--mut);stroke-width:2;stroke-dasharray:4 5'},g);rmark(g,F,O,C,12);T(g,F.x+16,(C.y+F.y)/2+6,'h',{class:'al',style:'fill:var(--mut)'});
+      S('line',{x1:O.x,y1:O.y,x2:C.x,y2:C.y,'stroke-linecap':'round',style:'stroke:var(--cb);stroke-width:5'},g);arc(g,O,V(O.x+10,O.y),C,34,COL.A);
+      T(g,O.x+60,O.y-10,A0+'°',{class:'al',style:'fill:var(--ca)'});T(g,O.x-8,O.y+30,'A',{class:'vl',style:'fill:var(--ca)'});T(g,C.x,C.y-14,'C',{class:'vl',style:'fill:var(--cc)'});
+      const m=mid(O,C);T(g,m.x-30,m.y-8,'b = '+b,{class:'sl',style:'fill:var(--cb)'});
+      const y2=Math.max(20,O.y-a*s);S('line',{x1:470,y1:O.y,x2:470,y2,'stroke-linecap':'round',style:'stroke:var(--ca);stroke-width:8'},g);T(g,470,O.y+30,'a = '+f(a,1),{class:'sl',style:'fill:var(--ca)'})}}},{otro:'Otros datos',l:'Lado b, ángulo A y altura h; a la derecha, el largo del lado a'});
+
+/* ---------- quiz ---------- */
+A.quiz('m2',[
+ {q:'¿Qué necesitas tener para poder usar la ley de senos?',o:['Un ángulo de 90°','Un par completo: un lado y su ángulo opuesto','Los tres lados','Dos lados y el ángulo entre ellos'],c:1,e:'La ley de senos compara pares lado-ángulo opuesto. Si no tienes un par completo (o no lo puedes sacar), no puedes empezar con ella.'},
+ {q:'En cualquier triángulo, el lado más largo siempre está frente a…',o:['el ángulo más pequeño','el ángulo más grande','un ángulo de 90°','depende del triángulo'],c:1,e:'Siempre: a mayor ángulo, mayor lado opuesto. Sirve para revisar tus resultados.'},
+ {q:'En un triángulo, A = 35°, B = 80° y c = 14. ¿Qué conviene calcular primero?',o:['El lado a con la ley de cosenos','El ángulo C = 65°','El lado b con Pitágoras','El ángulo C = 115°'],c:1,e:'C = 180° − 35° − 80° = 65°. Así tienes el par completo c = 14 con C = 65° y ya puedes usar la ley de senos.'},
+ {q:'A = 30°, B = 45° y a = 10. ¿Cuánto mide b?',o:['7.07','14.14','12.25','8.66'],c:1,e:'b = a · sen B / sen A = 10 · 0.7071 / 0.5 = 14.14.'},
+ {q:'A = 50°, C = 70° y c = 20. ¿Cuánto mide a?',o:['16.30','24.53','14.28','17.32'],c:0,e:'El par completo es c = 20 con C = 70°. a = 20 · sen 50° / sen 70° = 20 · 0.7660 / 0.9397 = 16.30. El 24.53 sale si inviertes la división.'},
+ {q:'A = 100°, a = 15 y b = 9. ¿Cuánto mide B?',o:['143.78°','36.22°','53.78°','60.00°'],c:1,e:'sen B = 9 · sen 100° / 15 = 0.5909, así que B = 36.22°. El otro valor, 143.78°, no cabe: sumado con 100° ya pasa de 180°.'},
+ {q:'En la deducción trazamos la altura h desde C. En un triángulo rectángulo sale h = b · sen A. ¿Y en el otro?',o:['h = a · sen B','h = a · cos B','h = c · sen C','h = b · sen C'],c:0,e:'En el segundo triángulo rectángulo, h es el cateto opuesto a B y a es la hipotenusa: h = a · sen B. Al igualar las dos expresiones nace la ley.'},
+ {q:'A = 30°, b = 10 y a = 7. ¿Cuántos triángulos cumplen esos datos?',o:['Ninguno','Uno','Dos','Infinitos'],c:2,e:'Es LLA. La altura es h = 10 · sen 30° = 5. Como 5 < 7 < 10 (h < a < b), el lado a toca la base en dos puntos: hay dos triángulos.'},
+ {q:'A = 40°, b = 12 y a = 6. ¿Cuántos triángulos cumplen esos datos?',o:['Ninguno','Uno','Dos','Infinitos'],c:0,e:'La altura es h = 12 · sen 40° = 7.71. Como a = 6 es menor que h, el lado a no alcanza la base: no existe ese triángulo.'},
+ {q:'Dos personas en un camino recto, a 500 m una de la otra, ven un globo entre ellas con ángulos de 40° y 65°. ¿A qué distancia está el globo de la persona que lo ve a 40°?',o:['332.73 m','469.14 m','500.00 m','250.00 m'],c:1,e:'El ángulo en el globo es 180° − 40° − 65° = 75°. La distancia buscada está frente al ángulo de 65°: 500 · sen 65° / sen 75° = 500 · 0.9063 / 0.9659 = 469.14 m.'}],
+ ['Excelente: dominas la ley de senos.','Muy bien. Repasa las preguntas que fallaste.','Vas bien, pero conviene repasar el desarrollo y volver a intentarlo.','Vale la pena repasar el desarrollo y repetir los ejercicios.']);
+}
+</script>
+</body>
+</html>

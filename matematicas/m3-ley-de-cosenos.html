@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>M3. Ley de cosenos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.cases{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1150px){.cases{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.case{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.case svg{width:130px;height:auto;display:block}.case h4{margin:0;font-size:20px}.case p{margin:.1em 0;font-size:15px}
+.law{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:500;color:var(--bg);background:var(--pri)}.law.c{background:var(--cc)}
+.forms{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);margin:10px 0 16px}@media(min-width:900px){.forms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.forms div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:19px;font-weight:500}
+.nl{position:relative;height:74px;margin:10px 0 4px}
+.nl .tr{position:absolute;left:0;right:0;top:30px;height:14px;border-radius:7px;background:var(--soft)}
+.nl .bs{position:absolute;top:30px;height:14px;border-radius:7px;background:var(--mut);opacity:.45}
+.nl .co{position:absolute;top:30px;height:14px;border-radius:7px}
+.nl .mk{position:absolute;top:22px;width:4px;height:30px;margin-left:-2px;border-radius:2px;background:var(--cc)}
+.nl span{position:absolute;font-size:14px;white-space:nowrap;transform:translateX(-50%)}
+</style>
+</head>
+<body class="mat">
+<main>
+<!-- ============ INTRODUCCIÓN ============ -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>Ley de cosenos</h1>
+      <p class="lead">Quieres saber cuánto mide un lago de lado a lado, pero no puedes cruzarlo. Desde la orilla sí puedes medir la distancia a cada extremo y el ángulo entre las dos. ¿Alcanza con eso?</p>
+      <p>Intenta con la ley de senos: necesitas un <b>par completo</b>, un lado con su ángulo opuesto. Aquí el ángulo que conoces está <b>entre</b> los dos lados, y el lado que tiene enfrente es justo el que buscas. No hay par. Hace falta otra ley.</p>
+      <div class="tip"><p><b>Lo que ya sabes:</b> el teorema de Pitágoras, cómo nombrar un triángulo (el lado <b class="ca">a</b> está frente al ángulo <b class="ca">A</b>, <b class="cb">b</b> frente a <b class="cb">B</b>, <b class="cc">c</b> frente a <b class="cc">C</b>) y la ley de senos.</p></div>
+      <p><b>Lo que vas a aprender:</b> de dónde sale la ley de cosenos, cómo usarla en los casos LAL y LLL, y cómo decidir qué ley conviene.</p>
+    </div>
+    <div class="fig"><svg id="i-lago" viewBox="0 0 520 380" role="img" aria-label="Lago visto desde un punto P con dos distancias y un ángulo"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in grid2 even">
+    <div>
+      <h2>Elige tres datos</h2>
+      <p>Toca tres datos que conozcas del triángulo. Te digo qué caso es y con qué ley se empieza.</p>
+      <div class="row" id="d-btn"></div>
+      <p class="msg" id="d-msg" aria-live="polite"></p>
+    </div>
+    <div class="fig"><svg id="d-svg" viewBox="0 0 520 320" role="img" aria-label="Triángulo con los datos elegidos en color"></svg></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Repaso: qué ley usar según tus datos</h2>
+    <p>L significa lado y A significa ángulo, en el orden en que aparecen alrededor del triángulo.</p>
+    <div class="cases" id="cases">
+      <div class="case"><svg viewBox="0 0 200 150" data-k="a,b,C"></svg><div><h4>LAL</h4><p>Dos lados y el ángulo que forman entre ellos.</p><span class="law c">Ley de cosenos</span></div></div>
+      <div class="case"><svg viewBox="0 0 200 150" data-k="a,b,c"></svg><div><h4>LLL</h4><p>Los tres lados.</p><span class="law c">Ley de cosenos</span></div></div>
+      <div class="case"><svg viewBox="0 0 200 150" data-k="A,B,c"></svg><div><h4>ALA</h4><p>Dos ángulos y el lado que está entre ellos.</p><span class="law">Ley de senos</span></div></div>
+      <div class="case"><svg viewBox="0 0 200 150" data-k="A,B,a"></svg><div><h4>LAA</h4><p>Dos ángulos y un lado que no está entre ellos.</p><span class="law">Ley de senos</span></div></div>
+      <div class="case"><svg viewBox="0 0 200 150" data-k="a,b,A"></svg><div><h4>LLA</h4><p>Dos lados y un ángulo que no está entre ellos. Cuidado: es el caso ambiguo.</p><span class="law">Ley de senos</span></div></div>
+    </div>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar: ley de cosenos</a></div>
+  </div></div>
+</section>
+
+<!-- ============ DESARROLLO ============ -->
+<section id="desarrollo" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Ley de cosenos</h2>
+    <div class="formula" aria-label="c cuadrada igual a a cuadrada más b cuadrada menos 2 a b coseno de C"><span class="cc">c²</span> = a² + b² − 2ab · cos <span class="cc">C</span></div>
+    <p class="lead">Es el teorema de Pitágoras con un término de corrección, −2ab · cos C, que ajusta el resultado cuando el ángulo C no mide 90°. Sirve cuando no tienes ningún par completo: con tres lados, o con dos lados y el ángulo entre ellos.</p>
+    <div class="forms">
+      <div><span class="ca">a²</span> = b² + c² − 2bc · cos <span class="ca">A</span></div>
+      <div><span class="cb">b²</span> = a² + c² − 2ac · cos <span class="cb">B</span></div>
+      <div><span class="cc">c²</span> = a² + b² − 2ab · cos <span class="cc">C</span></div>
+    </div>
+    <p>El patrón: el lado que buscas va solo a la izquierda, y el ángulo del coseno es su ángulo opuesto (su pareja de color).</p>
+  </div></div>
+
+  <div class="band"><div class="in grid2 figfirst">
+    <div>
+      <h2>La bisagra</h2>
+      <p>Fija dos lados, a y b, y abre o cierra el ángulo C entre ellos, como una bisagra. El tercer lado c cambia. Los cuadrados muestran a², b² y c² como áreas, igual que en Pitágoras.</p>
+      <div class="sliders">
+        <div><label for="hg-a">Lado a: <output id="hg-ao"></output></label><input type="range" id="hg-a" min="2" max="10" step="0.5" value="6"></div>
+        <div><label for="hg-b">Lado b: <output id="hg-bo"></output></label><input type="range" id="hg-b" min="2" max="10" step="0.5" value="8"></div>
+        <div><label for="hg-C">Ángulo C: <output id="hg-Co"></output></label><input type="range" id="hg-C" min="10" max="170" step="1" value="60"></div>
+      </div>
+      <div class="row"><label class="ck"><input type="checkbox" id="hg-sq" checked> Mostrar cuadrados</label><button class="btn" id="hg-90" type="button">C = 90°</button><button class="btn pri" id="hg-go" type="button">Abrir y cerrar</button></div>
+      <div class="nl" id="hg-nl" aria-hidden="true"></div>
+      <div class="calc" id="hg-calc"></div>
+      <p class="msg" id="hg-msg"></p>
+    </div>
+    <div class="fig"><svg id="hg-svg" viewBox="0 0 640 480" role="img" aria-label="Bisagra de la ley de cosenos con cuadrados sobre los lados"></svg></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>¿De dónde sale la fórmula?</h2>
+    <p>Ponemos el triángulo en el plano cartesiano y usamos la distancia entre dos puntos.</p>
+    <div class="tip"><p><b>Recordatorio:</b> la distancia entre dos puntos es Pitágoras. Restas las x, restas las y, elevas cada resta al cuadrado y sumas: d² = (x₂ − x₁)² + (y₂ − y₁)². La veremos a detalle en el capítulo M4.</p></div>
+    <div class="anim" id="dc" data-vb="0 0 600 400" data-l="Deducción de la ley de cosenos">
+      <ol class="steps">
+        <li><p>Colocamos el vértice C en el origen (0, 0) y el lado a sobre el eje x. Así, B queda en (a, 0).</p></li>
+        <li><p>A está a una distancia b de C y forma el ángulo C con el eje x. Como en un triángulo rectángulo: adyacente = hipotenusa · cos y opuesto = hipotenusa · sen.</p><div class="eq">A = (b · cos C, b · sen C)</div></li>
+        <li><p>El lado c es la distancia entre A y B.</p><div class="eq">c² = (b · cos C − a)² + (b · sen C − 0)²</div></li>
+        <li><p>Desarrollamos los cuadrados.</p><div class="eq">c² = b²cos²C − 2ab · cos C + a² + b²sen²C</div></li>
+        <li><p>Agrupamos lo que tiene b². Además, sen²C + cos²C = 1 siempre (es Pitágoras en el círculo unitario).</p><div class="eq">c² = a² + b²(sen²C + cos²C) − 2ab · cos C</div></li>
+        <li><p>Resultado. Si C = 90°, cos 90° = 0 y vuelve a ser Pitágoras.</p><div class="eq">c² = a² + b² − 2ab · cos C</div></li>
+      </ol>
+    </div>
+    <div class="box sec" style="margin-top:28px">
+      <h3>Para encontrar un ángulo, despeja el coseno</h3>
+      <div class="formula" style="font-size:clamp(22px,3vw,32px)">cos C = <span class="fr"><span>a² + b² − c²</span><span>2ab</span></span></div>
+      <p style="margin:0">Úsala cuando conoces los tres lados. Si cos C sale negativo, el ángulo es obtuso (mayor de 90°). Con el coseno no hay caso ambiguo, porque cada valor da un solo ángulo entre 0° y 180°.</p>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 1: dos lados y el ángulo entre ellos (LAL)</h2>
+    <p>En el triángulo ABC, a = 8, b = 11 y C = 50°. Resuelve el triángulo.</p>
+    <div class="wex" id="w3" data-vb="0 0 520 340" data-l="Triángulo del ejemplo LAL">
+      <ol class="wsteps">
+          <li>No hay par completo y C está entre a y b: caso LAL, ley de cosenos.</li>
+          <li>c² = 8² + 11² − 2(8)(11) · cos 50° = 64 + 121 − 176(0.6428) = 185 − 113.13 = <b>71.87</b>.</li>
+          <li>c = √71.87 = <b>8.48</b>.</li>
+          <li>Ángulo A con el coseno despejado, usando c sin redondear (8.4776): cos A = (11² + c² − 8²) / (2 · 11 · c) = 128.87 / 186.51 = 0.6910, así que A = <b>46.29°</b>.</li>
+          <li>B = 180° − 50° − 46.29° = <b>83.71°</b>.</li>
+          <li>Revisa: el lado mayor (b = 11) está frente al ángulo mayor (B = 83.71°).</li>
+        </ol>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 2: los tres lados (LLL)</h2>
+    <p>Un triángulo tiene lados a = 7, b = 9 y c = 12. Encuentra sus tres ángulos.</p>
+    <div class="wex" id="w4" data-vb="0 0 520 340" data-l="Triángulo del ejemplo LLL">
+      <ol class="wsteps">
+          <li>Empieza por el ángulo mayor, el que está frente al lado mayor (c = 12). Así sabes de inmediato si el triángulo es obtusángulo.</li>
+          <li>cos C = (7² + 9² − 12²) / (2 · 7 · 9) = (49 + 81 − 144) / 126 = −14 / 126 = −0.1111.</li>
+          <li>C = cos⁻¹(−0.1111) = <b>96.38°</b>. El coseno salió negativo: el ángulo es obtuso.</li>
+          <li>cos A = (9² + 12² − 7²) / (2 · 9 · 12) = 176 / 216 = 0.8148, así que A = <b>35.43°</b>.</li>
+          <li>B = 180° − 96.38° − 35.43° = <b>48.19°</b>.</li>
+        </ol>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 3: el ancho de un lago</h2>
+    <p>Para medir un lago, una topógrafa se para en un punto P. Mide 120 m hasta un extremo del lago (A) y 150 m hasta el otro (B). El ángulo entre las dos visuales es de 70°. ¿Qué tan ancho es el lago?</p>
+    <div class="wex" id="w5" data-vb="0 0 520 340" data-l="Medición del ancho de un lago">
+      <ol class="wsteps">
+          <li>Modelo: conocemos PA = 120 m, PB = 150 m y el ángulo P = 70°, que está entre ellos. Caso LAL: ley de cosenos.</li>
+          <li>AB² = 120² + 150² − 2(120)(150) · cos 70° = 14 400 + 22 500 − 36 000(0.3420) = 36 900 − 12 312.73 = 24 587.27.</li>
+          <li>AB = √24 587.27 = <b>156.80 m</b>.</li>
+          <li>Respuesta: el lago mide unos 157 m de ancho entre A y B.</li>
+        </ol>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejercicios de ley de cosenos</h2>
+    <p>Redondea a dos decimales. Se acepta una diferencia de ±0.5 % por redondeo.</p>
+    <div id="ex"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</section>
+
+<!-- ============ ANÁLISIS ============ -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Aquí compruebas si de verdad lo entendiste. Primero eliges la ley correcta en varios triángulos, luego contestas el quiz final y al final queda un resumen para estudiar.</p>
+    <div id="juego"><h3>¿Qué ley uso?</h3></div>
+  </div></div>
+
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas sobre la ley de cosenos. Ten a la mano tu calculadora en modo DEG.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box">
+        <h3>Ley de senos</h3>
+        <div class="formula chica"><span class="fr"><span>a</span><span>sen A</span></span>=<span class="fr"><span>b</span><span>sen B</span></span>=<span class="fr"><span>c</span><span>sen C</span></span></div>
+        <p>Cuándo: ALA, LAA y LLA. Necesitas un par completo. En LLA revisa si hay dos triángulos.</p>
+      </div>
+      <div class="box">
+        <h3>Ley de cosenos</h3>
+        <div class="formula chica">c² = a² + b² − 2ab · cos C</div>
+        <p>Cuándo: LAL y LLL. Para un ángulo: cos C = (a² + b² − c²) / 2ab.</p>
+      </div>
+      <div class="box">
+        <h3>Estrategia en cinco pasos</h3>
+        <ol >
+          <li>Dibuja el triángulo y nombra lados y ángulos.</li>
+          <li>Marca los datos e identifica el caso: LAL, LLL, ALA, LAA o LLA.</li>
+          <li>Elige la ley: con un par completo, senos; sin par completo, cosenos.</li>
+          <li>Sustituye, despeja y calcula sin redondear antes de tiempo.</li>
+          <li>Verifica: los ángulos suman 180° y el lado mayor está frente al ángulo mayor.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3>Errores comunes</h3>
+        <ul >
+          <li>Tener la calculadora en RAD en lugar de DEG.</li>
+          <li>Restar a² + b² − 2ab y después multiplicar por cos C. Primero se calcula 2ab · cos C completo.</li>
+          <li>Olvidar que en el caso LLA puede haber un segundo ángulo: 180° menos el que da la calculadora.</li>
+          <li>Usar la ley de senos sin tener un par completo.</li>
+          <li>Redondear a un decimal en los pasos intermedios.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/geometria.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+const{V,add,sub,mul,len,unit,mid,pts,sn,cs,tn,COL,K3,SD,ENDS}=G;
+A.capitulo('m3');
+
+const{mapP,measure,solve,drawTri,handles,dragLab,rightAt,rmark,arc,fit,figT,acosD,asinD}=G;
+/* ---------- intro: lago ---------- */
+{const g=limpia($('#i-lago')),P=V(260,335),Q1=V(90,110),Q2=V(440,90);
+  S('ellipse',{cx:265,cy:95,rx:190,ry:68,style:'fill:var(--ca);opacity:.18'},g);T(g,265,62,'lago',{class:'txm'});
+  arc(g,P,Q1,Q2,44,COL.C);
+  for(const[q,c,t,dx]of[[Q1,'var(--cb)','120 m',-34],[Q2,'var(--ca)','150 m',38]]){S('line',{x1:P.x,y1:P.y,x2:q.x,y2:q.y,'stroke-linecap':'round',style:`stroke:${c};stroke-width:5`},g);const m=mid(P,q);T(g,m.x+dx,m.y+16,t,{class:'sl',style:`fill:${c}`})}
+  S('line',{x1:Q1.x,y1:Q1.y,x2:Q2.x,y2:Q2.y,style:'stroke:var(--cc);stroke-width:4;stroke-dasharray:9 8'},g);T(g,265,130,'¿cuánto mide?',{class:'sl',style:'fill:var(--cc)'});
+  T(g,262,272,'70°',{class:'al',style:'fill:var(--cc)'});for(const[q,t,dy]of[[P,'P',34],[Q1,'A',-12],[Q2,'B',-12]])T(g,q.x,q.y+dy,t,{class:'vl',style:'fill:var(--ink)'})}
+
+/* ---------- intro: elige tres datos ---------- */
+{let on=['a','b','C'];const P={A:V(70,270),B:V(450,270),C:V(190,60)},KS=['a','b','c','A','B','C'];
+  $('#d-btn').innerHTML=KS.map(k=>`<button class="btn" data-k="${k}" type="button">${k===k.toUpperCase()?'Ángulo':'Lado'} ${k}</button>`).join('');
+  const draw=()=>{const g=limpia($('#d-svg'));drawTri(g,P,{known:on,side:{a:on.includes('a')?'a':'',b:on.includes('b')?'b':'',c:on.includes('c')?'c':''}});
+    $$('#d-btn .btn').forEach(b=>b.classList.toggle('on',on.includes(b.dataset.k)));
+    const L=on.filter(k=>k===k.toLowerCase()),N=on.filter(k=>k===k.toUpperCase());let t;
+    if(on.length<3)t=`Llevas ${on.length} de 3 datos.`;
+    else if(L.length===3)t='Caso LLL: los tres lados. No hay ningún ángulo, así que no hay par. Ley de cosenos.';
+    else if(N.length===3)t='Tres ángulos no bastan: hay triángulos de todos los tamaños con esos ángulos. Falta al menos un lado.';
+    else if(N.length===2){const i=N.includes(L[0].toUpperCase());t=i?'Caso LAA: ya tienes un par completo. Ley de senos.':'Caso ALA: sacas el tercer ángulo y completas un par. Ley de senos.'}
+    else t=L.includes(N[0].toLowerCase())?'Caso LLA: hay un par completo. Ley de senos, con cuidado porque es el caso ambiguo.':'Caso LAL: el ángulo está entre los dos lados y no hay par. Ley de cosenos.';
+    $('#d-msg').textContent=t};
+  $('#d-btn').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;on=on.includes(k)?on.filter(x=>x!==k):on.length<3?[...on,k]:[k];draw()};draw()}
+G.casos('#cases');
+
+/* ---------- bisagra ---------- */
+function sqr(P,s){const[u,v]=ENDS[s],th=K3.find(k=>k!==u&&k!==v),d=sub(P[v],P[u]);let n=V(-d.y,d.x);if(n.x*(P[th].x-P[u].x)+n.y*(P[th].y-P[u].y)>0)n=mul(n,-1);return[P[u],P[v],add(P[v],n),add(P[u],n)]}
+const hP=(a,b,C)=>({C:V(0,0),B:V(a,0),A:V(b*cs(C),b*sn(C))});
+function drawHg(){const a=+$('#hg-a').value,b=+$('#hg-b').value,C=+$('#hg-C').value,sq=$('#hg-sq').checked;$('#hg-ao').textContent=nf(a);$('#hg-bo').textContent=nf(b);$('#hg-Co').textContent=C+'°';
+  const ptsOf=x=>{const Q=hP(a,b,x),o=[Q.A,Q.B,Q.C];if(sq)for(const s of SD)o.push(...sqr(Q,s));else o.push(V(0,b));return o};
+  let sc=1e9;for(let x=10;x<=170;x+=5)sc=Math.min(sc,fit(ptsOf(x),640,480,30).s);
+  const cur=ptsOf(C),xs=cur.map(p=>p.x),ys=cur.map(p=>p.y),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,m=p=>V(320+(p.x-cx)*sc,240-(p.y-cy)*sc),M=hP(a,b,C),P=mapP(M,m),svg=$('#hg-svg');svg.innerHTML='';const g=S('g',{},svg),c=Math.sqrt(a*a+b*b-2*a*b*cs(C));
+  if(sq)for(const s of SD){const K=s.toUpperCase(),q=sqr(M,s).map(m),ce=mul(add(q[0],q[2]),.5),v=s==='a'?a:s==='b'?b:c;
+    S('polygon',{points:pts(...q),style:`fill:${COL[K]};fill-opacity:.12;stroke:${COL[K]};stroke-opacity:.5;stroke-width:1.5`},g);T(g,ce.x,ce.y+6,`${s}² = ${s==='c'?f(v*v):nf(v*v)}`,{class:'al',style:`fill:${COL[K]}`})}
+  else if(Math.abs(C-90)>.5){const G=m(V(0,b));S('line',{x1:P.C.x,y1:P.C.y,x2:G.x,y2:G.y,style:'stroke:var(--mut);stroke-width:2;stroke-dasharray:6 6'},g);S('line',{x1:G.x,y1:G.y,x2:P.B.x,y2:P.B.y,style:'stroke:var(--mut);stroke-width:2;stroke-dasharray:6 6'},g);T(g,G.x+8,G.y-12,'si C = 90°',{class:'txm'})}
+  drawTri(g,P,{known:['a','b','c','C'],side:sq?{}:{a:'a = '+nf(a),b:'b = '+nf(b),c:'c = '+f(c)},ang:{C:C+'°'},r:30});
+  if(C===90)rmark(g,P.C,P.A,P.B,16);
+  const s2=a*a+b*b,cr=-2*a*b*cs(C),c2=c*c,mx=(a+b)**2,pc=v=>Math.max(0,Math.min(100,v/mx*100)),lo=Math.min(s2,c2),hi=Math.max(s2,c2);
+  $('#hg-nl').innerHTML=`<div class="tr"></div><div class="bs" style="left:0;width:${pc(s2)}%"></div><div class="co" style="left:${pc(lo)}%;width:${pc(hi)-pc(lo)}%;background:${cr<0?'var(--bad)':'var(--ok)'}"></div><div class="mk" style="left:${pc(c2)}%"></div><span style="left:${Math.min(85,Math.max(12,pc(s2)))}%;top:0">a² + b² = ${nf(s2)}</span><span style="left:${Math.min(88,Math.max(8,pc(c2)))}%;top:54px;color:var(--cc);font-weight:600">c² = ${f(c2)}</span>`;
+  const sg=cr<0?'−':'+';
+  $('#hg-calc').innerHTML=`c² = ${nf(a)}² + ${nf(b)}² − 2(${nf(a)})(${nf(b)}) · cos ${C}°<br>c² = ${nf(s2)} − ${nf(2*a*b)}(${f(cs(C),4)}) = ${nf(s2)} ${sg} ${f(Math.abs(cr))} = <b>${f(c2)}</b><br>c = √${f(c2)} = <b class="cc">${f(c)}</b>`;
+  $('#hg-msg').textContent=C===90?'C = 90°: cos 90° = 0, el término extra desaparece y queda Pitágoras: c² = a² + b².':C<90?'C es agudo: cos C es positivo y se resta. El lado c queda más corto que en Pitágoras (barra roja).':'C es obtuso: cos C es negativo y menos por menos suma. El lado c queda más largo que en Pitágoras (barra verde).'}
+['hg-a','hg-b','hg-C'].forEach(id=>$('#'+id).oninput=drawHg);$('#hg-sq').onchange=drawHg;$('#hg-90').onclick=()=>{$('#hg-C').value=90;drawHg()};
+$('#hg-go').onclick=()=>{const el=$('#hg-C');if(RM){el.value=120;drawHg();return}const t0=performance.now(),D=6500;const st=n=>{const p=Math.min(1,(n-t0)/D);el.value=Math.round(90-75*Math.cos(p*2*Math.PI));drawHg();if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+drawHg();
+
+/* ---------- deducción ---------- */
+A.animador('#dc',(g,i,nw)=>{const s=44,O=V(80,330),a=9,b=6,C=55,P={C:O,B:V(O.x+a*s,O.y),A:V(O.x+b*s*cs(C),O.y-b*s*sn(C))},Fx=V(P.A.x,O.y);
+  S('line',{x1:30,y1:O.y,x2:580,y2:O.y,style:'stroke:var(--mut);stroke-width:1.5'},g);S('line',{x1:O.x,y1:385,x2:O.x,y2:20,style:'stroke:var(--mut);stroke-width:1.5'},g);
+  T(g,572,O.y-10,'x',{class:'txm'});T(g,O.x+14,30,'y',{class:'txm'});
+  drawTri(g,P,{side:{a:'a',b:'b',c:i>=2?'':'c'},known:['a','b','c','C'],ang:{C:'C'},nd:26});
+  T(g,O.x+4,O.y+40,'(0, 0)',{class:'txm'});T(g,P.B.x,O.y+40,'(a, 0)',{class:'txm'});
+  if(i>=1){S('line',{x1:P.A.x,y1:P.A.y,x2:Fx.x,y2:Fx.y,class:nw(1),style:'stroke:var(--cb);stroke-width:2.5;stroke-dasharray:6 6'},g);
+    S('line',{x1:O.x,y1:O.y+1,x2:Fx.x,y2:O.y+1,class:nw(1),style:'stroke:var(--cb);stroke-width:7;opacity:.35'},g);
+    T(g,(O.x+Fx.x)/2+6,O.y+22,'b · cos C',{class:'al',style:'fill:var(--cb)'});T(g,Fx.x+52,(P.A.y+O.y)/2+20,'b · sen C',{class:'al',style:'fill:var(--cb)'});
+    T(g,P.A.x,P.A.y-36,'(b · cos C, b · sen C)',{class:'tx',style:'fill:var(--cb)'});rmark(g,Fx,P.A,P.B,12)}
+  if(i>=2){S('line',{x1:P.A.x,y1:P.A.y,x2:P.B.x,y2:P.B.y,pathLength:1,class:'draw '+(nw(2)||''),style:'stroke:var(--cc);stroke-width:9;stroke-linecap:round;opacity:.55'},g);const mm=mid(P.A,P.B);T(g,mm.x+70,mm.y-8,'c = distancia AB',{class:'al',style:'fill:var(--cc)'})}
+  if(i>=5)T(g,330,385,'c² = a² + b² − 2ab · cos C',{class:'tx nw',style:'fill:var(--cc);font-weight:600'})});
+
+/* ---------- ejemplos resueltos ---------- */
+{const t=solve({a:8,b:11,C:50});A.ejemplo('#w3',(g,k)=>figT(g,t,{a:'8',b:'11',C:'50°',c:k>=3?'8.48':null,A:k>=4?'46.29°':null,B:k>=5?'83.71°':null},{q:['c','A','B']}))}
+{const t=solve({a:7,b:9,c:12});A.ejemplo('#w4',(g,k)=>figT(g,t,{a:'7',b:'9',c:'12',C:k>=3?'96.38°':null,A:k>=4?'35.43°':null,B:k>=5?'48.19°':null},{q:['A','B','C']}))}
+{const t=solve({a:150,b:120,C:70});A.ejemplo('#w5',(g,k)=>figT(g,t,{a:'150 m',b:'120 m',C:'70°',c:k>=3?'156.80 m':null},{q:['c'],names:{A:'A',B:'B',C:'P'},pad:70,
+  extra:M=>[V(M.B.x/2,-0.32*M.B.x)],
+  under:(g,P)=>{const mm=mid(P.A,P.B),rx=len(sub(P.B,P.A))/2;S('ellipse',{cx:mm.x,cy:mm.y,rx:rx,ry:rx*.42,style:'fill:var(--ca);opacity:.18;stroke:var(--ca);stroke-opacity:.5'},g);T(g,mm.x-rx*.6,mm.y+rx*.2,'lago',{class:'txm'})}}))}
+
+/* ---------- ejercicios ---------- */
+A.ejercicios('#ex',[{given:{a:5,b:7,C:60},ask:'c'},{given:{A:110,b:10,c:13},ask:'a'},{given:{a:6,b:8,c:11},ask:'C',ctx:'Un triángulo tiene lados a = 6, b = 8 y c = 11. Calcula su ángulo mayor, C, que está frente al lado de 11.'},{given:{a:9,b:10,c:12},ask:'A'},
+  {given:{a:50,b:40,C:75},ask:'c',unit:'km',names:{A:'Barco 2',B:'Barco 1',C:'Puerto'},ctx:'Dos barcos salen del mismo puerto a la misma hora. El barco 1 navega a 25 km/h y el barco 2 a 20 km/h, y sus rutas forman un ángulo de 75°. Después de 2 horas, el barco 1 lleva 50 km y el barco 2 lleva 40 km. ¿Qué distancia los separa?'}].map(G.exTri),()=>G.randTri('c'));
+
+/* ---------- juego: ¿qué ley uso? ---------- */
+const GC=[{n:'LAL',k:['a','b','C'],l:'c',why:'Dos lados y el ángulo entre ellos: no hay ningún par completo. Es caso LAL, ley de cosenos.'},
+ {n:'LLL',k:['a','b','c'],l:'c',why:'Tres lados y ningún ángulo: solo la ley de cosenos te da un ángulo. Es caso LLL.'},
+ {n:'ALA',k:['A','B','c'],l:'s',why:'Con dos ángulos sacas el tercero (suman 180°) y ya tienes un par completo. Es caso ALA, ley de senos.'},
+ {n:'LAA',k:['A','B','a'],l:'s',why:'El lado conocido tiene su ángulo opuesto conocido: par completo. Es caso LAA, ley de senos.'},
+ {n:'LLA',k:['a','b','A'],l:'s',why:'Hay un par completo (un lado con su ángulo opuesto): ley de senos. Es caso LLA, el ambiguo: revisa si hay dos triángulos.'}];
+A.juego('#juego',()=>{const c=pick(GC),perm=shuffle(K3),mp=x=>{const y=perm[K3.indexOf(x.toUpperCase())];return x===x.toUpperCase()?y:y.toLowerCase()};
+  const t=solve({A:ri(40,80),B:ri(40,80),c:ri(8,20)}),L={};for(const k of c.k.map(mp))L[k]=k===k.toUpperCase()?Math.round(t[k])+'°':f(t[k],1);
+  return{txt:'Conoces: '+G.ORD.filter(k=>L[k]).map(k=>`${k} = ${L[k]}`).join(', ')+'. ¿Con qué ley empiezas?',ops:['Ley de senos','Ley de cosenos'],c:c.l==='s'?0:1,why:c.why,draw:g=>figT(g,t,L,{})}},{otro:'Otro triángulo',l:'Triángulo con los datos conocidos marcados'});
+
+/* ---------- quiz ---------- */
+A.quiz('m3',[
+ {q:'Conoces dos lados de un triángulo y el ángulo que forman entre ellos. ¿Qué ley usas primero?',o:['Ley de senos','Ley de cosenos','Teorema de Pitágoras','No se puede resolver'],c:1,e:'Es el caso LAL: no hay ningún lado con su ángulo opuesto, así que no hay par completo. Se usa la ley de cosenos.'},
+ {q:'¿Cuál de estas es una forma correcta de la ley de cosenos?',o:['a² = b² + c² − 2bc · cos A','a² = b² + c² + 2bc · cos A','a² = b² + c² − 2bc · cos B','a = b + c − 2bc · cos A'],c:0,e:'El lado que buscas va solo a la izquierda y el ángulo del coseno es su ángulo opuesto: a con A.'},
+ {q:'Si C = 90°, la ley de cosenos c² = a² + b² − 2ab · cos C se convierte en…',o:['c² = a² − b²','c = a + b','c² = a² + b²','c² = 2ab'],c:2,e:'cos 90° = 0, así que el término −2ab · cos C desaparece y queda el teorema de Pitágoras.'},
+ {q:'a = 6, b = 8 y C = 60°. ¿Cuánto mide c?',o:['10.00','8.54','7.21','5.29'],c:2,e:'c² = 36 + 64 − 2(6)(8)(0.5) = 100 − 48 = 52, así que c = √52 = 7.21. El 10 sería Pitágoras, que solo vale con 90°.'},
+ {q:'Al calcular un ángulo con tres lados, el coseno te sale negativo. ¿Qué significa?',o:['Que te equivocaste','Que el ángulo es obtuso (mayor de 90°)','Que el ángulo es agudo','Que el triángulo no existe'],c:1,e:'El coseno de un ángulo entre 90° y 180° es negativo. Escribe el signo en la calculadora y te dará directamente el ángulo obtuso.'},
+ {q:'Un triángulo tiene lados 5, 6 y 9. ¿Cuánto mide su ángulo mayor?',o:['70.53°','90.00°','109.47°','38.94°'],c:2,e:'Frente al lado 9: cos = (25 + 36 − 81) / (2 · 5 · 6) = −20 / 60 = −0.3333. cos⁻¹(−0.3333) = 109.47°. Si te salió 70.53°, perdiste el signo negativo.'},
+ {q:'a = 4, b = 5 y C = 120°. ¿Cuánto mide c?',o:['4.58','6.40','7.81','9.00'],c:2,e:'cos 120° = −0.5. c² = 16 + 25 − 2(4)(5)(−0.5) = 41 + 20 = 61, así que c = 7.81. El 4.58 sale si restas en lugar de sumar.'},
+ {q:'Un triángulo tiene lados 3, 5 y 7. ¿Cuánto mide el ángulo que está frente al lado de 7?',o:['60°','90°','120°','150°'],c:2,e:'cos = (9 + 25 − 49) / (2 · 3 · 5) = −15 / 30 = −0.5. cos⁻¹(−0.5) = 120°.'},
+ {q:'Dos coches salen del mismo crucero por calles que forman 60°. Uno avanza 30 km y el otro 50 km. ¿Qué distancia los separa?',o:['43.59 km','58.31 km','70.00 km','20.00 km'],c:0,e:'d² = 30² + 50² − 2(30)(50) · cos 60° = 900 + 2500 − 1500 = 1900, así que d = 43.59 km. El 58.31 sería Pitágoras, que solo vale con 90°.'},
+ {q:'¿Cuál de estos casos NO se empieza con la ley de cosenos?',o:['LAL','LLL','ALA','LAL con el ángulo obtuso'],c:2,e:'En ALA conoces dos ángulos: sacas el tercero, completas un par y usas la ley de senos.'}],
+ ['Excelente: dominas la ley de cosenos.','Muy bien. Repasa las preguntas que fallaste.','Vas bien, pero conviene repasar el desarrollo y volver a intentarlo.','Vale la pena repasar el desarrollo y repetir los ejercicios.']);
+}
+</script>
+</body>
+</html>

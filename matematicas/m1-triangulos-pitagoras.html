@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>M1. Triángulos y teorema de Pitágoras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/base.css">
+<style>
+/* Estilos propios de este capítulo */
+.razon{display:grid;gap:8px;margin:12px 0}
+.razon div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;align-items:center}
+.razon b{font-size:21px}
+</style>
+</head>
+<body class="mat">
+<main>
+<!-- ================= INTRODUCCIÓN ================= -->
+<section id="introduccion" class="view">
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h1>Triángulos y teorema de Pitágoras</h1>
+      <p class="lead">Un albañil quiere que la esquina de un cuarto quede perfectamente recta. No trae transportador, solo una cinta métrica. Marca 60 cm en una pared y 80 cm en la otra. ¿Cuánto debe medir entre las dos marcas?</p>
+      <p>Abre y cierra las paredes hasta que la esquina quede a 90°.</p>
+      <label for="al" class="mut">Ángulo de la esquina: <b><output id="al-o"></output></b></label>
+      <input type="range" id="al" min="60" max="120" step="1" value="75">
+      <p class="msg" id="al-m"></p>
+    </div>
+    <div class="fig"><svg id="al-s" viewBox="0 0 560 420" role="img" aria-label="Esquina formada por dos paredes"></svg></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <h2>Lo que ya sabes y vas a usar</h2>
+    <div class="cols3">
+      <div class="box"><h3>Ángulos</h3><p>Un ángulo recto mide 90° y un ángulo llano (una línea recta) mide 180°.</p></div>
+      <div class="box"><h3>Cuadrados y raíces</h3><p>5² = 5 · 5 = 25, y √25 = 5. Una operación deshace a la otra.</p></div>
+      <div class="box"><h3>Despejar</h3><p>Si 36 + x = 100, entonces x = 100 − 36 = 64.</p></div>
+    </div>
+  </div></div>
+  <div class="band tint"><div class="in">
+    <h2>Lo que vas a aprender hoy</h2>
+    <ul class="lista lead">
+      <li>Cómo se clasifican los triángulos por sus lados y por sus ángulos.</li>
+      <li>Por qué sus ángulos siempre suman 180°.</li>
+      <li>El teorema de Pitágoras: qué dice, por qué es cierto y cómo se usa.</li>
+      <li>SOH CAH TOA: cómo relacionar ángulos con lados.</li>
+    </ul>
+    <div class="next"><a class="btn pri" href="#desarrollo">Empezar</a></div>
+  </div></div>
+</section>
+
+<!-- ================= DESARROLLO ================= -->
+<section id="desarrollo" class="view" hidden>
+  <div class="band tint"><div class="in grid2">
+    <div>
+      <h2>Tipos de triángulos</h2>
+      <p>Arrastra los vértices o elige un ejemplo. Cada triángulo tiene dos apellidos: uno por sus lados y otro por sus ángulos.</p>
+      <div class="ro" id="ti-ro"></div>
+      <p class="msg" id="ti-m"></p>
+      <div class="row" id="ti-b"></div>
+      <div class="sec" style="margin-top:20px"><ul class="lista">
+        <li><b>Por sus lados:</b> equilátero (tres iguales), isósceles (dos iguales), escaleno (los tres distintos).</li>
+        <li><b>Por sus ángulos:</b> acutángulo (todos menores de 90°), rectángulo (uno de 90°), obtusángulo (uno mayor de 90°).</li>
+      </ul></div>
+    </div>
+    <div class="fig"><svg id="ti-s" viewBox="0 0 600 440" role="img" aria-label="Triángulo con vértices arrastrables"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>¿Por qué los ángulos suman 180°?</h2>
+    <div class="anim" id="an1" data-vb="0 0 600 360" data-l="Demostración de que los ángulos suman 180 grados"><ol class="steps">
+      <li><p>Un triángulo cualquiera con ángulos <b class="ca">A</b>, <b class="cb">B</b> y <b class="cc">C</b>.</p></li>
+      <li><p>Por C trazamos una recta <b>paralela</b> al lado de abajo.</p></li>
+      <li><p>El ángulo <b class="ca">A</b> se repite arriba, del lado izquierdo. Son ángulos alternos internos: entre paralelas miden lo mismo.</p></li>
+      <li><p>Lo mismo pasa con <b class="cb">B</b>, del lado derecho.</p></li>
+      <li><p>Arriba, los tres ángulos juntos forman una línea recta: 180°.</p><div class="eq">A + B + C = 180°</div></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Teorema de Pitágoras</h2>
+    <div class="formula"><span class="ca">a²</span> + <span class="cb">b²</span> = <span class="cc">c²</span></div>
+    <p class="lead">En un triángulo <b>rectángulo</b>, si sumas los cuadrados de los dos catetos obtienes el cuadrado de la hipotenusa. Los <b>catetos</b> son los lados que forman el ángulo de 90°. La <b>hipotenusa</b> es el lado que está enfrente, y siempre es el más largo.</p>
+    <div class="grid2 sec">
+      <div>
+        <h3>Míralo con áreas</h3>
+        <p>Arrastra los puntos para cambiar los catetos. Cada lado tiene dibujado su cuadrado: las dos áreas chicas siempre suman la grande.</p>
+        <div class="calc" id="pi-c"></div>
+        <div class="tip cuidado"><p><b>Solo vale con un ángulo de 90°.</b> En otros triángulos se usa la ley de senos o la de cosenos.</p></div>
+      </div>
+      <div class="fig"><svg id="pi-s" viewBox="0 0 600 600" role="img" aria-label="Cuadrados sobre los lados de un triángulo rectángulo"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>¿Por qué es cierto?</h2>
+    <p>Esta demostración no necesita álgebra, solo mover piezas como en un rompecabezas.</p>
+    <div class="anim" id="an2" data-vb="0 0 600 400" data-l="Demostración del teorema de Pitágoras moviendo triángulos"><ol class="steps">
+      <li><p>Tomamos cuatro triángulos rectángulos <b>iguales</b>, con catetos a y b e hipotenusa c.</p></li>
+      <li><p>Los acomodamos en las esquinas de un cuadrado de lado a + b. En medio queda un hueco cuadrado de lado c: su área es <b class="cc">c²</b>.</p></li>
+      <li><p>Ahora movemos los mismos triángulos dentro del mismo cuadrado grande, de otra forma.</p></li>
+      <li><p>Los huecos que quedan son dos cuadrados: <b class="ca">a²</b> y <b class="cb">b²</b>.</p></li>
+      <li><p>El cuadrado grande no cambió y los triángulos tampoco. Entonces los huecos valen lo mismo.</p><div class="eq"><span class="ca">a²</span> + <span class="cb">b²</span> = <span class="cc">c²</span></div></li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 1: encontrar la hipotenusa</h2>
+    <p>Los catetos miden 5 y 12. ¿Cuánto mide la hipotenusa?</p>
+    <div class="wex" id="w1" data-vb="0 0 520 300" data-l="Triángulo rectángulo con catetos 5 y 12"><ol class="wsteps">
+      <li>Buscamos el lado que está frente al ángulo de 90°: la hipotenusa c.</li>
+      <li>c² = 5² + 12² = 25 + 144 = 169.</li>
+      <li>c = √169 = <b>13</b>.</li>
+      <li>Revisa: 13 es el lado más largo, y es menor que 5 + 12 = 17. Bien.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 2: encontrar un cateto</h2>
+    <p>La hipotenusa mide 15 y un cateto mide 8. ¿Cuánto mide el otro cateto?</p>
+    <div class="wex" id="w2" data-vb="0 0 520 300" data-l="Triángulo rectángulo con hipotenusa 15 y cateto 8"><ol class="wsteps">
+      <li>Aquí ya tenemos la hipotenusa. Hay que <b>restar</b>, no sumar.</li>
+      <li>8² + b² = 15², así que b² = 225 − 64 = 161.</li>
+      <li>b = √161 ≈ <b>12.69</b>.</li>
+      <li>Revisa: el cateto es menor que la hipotenusa. Si te sale mayor, sumaste en lugar de restar.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 3: la escalera</h2>
+    <p>Una escalera de 5 m se apoya en una pared. Su base está a 1.4 m de la pared. ¿A qué altura llega?</p>
+    <div class="wex" id="w3" data-vb="0 0 520 400" data-l="Escalera apoyada en una pared"><ol class="wsteps">
+      <li>Modelo: la pared y el piso forman 90°. La escalera es la hipotenusa (5 m).</li>
+      <li>h² = 5² − 1.4² = 25 − 1.96 = 23.04.</li>
+      <li>h = √23.04 = <b>4.8 m</b>.</li>
+      <li>Respuesta: la escalera llega a 4.8 m de altura.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Pitágoras al revés: ¿es rectángulo?</h2>
+    <p>Si conoces los tres lados, compara el cuadrado del <b>mayor</b> con la suma de los cuadrados de los otros dos.</p>
+    <div class="cols3">
+      <div class="box"><h3>Son iguales</h3><p>3, 4 y 5: 9 + 16 = 25. Es <b>rectángulo</b>.</p></div>
+      <div class="box"><h3>El mayor es más chico</h3><p>6, 8 y 9: 36 + 64 = 100, y 81 &lt; 100. Es <b>acutángulo</b>.</p></div>
+      <div class="box"><h3>El mayor es más grande</h3><p>4, 5 y 8: 16 + 25 = 41, y 64 &gt; 41. Es <b>obtusángulo</b>.</p></div>
+    </div>
+    <p style="margin-top:16px">Así trabaja el albañil: 60² + 80² = 3600 + 6400 = 10 000 y √10 000 = 100. Si entre las marcas hay exactamente 100 cm, la esquina está a 90°.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>SOH CAH TOA</h2>
+    <p class="lead">Pitágoras relaciona lados con lados. Para relacionar lados con <b>ángulos</b> usamos tres razones. Los nombres dependen del ángulo que elijas: el <b class="ca">opuesto</b> está enfrente de él y el <b class="cb">adyacente</b> lo toca.</p>
+    <div class="cols3">
+      <div class="box"><h3>SOH</h3><div class="eq">sen θ = <span class="fr"><span class="ca">opuesto</span><span class="cc">hipotenusa</span></span></div></div>
+      <div class="box"><h3>CAH</h3><div class="eq">cos θ = <span class="fr"><span class="cb">adyacente</span><span class="cc">hipotenusa</span></span></div></div>
+      <div class="box"><h3>TOA</h3><div class="eq">tan θ = <span class="fr"><span class="ca">opuesto</span><span class="cb">adyacente</span></span></div></div>
+    </div>
+    <div class="grid2 sec">
+      <div>
+        <h3>Cambia el ángulo y el tamaño</h3>
+        <div class="sliders">
+          <div><label for="so-a">Ángulo θ: <output id="so-ao"></output></label><input type="range" id="so-a" min="10" max="80" step="1" value="35"></div>
+          <div><label for="so-h">Hipotenusa: <output id="so-ho"></output></label><input type="range" id="so-h" min="4" max="10" step="0.5" value="8"></div>
+        </div>
+        <div class="razon" id="so-r"></div>
+        <div class="tip"><p>Mueve solo la hipotenusa: los lados cambian, pero las tres razones <b>no</b>. Dependen únicamente del ángulo.</p></div>
+      </div>
+      <div class="fig"><svg id="so-s" viewBox="0 0 600 440" role="img" aria-label="Triángulo rectángulo con ángulo ajustable"></svg></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejemplo 4: la altura de un árbol</h2>
+    <p>Estás a 20 m de un árbol. Desde el piso, miras la punta con un ángulo de 35°. ¿Cuánto mide el árbol?</p>
+    <div class="wex" id="w4" data-vb="0 0 520 360" data-l="Árbol visto con un ángulo de 35 grados"><ol class="wsteps">
+      <li>Desde el ángulo de 35°, la altura es el lado <b>opuesto</b> y los 20 m son el <b>adyacente</b>.</li>
+      <li>Opuesto y adyacente: se usa tangente (TOA). tan 35° = h / 20.</li>
+      <li>Despeja: h = 20 · tan 35° = 20 · 0.7002 = <b>14.00 m</b>.</li>
+      <li>Revisa que tu calculadora esté en grados (DEG). En RAD el resultado no tendría sentido.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Ejemplo 5: encontrar un ángulo</h2>
+    <p>Una rampa sube 3 m mientras avanza 4 m en horizontal. ¿Qué ángulo forma con el piso?</p>
+    <div class="wex" id="w5" data-vb="0 0 520 320" data-l="Rampa con cateto opuesto 3 y adyacente 4"><ol class="wsteps">
+      <li>Conocemos el opuesto (3) y el adyacente (4): tangente.</li>
+      <li>tan θ = 3 / 4 = 0.75.</li>
+      <li>Para regresar al ángulo se usa la función inversa: θ = tan⁻¹(0.75) = <b>36.87°</b>.</li>
+      <li>El otro ángulo agudo es 180° − 90° − 36.87° = <b>53.13°</b>.</li>
+    </ol></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2>Ejercicios</h2>
+    <p>Redondea a dos decimales. Se acepta una diferencia de ±0.5 % por redondeo. Calculadora en DEG.</p>
+    <div id="ex"></div>
+    <div class="next"><a class="btn pri" href="#analisis">Siguiente: análisis de lo aprendido</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ANÁLISIS ================= -->
+<section id="analisis" class="view" hidden>
+  <div class="band tint"><div class="in">
+    <h2>Análisis de lo aprendido</h2>
+    <p class="lead">Solo con los tres lados, decide qué tipo de triángulo es. Después contesta el quiz y termina con el resumen.</p>
+    <h3>¿Acutángulo, rectángulo u obtusángulo?</h3>
+    <p>Eleva los lados al cuadrado y compara el mayor con la suma de los otros dos.</p>
+    <div id="clas"></div>
+  </div></div>
+
+  <div class="band"><div class="in quiz" id="quiz">
+    <h2>Quiz final</h2>
+    <p>Diez preguntas. Ten a la mano tu calculadora en modo DEG.</p>
+  </div></div>
+
+  <div class="band tint"><div class="in">
+    <h2>Resumen para estudiar</h2>
+    <div class="sum">
+      <div class="box"><h3>Clasificación</h3><ul><li><b>Lados:</b> equilátero, isósceles, escaleno.</li><li><b>Ángulos:</b> acutángulo, rectángulo, obtusángulo.</li><li>Los tres ángulos suman 180°.</li></ul></div>
+      <div class="box"><h3>Pitágoras</h3><div class="formula chica">c² = a² + b²</div><p>Hipotenusa: suma y saca raíz. Cateto: resta y saca raíz. Solo en triángulos rectángulos.</p></div>
+      <div class="box"><h3>SOH CAH TOA</h3><ul><li>sen = opuesto / hipotenusa</li><li>cos = adyacente / hipotenusa</li><li>tan = opuesto / adyacente</li><li>Para sacar un ángulo: sen⁻¹, cos⁻¹ o tan⁻¹.</li></ul></div>
+      <div class="box"><h3>Errores comunes</h3><ul><li>Sumar cuando buscas un cateto.</li><li>Olvidar la raíz cuadrada al final.</li><li>Usar Pitágoras en un triángulo sin ángulo de 90°.</li><li>Confundir opuesto con adyacente: cambian según el ángulo que elijas.</li><li>Tener la calculadora en RAD.</li></ul></div>
+    </div>
+    <div class="next"><a class="btn" href="#introduccion">Volver al inicio</a></div>
+  </div></div>
+</section>
+</main>
+
+<script src="../compartido/base.js"></script>
+<script src="assets/geometria.js"></script>
+<script>
+{
+const{$,$$,S,T,f,nf,ri,pick,shuffle,limpia,RM}=A;
+const{V,add,sub,mul,len,unit,mid,pts,sn,cs,tn,COL,K3,SD,ENDS}=G;
+A.capitulo('m1');
+
+const{drawTri,handles,dragLab,measure,rmark,arc,arrastrar,atanD,asinD,acosD}=G;
+const CA='var(--ca)',CB='var(--cb)',CC='var(--cc)';
+const linea=(g,a,b,c,w=5,st='',cls)=>S('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,'stroke-linecap':'round',class:cls,style:`stroke:${c};stroke-width:${w};${st}`},g);
+const et=(g,x,y,t,c='var(--ink)',cls='sl')=>T(g,x,y,t,{class:cls,style:`fill:${c}`});
+
+/* ---------- intro: la esquina del albañil ---------- */
+{const draw=()=>{const C=+$('#al').value,g=limpia($('#al-s')),s=3.6,O=V(150,350),P=V(O.x+80*s,O.y),Q=V(O.x+60*s*cs(C),O.y-60*s*sn(C)),c=Math.sqrt(10000-9600*cs(C)),r=C===90;
+   const F=V(O.x+100*s,O.y),H=V(O.x+82*s*cs(C),O.y-82*s*sn(C));linea(g,O,F,'var(--line)',16);linea(g,O,H,'var(--line)',16);linea(g,O,P,CB,6);linea(g,O,Q,CA,6);linea(g,P,Q,r?'var(--ok)':CC,5,'stroke-dasharray:10 7');
+   if(r)rmark(g,O,P,Q,24);else arc(g,O,P,Q,38,'var(--mut)');
+   const m=mid(P,Q);et(g,(O.x+P.x)/2,O.y+36,'80 cm',CB);const q=mid(O,Q),n=V(-sn(C),-cs(C));et(g,q.x+n.x*42,q.y+n.y*20+6,'60 cm',CA);et(g,m.x+48,m.y-12,f(c,1)+' cm',r?'var(--ok)':CC);
+   $('#al-o').textContent=C+'°';const M=$('#al-m');M.className='msg'+(r?' ok':'');M.textContent=r?'Esquina recta: la cinta marca exactamente 100 cm.':`La cinta marca ${f(c,1)} cm. ${C<90?'La esquina está cerrada: abre un poco.':'La esquina está demasiado abierta.'}`};
+ $('#al').oninput=draw;draw()}
+
+/* ---------- tipos de triángulos ---------- */
+{const U=40,h=Math.sqrt(3)/2,PR={'Equilátero':{A:V(140,370),B:V(460,370),C:V(300,370-320*h)},'Isósceles':{A:V(180,380),B:V(420,380),C:V(300,80)},'Escaleno':{A:V(70,360),B:V(530,360),C:V(200,120)},'Rectángulo':{A:V(120,370),B:V(500,370),C:V(120,100)},'Obtusángulo':{A:V(60,370),B:V(540,370),C:V(190,240)}},svg=$('#ti-s'),P={...PR['Escaleno']};
+ const draw=()=>{const g=limpia(svg),m=measure(P),r=x=>Math.round(x/U*10)/10;drawTri(g,P,{off:44,side:{a:'a = '+f(m.a/U,1),b:'b = '+f(m.b/U,1),c:'c = '+f(m.c/U,1)},ang:{A:f(m.A,0)+'°',B:f(m.B,0)+'°',C:f(m.C,0)+'°'}});G.rightAt(g,P,m);handles(g,P);
+   $('#ti-ro').innerHTML=G.SD.map(s=>`<div><small>Lado ${s}</small><b class="c${s}">${f(m[s]/U,1)}</b></div>`).join('')+G.K3.map(K=>`<div><small>Ángulo ${K}</small><b class="c${K.toLowerCase()}">${f(m[K],1)}°</b></div>`).join('');
+   const[x,y,z]=[r(m.a),r(m.b),r(m.c)],n=x===y&&y===z?'equilátero':x===y||y===z||x===z?'isósceles':'escaleno',M=Math.max(m.A,m.B,m.C);
+   $('#ti-m').textContent=`Es ${n} y ${Math.abs(M-90)<.5?'rectángulo':M>90?'obtusángulo':'acutángulo'}. Sus ángulos suman ${f(m.A+m.B+m.C,0)}°.`};
+ $('#ti-b').innerHTML=Object.keys(PR).map(k=>`<button class="btn" data-p="${k}" type="button">${k}</button>`).join('');$('#ti-b').onclick=e=>{const b=e.target.closest('[data-p]');if(b){Object.assign(P,PR[b.dataset.p]);draw()}};dragLab(svg,P,draw);draw()}
+
+/* ---------- suma de ángulos ---------- */
+A.animador('#an1',(g,i,nw)=>{const P={A:V(90,310),B:V(500,310),C:V(230,90)},I=V(60,90),D=V(540,90),r=46;
+  if(i>=1){linea(g,I,D,'var(--ink)',3.5,'','draw '+(nw(1)||''));linea(g,V(40,310),V(560,310),'var(--ink)',2,'opacity:.35');et(g,480,74,'paralela','var(--mut)','txm')}
+  drawTri(g,P,{r,ang:{A:'A',B:'B',C:'C'},names:{A:'',B:'',C:''},ad:18});
+  if(i>=2){arc(g,P.C,P.A,I,r,CA,false,nw(2));const b=unit(add(unit(sub(P.A,P.C)),unit(sub(I,P.C))));et(g,P.C.x+b.x*66,P.C.y+b.y*66+6,'A',CA,'al '+(nw(2)||''))}
+  if(i>=3){arc(g,P.C,P.B,D,r,CB,false,nw(3));const b=unit(add(unit(sub(P.B,P.C)),unit(sub(D,P.C))));et(g,P.C.x+b.x*66,P.C.y+b.y*66+6,'B',CB,'al '+(nw(3)||''))}
+  if(i>=4){S('path',{d:`M${P.C.x-62} 84A62 62 0 0 1 ${P.C.x+62} 84`,class:nw(4),style:'fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:6 6;transform:translateY(0)'},g);et(g,P.C.x+100,58,'180°','var(--ink)','vl')}});
+
+/* ---------- cuadrados sobre los lados ---------- */
+{const P={a:4,b:5},svg=$('#pi-s'),u=34,C=V(285,325);const draw=()=>{const g=limpia(svg),A1=V(C.x+P.b*u,C.y),B1=V(C.x,C.y-P.a*u),c2=P.a**2+P.b**2,n=V(P.a*u,-P.b*u);
+   const cuad=(p,c,t,o)=>{S('polygon',{points:pts(...p),style:`fill:${c};fill-opacity:.14;stroke:${c};stroke-width:2`},g);const m=mul(add(p[0],p[2]),.5);et(g,m.x,m.y+6,t,c)};
+   cuad([C,B1,V(C.x-P.a*u,B1.y),V(C.x-P.a*u,C.y)],CA,`a² = ${nf(P.a**2)}`);cuad([C,A1,V(A1.x,C.y+P.b*u),V(C.x,C.y+P.b*u)],CB,`b² = ${nf(P.b**2)}`);cuad([B1,A1,add(A1,n),add(B1,n)],CC,`c² = ${nf(c2)}`);
+   S('polygon',{points:pts(A1,B1,C),style:'fill:var(--pri);fill-opacity:.12'},g);linea(g,C,B1,CA);linea(g,C,A1,CB);linea(g,A1,B1,CC);rmark(g,C,A1,B1,16);
+   for(const[k,q,c]of[['a',B1,CA],['b',A1,CB]]){const h=S('g',{class:'hd','data-v':k},g);S('circle',{cx:q.x,cy:q.y,r:26,class:'hit'},h);S('circle',{cx:q.x,cy:q.y,r:12,class:'dt',style:`fill:${c}`},h)}
+   $('#pi-c').innerHTML=`<span class="ca">a = ${nf(P.a)}</span>, <span class="cb">b = ${nf(P.b)}</span><br>${nf(P.a)}² + ${nf(P.b)}² = ${nf(P.a**2)} + ${nf(P.b**2)} = <b class="cc">${nf(c2)}</b><br>c = √${nf(c2)} ${Number.isInteger(Math.sqrt(c2))?'=':'≈'} <b class="cc">${nf(Math.sqrt(c2))}</b>`};
+ arrastrar(svg,(k,q)=>{const v=Math.max(2,Math.min(k==='a'?4.5:4.5,Math.round((k==='a'?C.y-q.y:q.x-C.x)/u*2)/2));if(v!==P[k]){P[k]=v;draw()}});P.a=3;P.b=4;draw()}
+
+/* ---------- demostración por reacomodo ---------- */
+A.animador('#an2',(g,i,nw)=>{const a=105,b=175,L=a+b,x0=160,y0=40,t=(p,c)=>S('polygon',{points:pts(...p),class:c,style:'fill:var(--pri);fill-opacity:.22;stroke:var(--pri);stroke-width:2'},g),Q=(x,y)=>V(x0+x,y0+y);
+  const cu=(p,c,tx,cl)=>{S('polygon',{points:pts(...p),class:cl,style:`fill:${c};fill-opacity:.2;stroke:${c};stroke-width:3`},g);const m=mul(add(p[0],p[2]),.5);et(g,m.x,m.y+9,tx,c,'vl')};
+  if(i===0){for(let k=0;k<4;k++){const x=70+k%2*250,y=170+Math.floor(k/2)*165;t([V(x,y),V(x+b,y),V(x,y-a)]);rmark(g,V(x,y),V(x+b,y),V(x,y-a),12);if(!k){et(g,x-16,y-a/2+6,'a',CA);et(g,x+b/2,y+24,'b',CB);et(g,x+b/2+14,y-a/2-8,'c',CC)}}return}
+  S('rect',{x:x0,y:y0,width:L,height:L,style:'fill:none;stroke:var(--ink);stroke-width:3'},g);
+  if(i===1){t([Q(0,0),Q(b,0),Q(0,a)]);t([Q(L,0),Q(L,b),Q(b,0)]);t([Q(L,L),Q(a,L),Q(L,b)]);t([Q(0,L),Q(0,a),Q(a,L)]);cu([Q(b,0),Q(L,b),Q(a,L),Q(0,a)],CC,'c²',nw(1));et(g,x0+b/2,y0-10,'b',CB);et(g,x0+b+a/2,y0-10,'a',CA)}
+  else{const c=nw(2);t([Q(a,0),Q(L,0),Q(a,a)],c);t([Q(L,0),Q(L,a),Q(a,a)],c);t([Q(0,a),Q(a,a),Q(0,L)],c);t([Q(a,a),Q(a,L),Q(0,L)],c);et(g,x0+a/2,y0-10,'a',CA);et(g,x0+a+b/2,y0-10,'b',CB);et(g,x0-16,y0+a/2+6,'a',CA);et(g,x0-16,y0+a+b/2+6,'b',CB);
+    if(i>=3){cu([Q(0,0),Q(a,0),Q(a,a),Q(0,a)],CA,'a²',nw(3));cu([Q(a,a),Q(L,a),Q(L,L),Q(a,L)],CB,'b²',nw(3))}}
+  et(g,300,368,['','hueco: c²','mismos triángulos, mismo cuadrado','huecos: a² y b²','a² + b² = c²'][i],'var(--ink)')});
+
+/* ---------- triángulo rectángulo con etiquetas ----------
+   ángulo recto abajo a la derecha; t: {a: opuesto, b: adyacente, c: hipotenusa, A: ángulo} */
+function rect(g,op,ad,t,o={}){const vb=g.ownerSVGElement.viewBox.baseVal,pad=o.pad||64,s=Math.min((vb.width-2*pad-30)/ad,(vb.height-2*pad)/op),x=(vb.width-ad*s)/2-16,y=(vb.height+op*s)/2,P=V(x,y),R=V(x+ad*s,y),Q=V(x+ad*s,y-op*s);if(o.bajo)o.bajo(g,P,R,Q,s);
+  S('polygon',{points:pts(P,R,Q),class:'tfill'},g);const d=k=>String(t[k]??'').includes('?')?'stroke-dasharray:9 7':'';linea(g,R,Q,CA,5,d('a'));linea(g,P,R,CB,5,d('b'));linea(g,P,Q,CC,5,d('c'));rmark(g,R,P,Q,16);
+  if(t.A){arc(g,P,R,Q,40,'var(--t)');const an=Math.atan2(op,ad)/2;et(g,P.x+Math.cos(an)*72,P.y-Math.sin(an)*72+6,t.A,'var(--t)','al')}
+  if(t.a)T(g,R.x+14,(R.y+Q.y)/2+6,t.a,{class:'sl',style:`fill:${CA};text-anchor:start`});if(t.b)et(g,(P.x+R.x)/2,P.y+28,t.b,CB);if(t.c){const m=mid(P,Q);et(g,m.x-26,m.y-10,t.c,CC)}if(o.sobre)o.sobre(g,P,R,Q,s)}
+
+/* ---------- SOH CAH TOA ---------- */
+{const draw=()=>{const t=+$('#so-a').value,h=+$('#so-h').value,g=limpia($('#so-s')),s=42,op=h*sn(t),ad=h*cs(t),P=V(70,390),R=V(P.x+ad*s,390),Q=V(R.x,390-op*s);$('#so-ao').textContent=t+'°';$('#so-ho').textContent=nf(h,1);
+   S('polygon',{points:pts(P,R,Q),class:'tfill'},g);linea(g,R,Q,CA);linea(g,P,R,CB);linea(g,P,Q,CC);rmark(g,R,P,Q,15);arc(g,P,R,Q,42,'var(--t)');const an=t/2;et(g,P.x+cs(an)*70,P.y-sn(an)*70+6,'θ','var(--t)');
+   T(g,R.x+12,(R.y+Q.y)/2+6,`opuesto ${f(op)}`,{class:'al',style:`fill:${CA};text-anchor:start`});et(g,Math.max(120,(P.x+R.x)/2),P.y+30,`adyacente ${f(ad)}`,CB,'al');const m=mid(P,Q);T(g,m.x-12,m.y-14,`hipotenusa ${nf(h,1)}`,{class:'al',style:`fill:${CC};text-anchor:${m.x<160?'start':'end'}`});
+   $('#so-r').innerHTML=[['sen',op,h,CA],['cos',ad,h,CB],['tan',op,ad,CC]].map(([n,x,y])=>`<div><span>${n} ${t}° = ${f(x)} / ${f(y)}</span><b>${f(x/y,4)}</b></div>`).join('')};
+ $('#so-a').oninput=$('#so-h').oninput=draw;draw()}
+
+/* ---------- ejemplos ---------- */
+A.ejemplo('#w1',(g,k)=>rect(g,5,12,{a:'5',b:'12',c:k>=3?'13':'c = ?'}));
+A.ejemplo('#w2',(g,k)=>rect(g,8,Math.sqrt(161),{a:'8',b:k>=3?'12.69':'b = ?',c:'15'}));
+A.ejemplo('#w3',(g,k)=>rect(g,4.8,1.4,{a:k>=3?'h = 4.8 m':'h = ?',b:'1.4 m',c:'5 m'},{bajo:(g,P,R,Q)=>{S('rect',{x:R.x,y:20,width:70,height:R.y-20,style:'fill:var(--soft)'},g);S('rect',{x:30,y:R.y,width:460,height:8,style:'fill:var(--line)'},g)}}));
+A.ejemplo('#w4',(g,k)=>rect(g,14,20,{a:k>=3?'14.00 m':'h = ?',b:'20 m',A:'35°'},{pad:56,bajo:(g,P,R,Q)=>{S('line',{x1:R.x,y1:R.y,x2:R.x,y2:Q.y+40,style:'stroke:var(--cb);stroke-width:16;opacity:.35'},g);S('ellipse',{cx:R.x,cy:Q.y+58,rx:44,ry:58,style:'fill:var(--ok);opacity:.22'},g)}}));
+A.ejemplo('#w5',(g,k)=>rect(g,3,4,{a:'3 m',b:'4 m',A:k>=3?'36.87°':'θ'}));
+
+/* ---------- ejercicios ---------- */
+const vb='0 0 440 270';
+const eHip=(a,b)=>{const s=a*a+b*b;return{txt:`Los catetos miden ${a} y ${b}. Calcula la hipotenusa.`,vb,draw:g=>rect(g,a,b,{a:''+a,b:''+b,c:'c = ?'},{pad:48}),campos:[{l:'c =',a:Math.sqrt(s)}],pista:'Suma los cuadrados de los catetos y saca raíz.',sol:[`c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${s}.`,`c = √${s} ${Number.isInteger(Math.sqrt(s))?'=':'≈'} <b>${nf(Math.sqrt(s))}</b>.`]}};
+const eCat=(c,a)=>{const s=c*c-a*a;return{txt:`La hipotenusa mide ${c} y un cateto mide ${a}. Calcula el otro cateto.`,vb,draw:g=>rect(g,a,Math.sqrt(s),{a:''+a,b:'b = ?',c:''+c},{pad:48}),campos:[{l:'b =',a:Math.sqrt(s)}],pista:'Ya tienes la hipotenusa: resta los cuadrados y saca raíz.',sol:[`b² = ${c}² − ${a}² = ${c*c} − ${a*a} = ${s}.`,`b = √${s} ${Number.isInteger(Math.sqrt(s))?'=':'≈'} <b>${nf(Math.sqrt(s))}</b>.`]}};
+const eAng=(p,q)=>({txt:`Dos ángulos de un triángulo miden ${p}° y ${q}°. ¿Cuánto mide el tercero?`,campos:[{l:'Ángulo:',a:180-p-q,u:'°'}],pista:'Los tres suman 180°.',sol:[`180° − ${p}° − ${q}° = <b>${180-p-q}°</b>.`]});
+const eOp=(h,t)=>({txt:`En un triángulo rectángulo, la hipotenusa mide ${h} y un ángulo mide ${t}°. Calcula el cateto opuesto a ese ángulo.`,vb,draw:g=>rect(g,h*sn(t),h*cs(t),{a:'x = ?',c:''+h,A:t+'°'},{pad:48}),campos:[{l:'x =',a:h*sn(t)}],pista:'Opuesto e hipotenusa: SOH, usa seno.',mal:'Revisa que elegiste la razón correcta y que la calculadora esté en DEG.',sol:[`sen ${t}° = x / ${h}.`,`x = ${h} · sen ${t}° = ${h} · ${f(sn(t),4)} = <b>${f(h*sn(t))}</b>.`]});
+const eTan=(d,t)=>({txt:`Desde un punto del piso a ${d} m de un poste, se ve la punta con un ángulo de ${t}°. ¿Cuánto mide el poste?`,vb,draw:g=>rect(g,d*tn(t),d,{a:'h = ?',b:d+' m',A:t+'°'},{pad:48}),campos:[{l:'h =',a:d*tn(t),u:'m'}],pista:'La altura es el opuesto y la distancia es el adyacente: TOA, usa tangente.',mal:'Revisa que elegiste la razón correcta y que la calculadora esté en DEG.',sol:[`tan ${t}° = h / ${d}.`,`h = ${d} · tan ${t}° = ${d} · ${f(tn(t),4)} = <b>${f(d*tn(t))} m</b>.`]});
+const eInv=(a,b)=>({txt:`El cateto opuesto a θ mide ${a} y el adyacente mide ${b}. Calcula θ.`,vb,draw:g=>rect(g,a,b,{a:''+a,b:''+b,A:'θ = ?'},{pad:48}),campos:[{l:'θ =',a:atanD(a/b),u:'°',r:f(atanD(a/b))}],pista:'Opuesto entre adyacente es la tangente. Para sacar el ángulo usa tan⁻¹.',mal:'Revisa el orden de la división y que la calculadora esté en DEG.',sol:[`tan θ = ${a} / ${b} = ${f(a/b,4)}.`,`θ = tan⁻¹(${f(a/b,4)}) = <b>${f(atanD(a/b))}°</b>.`]});
+A.ejercicios('#ex',[eHip(9,12),eCat(17,8),eAng(47,68),eOp(12,25),eInv(5,7),
+ {txt:'Una pantalla mide 75 cm de ancho y 40 cm de alto. Las pantallas se venden por su diagonal. ¿Cuánto mide?',vb,draw:g=>rect(g,40,75,{a:'40 cm',b:'75 cm',c:'?'},{pad:52}),campos:[{l:'Diagonal:',a:85,u:'cm'}],pista:'El ancho y el alto forman 90°: la diagonal es la hipotenusa.',sol:['d² = 75² + 40² = 5625 + 1600 = 7225.','d = √7225 = <b>85 cm</b>.']}],
+ ()=>pick([()=>eHip(ri(3,15),ri(3,15)),()=>{const a=ri(3,12);return eCat(a+ri(2,9),a)},()=>eAng(ri(20,80),ri(20,80)),()=>eOp(ri(5,20),ri(20,70)),()=>eTan(ri(8,40),ri(20,65)),()=>eInv(ri(3,12),ri(3,12))])());
+
+/* ---------- análisis ---------- */
+{const L=[[3,4,5],[5,5,5],[4,5,8],[6,8,9],[5,12,13],[7,7,12],[8,15,17],[9,10,11]],D=['r','a','o'];
+ A.clasificar('#clas',L.map(([a,b,c])=>{const s=a*a+b*b,k=s===c*c?'r':s>c*c?'a':'o';return[`Lados ${a}, ${b} y ${c}`,k,`${a*a} + ${b*b} = ${s}, y el cuadrado del mayor es ${c*c}.`]}),[['a','Acutángulo','Es acutángulo'],['r','Rectángulo','Es rectángulo'],['o','Obtusángulo','Es obtusángulo']])}
+
+A.quiz('m1',[
+ {q:'Un triángulo tiene ángulos de 40° y 75°. ¿Cuánto mide el tercero?',o:['65°','115°','55°','75°'],c:0,e:'180° − 40° − 75° = 65°.'},
+ {q:'¿Cómo se llama un triángulo con dos lados iguales y un ángulo de 100°?',o:['Equilátero acutángulo','Isósceles obtusángulo','Escaleno obtusángulo','Isósceles rectángulo'],c:1,e:'Dos lados iguales: isósceles. Un ángulo mayor de 90°: obtusángulo.'},
+ {q:'¿Cuál es la hipotenusa?',o:['El lado más corto','El lado que está frente al ángulo de 90°','Cualquiera de los que forman el ángulo de 90°','La altura del triángulo'],c:1,e:'Está frente al ángulo recto y siempre es el lado más largo.'},
+ {q:'Los catetos miden 6 y 8. ¿Cuánto mide la hipotenusa?',o:['14','10','100','5.29'],c:1,e:'√(36 + 64) = √100 = 10. El 5.29 sale si restas en lugar de sumar.'},
+ {q:'La hipotenusa mide 13 y un cateto mide 5. ¿Cuánto mide el otro?',o:['13.93','8','12','144'],c:2,e:'√(169 − 25) = √144 = 12. El 13.93 sale si sumas, y no puede ser: un cateto nunca es mayor que la hipotenusa.'},
+ {q:'¿Cuáles lados forman un triángulo rectángulo?',o:['4, 5 y 6','7, 24 y 25','5, 6 y 8','6, 7 y 9'],c:1,e:'49 + 576 = 625 = 25². En los demás la igualdad no se cumple.'},
+ {q:'Conoces la hipotenusa y quieres el cateto adyacente a un ángulo. ¿Qué razón usas?',o:['Seno','Coseno','Tangente','Pitágoras'],c:1,e:'CAH: coseno = adyacente / hipotenusa.'},
+ {q:'La hipotenusa mide 10 y un ángulo mide 30°. ¿Cuánto mide el cateto opuesto a ese ángulo?',o:['8.66','5','5.77','20'],c:1,e:'10 · sen 30° = 10 · 0.5 = 5. El 8.66 es el adyacente.'},
+ {q:'Si agrandas un triángulo rectángulo sin cambiar sus ángulos, el seno de sus ángulos…',o:['aumenta','disminuye','queda igual','depende del tamaño'],c:2,e:'Opuesto e hipotenusa crecen en la misma proporción. La división da lo mismo.'},
+ {q:'El cateto opuesto mide 4 y el adyacente mide 4. ¿Cuánto mide el ángulo?',o:['30°','45°','60°','90°'],c:1,e:'tan θ = 4 / 4 = 1 y tan⁻¹(1) = 45°.'}]);
+}
+</script>
+</body>
+</html>

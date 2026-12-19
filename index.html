@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Asesorías del segundo parcial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="compartido/base.css">
+</head>
+<body>
+<main>
+  <div class="band tint"><div class="in">
+    <h1>Asesorías del segundo parcial</h1>
+    <p class="lead">Aquí están todas las clases, con explicaciones, dibujos que puedes mover, ejercicios y un quiz por capítulo. Elige una materia o entra directo a la clase que toca.</p>
+    <div class="materias sec">
+      <a class="materia" style="--c:var(--azul)" href="matematicas/index.html"><h2>Matemáticas</h2><p>Triángulos, ley de senos y cosenos, y la línea recta.</p><p>8 capítulos</p></a>
+      <a class="materia" style="--c:var(--verde)" href="biologia/index.html"><h2>Biología</h2><p>Química de la vida, biomoléculas y la célula.</p><p>4 capítulos</p></a>
+    </div>
+  </div></div>
+  <div class="band"><div class="in">
+    <h2>Calendario</h2>
+    <p class="mut">Azul es Matemáticas y verde es Biología. Cuando terminas un quiz, tu mejor calificación aparece aquí; se guarda solo en este dispositivo.</p>
+    <ul class="caps" id="caps"></ul>
+  </div></div>
+</main>
+<script src="compartido/base.js"></script>
+<script>A.indice('#caps');</script>
+</body>
+</html>
